@@ -79,7 +79,7 @@ import static org.junit.Assert.assertEquals;
  *   <li>每条报文的线上字节数必须精确等于约定值（这是带宽收益的来源）。</li>
  * </ol>
  *
- * @author Assignment 1 (B3)
+ * @author Hanlin Qian
  */
 public class CodecRoundTripTest {
 
@@ -444,7 +444,7 @@ public class CodecRoundTripTest {
 
     @Test
     public void everyMessageMustCarryExactlyOneTypeByteAndSixteenByteUuids() {
-        // 兜底：任何报文编码后，UUID 部分都必须是 16 字节，短字符串长度前缀为 1 字节
+        // 验证最小短报文编码尺寸：UUID 固定占 16 字节，短字符串长度前缀占 1 字节
         PutRequest put = new PutRequest();
         put.setUuid(UUID_A);
         put.setApplicationName("d");
