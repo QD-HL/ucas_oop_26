@@ -14,8 +14,7 @@
 | `报告/01-系统分析与设计报告-初版.md` / `.pdf` | 系统分析与设计报告（第一版）：基于 UUID 16 字节二进制编码的初版分析与抓包验证 |
 | `核心类图.png` | 核心类图：展示报文继承层次、`TypeHelper` 与 24 对编解码器、`CompactFrameEncoder/Decoder` 与 `FrameCompressor` 接口以及同步拓扑层 |
 | `代码/` | 完整可编译 Maven 多模块工程（`ripple-common`、`ripple-server`、`ripple-client`） |
-| `演示/` | 第一次课堂研讨 PPT、导出 PDF 与配套讲稿 |
-| `证据/` | 全部真机抓包原件（第一版 8 份、第二版普通/弱网/扇出/跨拓扑共 36 份 `.pcap`）、实测报告及复现脚本（`run_weaknet_benchmark.py`、`run_fanout_benchmark.py`） |
+| `测试结果/` | 分类归档的全部真机测试结果：第一版抓包（`01`）、第二版常规与跨拓扑实测（`02`）、5 场景 `tc netem` 边缘弱网对照（`03`）、`k=1/2/4/8` 多客户端扇出实测（`04`）及复现脚本（`scripts/`） |
 
 ---
 

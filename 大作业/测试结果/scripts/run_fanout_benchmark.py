@@ -13,11 +13,12 @@ import subprocess
 import sys
 import time
 
-sys.path.insert(0, "/mnt/d/Q_Hanlin/UCAS/26_autumn/oop/大作业/证据")
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, SCRIPT_DIR)
 import run_weaknet_benchmark as wb
 
 OUT_DIR = "/var/tmp/ripple_fanout_out"
-DEST_DIR = "/mnt/d/Q_Hanlin/UCAS/26_autumn/oop/大作业/证据/fanout"
+DEST_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, "..", "04-多客户端扇出实测", "pcap"))
 os.makedirs(OUT_DIR, exist_ok=True)
 os.makedirs(DEST_DIR, exist_ok=True)
 
