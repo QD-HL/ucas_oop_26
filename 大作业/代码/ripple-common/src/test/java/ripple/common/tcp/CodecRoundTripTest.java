@@ -16,26 +16,42 @@ import org.junit.Test;
 import ripple.common.entity.Constants;
 import ripple.common.helper.TypeHelper;
 import ripple.common.tcp.decoder.DeleteRequestDecoder;
+import ripple.common.tcp.decoder.DispatchRequestDecoder;
+import ripple.common.tcp.decoder.GetClientListResponseDecoder;
+import ripple.common.tcp.decoder.GetResponseDecoder;
 import ripple.common.tcp.decoder.HeartbeatRequestDecoder;
 import ripple.common.tcp.decoder.HeartbeatResponseDecoder;
+import ripple.common.tcp.decoder.IncrementalUpdateRequestDecoder;
 import ripple.common.tcp.decoder.PutRequestDecoder;
 import ripple.common.tcp.decoder.PutResponseDecoder;
 import ripple.common.tcp.decoder.SubscribeRequestDecoder;
 import ripple.common.tcp.decoder.SyncRequestDecoder;
 import ripple.common.tcp.decoder.SyncResponseDecoder;
 import ripple.common.tcp.decoder.SystemInfoResponseDecoder;
+import ripple.common.tcp.decoder.UnsubscribeRequestDecoder;
 import ripple.common.tcp.encoder.DeleteRequestEncoder;
+import ripple.common.tcp.encoder.DispatchRequestEncoder;
+import ripple.common.tcp.encoder.GetClientListResponseEncoder;
+import ripple.common.tcp.encoder.GetResponseEncoder;
 import ripple.common.tcp.encoder.HeartbeatRequestEncoder;
 import ripple.common.tcp.encoder.HeartbeatResponseEncoder;
+import ripple.common.tcp.encoder.IncrementalUpdateRequestEncoder;
 import ripple.common.tcp.encoder.PutRequestEncoder;
 import ripple.common.tcp.encoder.PutResponseEncoder;
 import ripple.common.tcp.encoder.SubscribeRequestEncoder;
 import ripple.common.tcp.encoder.SyncRequestEncoder;
 import ripple.common.tcp.encoder.SyncResponseEncoder;
 import ripple.common.tcp.encoder.SystemInfoResponseEncoder;
+import ripple.common.tcp.encoder.UnsubscribeRequestEncoder;
 import ripple.common.tcp.message.DeleteRequest;
+import ripple.common.tcp.message.DispatchRequest;
+import ripple.common.tcp.message.GetClientListResponse;
+import ripple.common.tcp.message.GetClientListResponseItem;
+import ripple.common.tcp.message.GetResponse;
+import ripple.common.tcp.message.GetResponseItem;
 import ripple.common.tcp.message.HeartbeatRequest;
 import ripple.common.tcp.message.HeartbeatResponse;
+import ripple.common.tcp.message.IncrementalUpdateRequest;
 import ripple.common.tcp.message.PutRequest;
 import ripple.common.tcp.message.PutResponse;
 import ripple.common.tcp.message.Result;
@@ -43,9 +59,12 @@ import ripple.common.tcp.message.SubscribeRequest;
 import ripple.common.tcp.message.SyncRequest;
 import ripple.common.tcp.message.SyncResponse;
 import ripple.common.tcp.message.SystemInfoResponse;
+import ripple.common.tcp.message.UnsubscribeRequest;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
+import java.util.List;
 import java.util.UUID;
 
 import static org.junit.Assert.assertEquals;
@@ -66,12 +85,23 @@ public class CodecRoundTripTest {
 
     private static final UUID UUID_A = UUID.fromString("12345678-1234-5678-1234-567812345678");
     private static final UUID UUID_B = UUID.fromString("87654321-4321-8765-4321-876543218765");
+    private static final UUID UUID_ZERO = new UUID(0L, 0L);
+    private static final UUID UUID_ALL_ONES = new UUID(-1L, -1L);
     private static final Date LAST_UPDATE = new Date(1700000000000L);
 
     private static ByteBuf encode(Encoder encoder, Message message) {
         ByteBuf byteBuf = Unpooled.buffer();
         encoder.encode(message, byteBuf);
         return byteBuf;
+    }
+
+    private static Message roundTrip(Encoder encoder, Decoder decoder, Message message) {
+        ByteBuf buf = encode(encoder, message);
+        assertEquals(message.getType().getValue(), buf.readByte());
+        Message decoded = decoder.decode(buf, message.getType());
+        assertEquals(0, buf.readableBytes());
+        buf.release();
+        return decoded;
     }
 
     private static Message decode(Decoder decoder, ByteBuf byteBuf, MessageType expectedType) {
@@ -423,5 +453,138 @@ public class CodecRoundTripTest {
         ByteBuf byteBuf = encode(new PutRequestEncoder(), put);
         // type(1) + uuid(16) + 字符串 "d"/"k"/"v" 各 (1+1) = 23
         assertEquals(23, byteBuf.readableBytes());
+    }
+
+    @Test
+    public void dispatchRequestRoundTrip() {
+        DispatchRequest req = new DispatchRequest();
+        req.setUuid(UUID_A);
+        req.setClientListSignature("sig-v1");
+        req.setMessageUuid(UUID_B);
+        req.setOperationType(Constants.MESSAGE_TYPE_INCREMENTAL_UPDATE);
+        req.setApplicationName("demo");
+        req.setKey("list");
+        req.setBaseMessageUuid(UUID_ZERO);
+        req.setAtomicOperation(Constants.ATOMIC_OPERATION_ADD_ENTRY);
+        req.setValue("item-1");
+        Date ts = new Date(1700000000123L);
+        req.setLastUpdate(ts);
+        req.setLastUpdateServerId(3);
+
+        DispatchRequest decoded = (DispatchRequest) roundTrip(
+                new DispatchRequestEncoder(), new DispatchRequestDecoder(), req);
+        assertEquals(UUID_A, decoded.getUuid());
+        assertEquals("sig-v1", decoded.getClientListSignature());
+        assertEquals(UUID_B, decoded.getMessageUuid());
+        assertEquals(Constants.MESSAGE_TYPE_INCREMENTAL_UPDATE, decoded.getOperationType());
+        assertEquals("demo", decoded.getApplicationName());
+        assertEquals("list", decoded.getKey());
+        assertEquals(UUID_ZERO, decoded.getBaseMessageUuid());
+        assertEquals(Constants.ATOMIC_OPERATION_ADD_ENTRY, decoded.getAtomicOperation());
+        assertEquals("item-1", decoded.getValue());
+        assertEquals(ts, decoded.getLastUpdate());
+        assertEquals(3, decoded.getLastUpdateServerId());
+    }
+
+    @Test
+    public void getResponseRoundTrip() {
+        GetResponse resp = new GetResponse();
+        resp.setUuid(UUID_A);
+        resp.setApplicationName("demo");
+        resp.setKey("hello");
+        resp.setValue("latest");
+        List<GetResponseItem> items = new ArrayList<>();
+
+        GetResponseItem item1 = new GetResponseItem();
+        item1.setMessageUuid(UUID_B);
+        item1.setOperationType(Constants.MESSAGE_TYPE_UPDATE);
+        item1.setApplicationName("demo");
+        item1.setKey("hello");
+        item1.setValue("v1");
+        item1.setLastUpdate(new Date(1700000000000L));
+        item1.setLastUpdateServerId(1);
+        items.add(item1);
+
+        GetResponseItem item2 = new GetResponseItem();
+        item2.setMessageUuid(UUID_ALL_ONES);
+        item2.setOperationType(Constants.MESSAGE_TYPE_INCREMENTAL_UPDATE);
+        item2.setApplicationName("demo");
+        item2.setKey("hello");
+        item2.setBaseMessageUuid(UUID_B);
+        item2.setAtomicOperation(Constants.ATOMIC_OPERATION_REMOVE_ENTRY);
+        item2.setValue("old");
+        item2.setLastUpdate(new Date(1700000001000L));
+        item2.setLastUpdateServerId(-1);
+        items.add(item2);
+        resp.setItems(items);
+
+        GetResponse decoded = (GetResponse) roundTrip(
+                new GetResponseEncoder(), new GetResponseDecoder(), resp);
+        assertEquals(UUID_A, decoded.getUuid());
+        assertEquals("latest", decoded.getValue());
+        assertEquals(2, decoded.getItems().size());
+        assertEquals(Constants.MESSAGE_TYPE_UPDATE, decoded.getItems().get(0).getOperationType());
+        assertEquals("v1", decoded.getItems().get(0).getValue());
+        assertEquals(Constants.ATOMIC_OPERATION_REMOVE_ENTRY, decoded.getItems().get(1).getAtomicOperation());
+        assertEquals(-1, decoded.getItems().get(1).getLastUpdateServerId());
+    }
+
+    @Test
+    public void incrementalUpdateRequestRoundTrip() {
+        IncrementalUpdateRequest req = new IncrementalUpdateRequest();
+        req.setUuid(UUID_A);
+        req.setApplicationName("demo");
+        req.setKey("tags");
+        req.setBaseMessageUuid(UUID_B);
+        req.setAtomicOperation(Constants.ATOMIC_OPERATION_ADD_ENTRY);
+        req.setValue("edge");
+
+        IncrementalUpdateRequest decoded = (IncrementalUpdateRequest) roundTrip(
+                new IncrementalUpdateRequestEncoder(), new IncrementalUpdateRequestDecoder(), req);
+        assertEquals(UUID_A, decoded.getUuid());
+        assertEquals(UUID_B, decoded.getBaseMessageUuid());
+        assertEquals(Constants.ATOMIC_OPERATION_ADD_ENTRY, decoded.getAtomicOperation());
+        assertEquals("edge", decoded.getValue());
+    }
+
+    @Test
+    public void unsubscribeRequestRoundTrip() {
+        UnsubscribeRequest req = new UnsubscribeRequest();
+        req.setUuid(UUID_A);
+        req.setApplicationName("demo");
+        req.setKey("hello");
+        req.setCallbackAddress("127.0.0.1");
+        req.setCallbackPort(5001);
+
+        UnsubscribeRequest decoded = (UnsubscribeRequest) roundTrip(
+                new UnsubscribeRequestEncoder(), new UnsubscribeRequestDecoder(), req);
+        assertEquals(UUID_A, decoded.getUuid());
+        assertEquals("127.0.0.1", decoded.getCallbackAddress());
+        assertEquals(5001, decoded.getCallbackPort());
+    }
+
+    @Test
+    public void getClientListResponseRoundTrip() {
+        GetClientListResponse resp = new GetClientListResponse();
+        resp.setUuid(UUID_A);
+        resp.setClientListSignature("sig-2");
+        List<GetClientListResponseItem> items = new ArrayList<>();
+        GetClientListResponseItem c1 = new GetClientListResponseItem();
+        c1.setAddress("127.0.0.1");
+        c1.setPort(5001);
+        GetClientListResponseItem c2 = new GetClientListResponseItem();
+        c2.setAddress("10.0.0.2");
+        c2.setPort(5002);
+        items.add(c1);
+        items.add(c2);
+        resp.setItems(items);
+
+        GetClientListResponse decoded = (GetClientListResponse) roundTrip(
+                new GetClientListResponseEncoder(), new GetClientListResponseDecoder(), resp);
+        assertEquals(UUID_A, decoded.getUuid());
+        assertEquals("sig-2", decoded.getClientListSignature());
+        assertEquals(2, decoded.getItems().size());
+        assertEquals("10.0.0.2", decoded.getItems().get(1).getAddress());
+        assertEquals(5002, decoded.getItems().get(1).getPort());
     }
 }

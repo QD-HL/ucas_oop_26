@@ -19,57 +19,66 @@ import java.util.zip.Deflater;
 import java.util.zip.Inflater;
 
 /**
- * Default {@link FrameCompressor} backed by JDK Deflate / Inflate.
+ * Default {@link FrameCompressor} backed by JDK Deflate / Inflate with per-thread
+ * {@link Deflater} / {@link Inflater} reuse and configurable compression level.
  */
 public final class DeflateFrameCompressor implements FrameCompressor {
-    public static final DeflateFrameCompressor INSTANCE = new DeflateFrameCompressor();
+    public static final DeflateFrameCompressor INSTANCE =
+            new DeflateFrameCompressor(Deflater.DEFAULT_COMPRESSION);
+    public static final DeflateFrameCompressor FAST =
+            new DeflateFrameCompressor(Deflater.BEST_SPEED);
 
-    private DeflateFrameCompressor() {
+    private final int compressionLevel;
+    private final ThreadLocal<Deflater> deflaterPool;
+    private final ThreadLocal<Inflater> inflaterPool;
+
+    public DeflateFrameCompressor(int compressionLevel) {
+        this.compressionLevel = compressionLevel;
+        this.deflaterPool = ThreadLocal.withInitial(() -> new Deflater(this.compressionLevel));
+        this.inflaterPool = ThreadLocal.withInitial(Inflater::new);
+    }
+
+    public int getCompressionLevel() {
+        return compressionLevel;
     }
 
     @Override
     public byte[] compress(byte[] raw) {
-        Deflater deflater = new Deflater(Deflater.DEFAULT_COMPRESSION);
-        try {
-            deflater.setInput(raw);
-            deflater.finish();
-            ByteArrayOutputStream baos = new ByteArrayOutputStream(raw.length);
-            byte[] buffer = new byte[512];
-            while (!deflater.finished()) {
-                int count = deflater.deflate(buffer);
-                if (count > 0) {
-                    baos.write(buffer, 0, count);
-                }
+        Deflater deflater = deflaterPool.get();
+        deflater.reset();
+        deflater.setInput(raw);
+        deflater.finish();
+        ByteArrayOutputStream baos = new ByteArrayOutputStream(raw.length);
+        byte[] buffer = new byte[512];
+        while (!deflater.finished()) {
+            int count = deflater.deflate(buffer);
+            if (count > 0) {
+                baos.write(buffer, 0, count);
             }
-            return baos.toByteArray();
-        } finally {
-            deflater.end();
         }
+        return baos.toByteArray();
     }
 
     @Override
     public byte[] decompress(byte[] compressed, int maxLength) throws DataFormatException {
-        Inflater inflater = new Inflater();
-        try {
-            inflater.setInput(compressed);
-            ByteArrayOutputStream baos = new ByteArrayOutputStream(compressed.length * 2);
-            byte[] buffer = new byte[512];
-            while (!inflater.finished()) {
-                int count = inflater.inflate(buffer);
-                if (count == 0) {
-                    if (inflater.needsInput() || inflater.needsDictionary()) {
-                        throw new CorruptedFrameException("Truncated Deflate frame");
-                    }
-                    continue;
+        Inflater inflater = inflaterPool.get();
+        inflater.reset();
+        inflater.setInput(compressed);
+        ByteArrayOutputStream baos = new ByteArrayOutputStream(Math.min(maxLength, Math.max(64, compressed.length * 2)));
+        byte[] buffer = new byte[512];
+        while (!inflater.finished()) {
+            int count = inflater.inflate(buffer);
+            if (count == 0) {
+                if (inflater.needsInput() || inflater.needsDictionary()) {
+                    throw new CorruptedFrameException("Truncated Deflate frame");
                 }
-                if (baos.size() + count > maxLength) {
-                    throw new TooLongFrameException("Uncompressed frame exceeds " + maxLength);
-                }
-                baos.write(buffer, 0, count);
+                continue;
             }
-            return baos.toByteArray();
-        } finally {
-            inflater.end();
+            if (baos.size() + count > maxLength) {
+                throw new TooLongFrameException("Uncompressed frame exceeds " + maxLength);
+            }
+            baos.write(buffer, 0, count);
         }
+        return baos.toByteArray();
     }
 }

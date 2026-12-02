@@ -13,3 +13,6 @@ _check/
 _backup/
 **/~$*
 *.html
+
+__pycache__/
+*.pyc

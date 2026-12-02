@@ -13,6 +13,7 @@ package ripple.common.tcp;
 import io.netty.buffer.ByteBuf;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.handler.codec.MessageToByteEncoder;
+import io.netty.handler.codec.TooLongFrameException;
 import ripple.common.helper.TypeHelper;
 
 /**
@@ -22,34 +23,44 @@ import ripple.common.helper.TypeHelper;
 public class CompactFrameEncoder extends MessageToByteEncoder<ByteBuf> {
     public static final int MAX_FRAME_LENGTH = 1024 * 1024;
     public static final int COMPRESS_THRESHOLD = 256;
+    public static final int MIN_COMPRESSION_SAVING = 4;
 
     private final int compressThreshold;
+    private final int maxFrameLength;
     private final FrameCompressor compressor;
 
     public CompactFrameEncoder() {
-        this(COMPRESS_THRESHOLD, DeflateFrameCompressor.INSTANCE);
+        this(COMPRESS_THRESHOLD, MAX_FRAME_LENGTH, DeflateFrameCompressor.INSTANCE);
     }
 
     public CompactFrameEncoder(int compressThreshold) {
-        this(compressThreshold, DeflateFrameCompressor.INSTANCE);
+        this(compressThreshold, MAX_FRAME_LENGTH, DeflateFrameCompressor.INSTANCE);
     }
 
     public CompactFrameEncoder(int compressThreshold, FrameCompressor compressor) {
+        this(compressThreshold, MAX_FRAME_LENGTH, compressor);
+    }
+
+    public CompactFrameEncoder(int compressThreshold, int maxFrameLength, FrameCompressor compressor) {
         if (compressor == null) {
             throw new NullPointerException("compressor");
         }
         this.compressThreshold = compressThreshold;
+        this.maxFrameLength = maxFrameLength;
         this.compressor = compressor;
     }
 
     @Override
     protected void encode(ChannelHandlerContext ctx, ByteBuf msg, ByteBuf out) {
         int length = msg.readableBytes();
+        if (length > maxFrameLength) {
+            throw new TooLongFrameException("Frame length " + length + " exceeds " + maxFrameLength);
+        }
         if (length >= compressThreshold) {
             byte[] raw = new byte[length];
             msg.getBytes(msg.readerIndex(), raw);
             byte[] compressed = compressor.compress(raw);
-            if (compressed.length < length) {
+            if (compressed.length + MIN_COMPRESSION_SAVING <= length) {
                 TypeHelper.writeVarInt((compressed.length << 1) | 1, out);
                 out.writeBytes(compressed);
                 return;

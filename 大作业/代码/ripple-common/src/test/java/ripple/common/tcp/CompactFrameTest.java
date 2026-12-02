@@ -13,6 +13,10 @@ package ripple.common.tcp;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import io.netty.channel.embedded.EmbeddedChannel;
+import io.netty.handler.codec.CorruptedFrameException;
+import io.netty.handler.codec.DecoderException;
+import io.netty.handler.codec.EncoderException;
+import io.netty.handler.codec.TooLongFrameException;
 import org.junit.Test;
 import ripple.common.entity.Constants;
 import ripple.common.helper.TypeHelper;
@@ -27,6 +31,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.Random;
 import java.util.UUID;
+import java.util.zip.DataFormatException;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
@@ -184,6 +189,111 @@ public class CompactFrameTest {
         assertEquals(second.length, dec2.readableBytes());
         dec1.release();
         dec2.release();
+        outCh.finishAndReleaseAll();
+        inCh.finishAndReleaseAll();
+    }
+
+    @Test(expected = CorruptedFrameException.class)
+    public void corruptedVarIntHeaderThrowsCorruptedFrameException() throws Throwable {
+        EmbeddedChannel inCh = new EmbeddedChannel(new CompactFrameDecoder());
+        // 5 bytes all with continuation bit 0x80 set -> invalid VarInt header
+        ByteBuf bad = Unpooled.wrappedBuffer(new byte[]{(byte) 0x80, (byte) 0x80, (byte) 0x80, (byte) 0x80, (byte) 0x80});
+        try {
+            inCh.writeInbound(bad);
+        } catch (DecoderException e) {
+            throw e.getCause() != null ? e.getCause() : e;
+        } finally {
+            inCh.finishAndReleaseAll();
+        }
+    }
+
+    @Test(expected = TooLongFrameException.class)
+    public void oversizedFrameThrowsTooLongFrameException() throws Throwable {
+        EmbeddedChannel inCh = new EmbeddedChannel(new CompactFrameDecoder(64, DeflateFrameCompressor.INSTANCE));
+        ByteBuf oversized = Unpooled.buffer();
+        TypeHelper.writeVarInt(128 << 1, oversized); // declares 128B > maxFrameLength(64)
+        oversized.writeZero(128);
+        try {
+            inCh.writeInbound(oversized);
+        } catch (DecoderException e) {
+            throw e.getCause() != null ? e.getCause() : e;
+        } finally {
+            inCh.finishAndReleaseAll();
+        }
+    }
+
+    @Test(expected = DataFormatException.class)
+    public void corruptedCompressedPayloadThrowsDataFormatException() throws Throwable {
+        EmbeddedChannel inCh = new EmbeddedChannel(new CompactFrameDecoder());
+        ByteBuf badCompressed = Unpooled.buffer();
+        byte[] garbage = new byte[]{0x12, 0x34, 0x56, 0x78, (byte) 0x9A};
+        TypeHelper.writeVarInt((garbage.length << 1) | 1, badCompressed); // compressed flag = 1
+        badCompressed.writeBytes(garbage);
+        try {
+            inCh.writeInbound(badCompressed);
+        } catch (DecoderException e) {
+            throw e.getCause() != null ? e.getCause() : e;
+        } finally {
+            inCh.finishAndReleaseAll();
+        }
+    }
+
+    @Test(expected = TooLongFrameException.class)
+    public void decompressionBombThrowsTooLongFrameException() throws Throwable {
+        // 4 KiB highly compressible payload shrinks to < 50 B on wire, but expands > maxFrameLength(128)
+        byte[] bombRaw = new byte[4096];
+        EmbeddedChannel outCh = new EmbeddedChannel(new CompactFrameEncoder());
+        assertTrue(outCh.writeOutbound(Unpooled.wrappedBuffer(bombRaw)));
+        ByteBuf wire = outCh.readOutbound();
+        assertTrue("Compressed wire size should be small", wire.readableBytes() < 64);
+
+        EmbeddedChannel inCh = new EmbeddedChannel(new CompactFrameDecoder(128, DeflateFrameCompressor.INSTANCE));
+        try {
+            inCh.writeInbound(wire);
+        } catch (DecoderException e) {
+            throw e.getCause() != null ? e.getCause() : e;
+        } finally {
+            outCh.finishAndReleaseAll();
+            inCh.finishAndReleaseAll();
+        }
+    }
+
+    @Test(expected = TooLongFrameException.class)
+    public void encoderRejectsOversizedFrame() throws Throwable {
+        EmbeddedChannel outCh = new EmbeddedChannel(
+                new CompactFrameEncoder(256, 512, DeflateFrameCompressor.INSTANCE));
+        try {
+            outCh.writeOutbound(Unpooled.wrappedBuffer(new byte[513]));
+        } catch (EncoderException e) {
+            throw e.getCause() != null ? e.getCause() : e;
+        } finally {
+            outCh.finishAndReleaseAll();
+        }
+    }
+
+    @Test
+    public void fastAndDefaultCompressionStrategiesInteroperate() {
+        byte[] raw = new byte[1024];
+        for (int i = 0; i < raw.length; i++) {
+            raw[i] = (byte) ('a' + (i % 10));
+        }
+        EmbeddedChannel outCh = new EmbeddedChannel(
+                new CompactFrameEncoder(256, DeflateFrameCompressor.FAST));
+        assertTrue(outCh.writeOutbound(Unpooled.wrappedBuffer(raw)));
+        ByteBuf wire = outCh.readOutbound();
+        assertTrue(wire.readableBytes() < raw.length / 4);
+
+        EmbeddedChannel inCh = new EmbeddedChannel(
+                new CompactFrameDecoder(CompactFrameEncoder.MAX_FRAME_LENGTH, DeflateFrameCompressor.INSTANCE));
+        assertTrue(inCh.writeInbound(wire));
+        ByteBuf decoded = inCh.readInbound();
+        assertNotNull(decoded);
+        assertEquals(raw.length, decoded.readableBytes());
+        byte[] outBytes = new byte[decoded.readableBytes()];
+        decoded.readBytes(outBytes);
+        assertEquals(new String(raw, StandardCharsets.ISO_8859_1),
+                new String(outBytes, StandardCharsets.ISO_8859_1));
+        decoded.release();
         outCh.finishAndReleaseAll();
         inCh.finishAndReleaseAll();
     }

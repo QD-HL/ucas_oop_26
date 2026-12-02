@@ -1,0 +1,124 @@
+[
+  {
+    "case": "incompressible-1KiB",
+    "protocol": "star",
+    "mode": "baseline",
+    "writes": 20,
+    "value_bytes": 1024,
+    "consistency": {
+      "server-1": true,
+      "server-2": true,
+      "server-3": true
+    },
+    "sha256": "f6624ef2c1290d869f5a266ee667d5fe3d82e288d3d443452ed54a3ecadb3c6f",
+    "total_packets": 140,
+    "tcp_data_packets": 100,
+    "retransmissions": 0,
+    "retrans_bytes": 0,
+    "ipv4_bytes": 59443,
+    "tcp_payload_bytes": 52147,
+    "total_frames": 100,
+    "compressed_frames": 0,
+    "parse_errors": 0,
+    "frame_counts": {
+      "SUBSCRIBE_REQUEST": 1,
+      "PUT_REQUEST": 20,
+      "SUBSCRIBE_RESPONSE": 1,
+      "PUT_RESPONSE": 20,
+      "SYNC_REQUEST": 24,
+      "SYNC_RESPONSE": 22,
+      "HEARTBEAT_REQUEST": 6,
+      "HEARTBEAT_RESPONSE": 6
+    }
+  },
+  {
+    "case": "incompressible-1KiB",
+    "protocol": "star",
+    "mode": "phase2",
+    "writes": 20,
+    "value_bytes": 1024,
+    "consistency": {
+      "server-1": true,
+      "server-2": true,
+      "server-3": true
+    },
+    "sha256": "0d7685fcc91ed1af6df938fd05614ff6ca08c7b9c932498a423d826e7ca3c429",
+    "total_packets": 260,
+    "tcp_data_packets": 162,
+    "retransmissions": 0,
+    "retrans_bytes": 0,
+    "ipv4_bytes": 86162,
+    "tcp_payload_bytes": 72626,
+    "total_frames": 162,
+    "compressed_frames": 80,
+    "parse_errors": 0,
+    "frame_counts": {
+      "SUBSCRIBE_REQUEST": 1,
+      "PUT_REQUEST": 20,
+      "SUBSCRIBE_RESPONSE": 1,
+      "PUT_RESPONSE": 20,
+      "SYNC_REQUEST": 60,
+      "SYNC_RESPONSE": 60
+    }
+  },
+  {
+    "case": "tree-topology-1KiB",
+    "protocol": "tree",
+    "mode": "baseline",
+    "writes": 20,
+    "value_bytes": 1066,
+    "consistency": {
+      "server-1": true,
+      "server-2": true,
+      "server-3": true
+    },
+    "sha256": "194113d5fae1a2a1e8744817dcdcf32e2ef533bbe226b8f15f1734ee4f1f7854",
+    "total_packets": 108,
+    "tcp_data_packets": 82,
+    "retransmissions": 0,
+    "retrans_bytes": 0,
+    "ipv4_bytes": 54197,
+    "tcp_payload_bytes": 48565,
+    "total_frames": 82,
+    "compressed_frames": 0,
+    "parse_errors": 0,
+    "frame_counts": {
+      "SUBSCRIBE_REQUEST": 1,
+      "PUT_REQUEST": 20,
+      "SUBSCRIBE_RESPONSE": 1,
+      "PUT_RESPONSE": 20,
+      "SYNC_REQUEST": 20,
+      "SYNC_RESPONSE": 20
+    }
+  },
+  {
+    "case": "tree-topology-1KiB",
+    "protocol": "tree",
+    "mode": "phase2",
+    "writes": 20,
+    "value_bytes": 1066,
+    "consistency": {
+      "server-1": true,
+      "server-2": true,
+      "server-3": true
+    },
+    "sha256": "bdbf6f05678a87b70d59aaec2df3abac0141d04c3846faaf2cb1449d738e4373",
+    "total_packets": 158,
+    "tcp_data_packets": 122,
+    "retransmissions": 0,
+    "retrans_bytes": 0,
+    "ipv4_bytes": 23970,
+    "tcp_payload_bytes": 15738,
+    "total_frames": 122,
+    "compressed_frames": 60,
+    "parse_errors": 0,
+    "frame_counts": {
+      "SUBSCRIBE_REQUEST": 1,
+      "PUT_REQUEST": 20,
+      "SUBSCRIBE_RESPONSE": 1,
+      "PUT_RESPONSE": 20,
+      "SYNC_REQUEST": 40,
+      "SYNC_RESPONSE": 40
+    }
+  }
+]

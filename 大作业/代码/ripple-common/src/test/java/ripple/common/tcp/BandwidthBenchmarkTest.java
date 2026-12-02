@@ -194,6 +194,31 @@ public class BandwidthBenchmarkTest {
         SyncRequestEncoder enc = new SyncRequestEncoder();
         ripple.common.tcp.decoder.SyncRequestDecoder dec = new ripple.common.tcp.decoder.SyncRequestDecoder();
 
+        // Warm up Netty EmbeddedChannel & Deflate JIT before timing
+        for (int w = 0; w < 20; w++) {
+            SyncRequest warmReq = new SyncRequest();
+            warmReq.setUuid(UUID_A);
+            warmReq.setMessageUuid(UUID_B);
+            warmReq.setOperationType(Constants.MESSAGE_TYPE_UPDATE);
+            warmReq.setApplicationName("demo");
+            warmReq.setKey("config");
+            warmReq.setValue(json1k);
+            warmReq.setLastUpdate(new Date(1700000000000L));
+            warmReq.setLastUpdateServerId(1);
+            warmReq.setFromId(1);
+            ByteBuf warmBody = Unpooled.buffer();
+            enc.encode(warmReq, warmBody);
+            EmbeddedChannel warmCh = new EmbeddedChannel(new CompactFrameEncoder(), new CompactFrameDecoder());
+            warmCh.writeOutbound(warmBody);
+            ByteBuf warmFramed = warmCh.readOutbound();
+            warmCh.writeInbound(warmFramed);
+            ByteBuf warmDecoded = warmCh.readInbound();
+            warmDecoded.readByte();
+            dec.decode(warmDecoded, warmReq.getType());
+            warmDecoded.release();
+            warmCh.finishAndReleaseAll();
+        }
+
         long t0 = System.nanoTime();
         int totalWire1k = 0;
         for (int i = 0; i < 210; i++) {
@@ -265,5 +290,45 @@ public class BandwidthBenchmarkTest {
                 100.0 * (baseWireMs8k - p2WireMs8k) / baseWireMs8k);
         assertTrue(p2WireMs1k < baseWireMs1k / 3);
         assertTrue(p2WireMs8k < baseWireMs8k / 5);
+    }
+
+    @Test
+    public void compareCompressionLevelsTradeOff() throws Exception {
+        byte[] json1k = makeJsonPayload(1024).getBytes(StandardCharsets.UTF_8);
+        byte[] json8k = makeJsonPayload(8192).getBytes(StandardCharsets.UTF_8);
+
+        // Warmup
+        for (int i = 0; i < 30; i++) {
+            byte[] c1 = DeflateFrameCompressor.FAST.compress(json1k);
+            DeflateFrameCompressor.FAST.decompress(c1, CompactFrameEncoder.MAX_FRAME_LENGTH);
+            byte[] c2 = DeflateFrameCompressor.INSTANCE.compress(json1k);
+            DeflateFrameCompressor.INSTANCE.decompress(c2, CompactFrameEncoder.MAX_FRAME_LENGTH);
+        }
+
+        int rounds = 210;
+        for (byte[] payload : new byte[][]{json1k, json8k}) {
+            long tFast = System.nanoTime();
+            int fastLen = 0;
+            for (int i = 0; i < rounds; i++) {
+                byte[] c = DeflateFrameCompressor.FAST.compress(payload);
+                fastLen = c.length;
+                DeflateFrameCompressor.FAST.decompress(c, CompactFrameEncoder.MAX_FRAME_LENGTH);
+            }
+            double fastMs = (System.nanoTime() - tFast) / 1_000_000.0;
+
+            long tDef = System.nanoTime();
+            int defLen = 0;
+            for (int i = 0; i < rounds; i++) {
+                byte[] c = DeflateFrameCompressor.INSTANCE.compress(payload);
+                defLen = c.length;
+                DeflateFrameCompressor.INSTANCE.decompress(c, CompactFrameEncoder.MAX_FRAME_LENGTH);
+            }
+            double defMs = (System.nanoTime() - tDef) / 1_000_000.0;
+
+            System.out.printf("Compression Level Trade-off (raw=%d B x %d): FAST=%d B (%.1f ms) | DEFAULT=%d B (%.1f ms)%n",
+                    payload.length, rounds, fastLen, fastMs, defLen, defMs);
+            assertTrue(fastLen < payload.length / 3);
+            assertTrue(defLen <= fastLen);
+        }
     }
 }
