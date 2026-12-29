@@ -29,7 +29,9 @@ public class GetResponseEncoder implements Encoder {
         TypeHelper.writeUuid(getResponse.getUuid(), byteBuf);
         TypeHelper.writeString(getResponse.getApplicationName(), byteBuf);
         TypeHelper.writeString(getResponse.getKey(), byteBuf);
-        TypeHelper.writeString(getResponse.getValue(), byteBuf);
+        // The reserved length cannot be a valid string in a 1 MiB frame.
+        if (getResponse.getValue() == null) TypeHelper.writeVarInt(Integer.MAX_VALUE, byteBuf);
+        else TypeHelper.writeString(getResponse.getValue(), byteBuf);
         int itemsCount = getResponse.getItems().size();
         TypeHelper.writeVarInt(itemsCount, byteBuf);
         int i = 0;

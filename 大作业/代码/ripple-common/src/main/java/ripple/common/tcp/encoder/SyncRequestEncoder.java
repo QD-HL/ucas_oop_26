@@ -40,5 +40,11 @@ public class SyncRequestEncoder implements Encoder {
         TypeHelper.writeTimestamp(syncRequest.getLastUpdate(), byteBuf);
         TypeHelper.writeSVarInt(syncRequest.getLastUpdateServerId(), byteBuf);
         TypeHelper.writeSVarInt(syncRequest.getFromId(), byteBuf);
+        // The frame ends here on the fast path. Only a retried delta carries its base.
+        if (syncRequest.getRepairBase() != null) {
+            TypeHelper.writeTimestamp(syncRequest.getRepairBase().getLastUpdate(), byteBuf);
+            TypeHelper.writeSVarInt(syncRequest.getRepairBase().getLastUpdateServerId(), byteBuf);
+            TypeHelper.writeString(syncRequest.getRepairBase().getValue(), byteBuf);
+        }
     }
 }

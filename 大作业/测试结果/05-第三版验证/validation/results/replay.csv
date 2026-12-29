@@ -1,0 +1,16 @@
+﻿profile,build,writes,raw4copies,visible_at_once,older_reads,timestamp_non_increases,wire_bytes,percent_less_than_upstream,sync,ack,self,log
+readme,upstream,600,600,590,10,2,1555984,0.0,1200,600,0,Replay-upstream-readme.log
+readme,P2,600,600,590,10,2,1170332,24.785,1200,600,0,Replay-P2-readme.log
+readme,P3,600,600,590,10,2,1170541,24.772,1200,600,0,Replay-P3-readme.log
+remote,upstream,1200,1200,1189,11,1,25230428,0.0,2400,1200,0,Replay-upstream-remote.log
+remote,P2,1200,1200,1189,11,1,19088858,24.342,2400,1200,0,Replay-P2-remote.log
+remote,P3,1200,1200,1189,11,1,19089109,24.341,2400,1200,0,Replay-P3-remote.log
+adaptive,upstream,1650,1650,1579,71,4,4280440,0.0,3300,1650,0,Replay-upstream-adaptive.log
+adaptive,P2,1650,1650,1581,69,4,3220107,24.772,3300,1650,0,Replay-P2-adaptive.log
+adaptive,P3,1650,1650,1577,73,4,3220121,24.771,3300,1650,0,Replay-P3-adaptive.log
+sizes,upstream,256,256,256,0,0,11084352,0.0,512,256,0,Replay-upstream-sizes.log
+sizes,P2,256,256,256,0,0,8387030,24.335,512,256,0,Replay-P2-sizes.log
+sizes,P3,256,256,256,0,0,8386925,24.335,512,256,0,Replay-P3-sizes.log
+readme-guard,upstream,600,600,600,0,0,1555984,0.0,1200,600,0,Replay-upstream-readme-guard.log
+readme-guard,P2,600,600,600,0,0,1170527,24.773,1200,600,0,Replay-P2-readme-guard.log
+readme-guard,P3,600,600,600,0,0,1170425,24.779,1200,600,0,Replay-P3-readme-guard.log

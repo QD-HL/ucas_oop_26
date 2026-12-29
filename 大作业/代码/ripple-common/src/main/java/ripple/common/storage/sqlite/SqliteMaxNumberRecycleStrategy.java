@@ -12,14 +12,8 @@ package ripple.common.storage.sqlite;
 
 import ripple.common.storage.RecycleStrategy;
 
-import java.sql.Connection;
 import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Date;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.UUID;
 
 /**
  * @author Zhen Tang
@@ -49,60 +43,35 @@ public class SqliteMaxNumberRecycleStrategy implements RecycleStrategy {
         this.setMaxNumberOfMessages(maxNumberOfMessages);
     }
 
+    // Use the same total order as LastWriteWinsResolver. History exposed to readers
+    // stays bounded even if a disconnected peer holds thousands of pending messages.
+    static final String RECENT = "WITH recent AS MATERIALIZED (" +
+            "SELECT uuid, base_message_uuid FROM message WHERE item_application_name=?1 AND item_key=?2 " +
+            "ORDER BY last_update DESC, last_update_id DESC, uuid DESC LIMIT ?3) ";
+    static final String VISIBLE = RECENT + "SELECT * FROM message WHERE uuid IN (" +
+            "SELECT uuid FROM recent UNION SELECT base_message_uuid FROM recent)";
+
+    // Materialize the keep set before the cascading DELETE can change the ACK table.
+    private static final String COLLECT = RECENT +
+            ", retained AS MATERIALIZED (SELECT * FROM recent UNION " +
+            "SELECT m.uuid, m.base_message_uuid FROM message m JOIN ack a ON a.message_uuid=m.uuid " +
+            "WHERE m.item_application_name=?1 AND m.item_key=?2 AND EXISTS (" +
+            "SELECT value FROM json_each(a.node_list) EXCEPT SELECT value FROM json_each(a.ack_nodes))) " +
+            "DELETE FROM message WHERE item_application_name=?1 AND item_key=?2 " +
+            "AND uuid NOT IN (SELECT uuid FROM retained UNION " +
+            "SELECT base_message_uuid FROM retained WHERE base_message_uuid IS NOT NULL)";
+
     @Override
-    public synchronized void recycle(String applicationName, String key) {
-        try {
-            Connection connection = this.getStorage().getConnection();
-            String sql = "SELECT * FROM [message] WHERE [item_application_name] = ? AND [item_key] = ?;";
-            PreparedStatement statement = connection.prepareStatement(sql);
-            statement.setString(1, applicationName);
-            statement.setString(2, key);
-            ResultSet resultSet = statement.executeQuery();
-            Set<UUID> before = new HashSet<>();
-            while (resultSet.next()) {
-                before.add(UUID.fromString(resultSet.getString("uuid")));
+    public void recycle(String applicationName, String key) {
+        synchronized (storage) {
+            try (PreparedStatement p = storage.getConnection().prepareStatement(COLLECT)) {
+                p.setString(1, applicationName);
+                p.setString(2, key);
+                p.setInt(3, maxNumberOfMessages);
+                p.executeUpdate();
+            } catch (SQLException e) {
+                throw new IllegalStateException("Failed to collect message history", e);
             }
-            resultSet.close();
-
-            connection = this.getStorage().getConnection();
-            sql = "SELECT * FROM [message] WHERE [item_application_name] = ? AND [item_key] = ? ORDER BY [last_update] DESC LIMIT ?;";
-            statement = connection.prepareStatement(sql);
-            statement.setString(1, applicationName);
-            statement.setString(2, key);
-            statement.setInt(3, this.getMaxNumberOfMessages());
-            resultSet = statement.executeQuery();
-            Date lastUpdate = null;
-            while (resultSet.next()) {
-                lastUpdate = new Date(resultSet.getLong("last_update"));
-            }
-            resultSet.close();
-            if (lastUpdate != null) {
-                sql = "DELETE FROM [message] WHERE [item_application_name] = ? AND [item_key] = ? AND [last_update] < ?";
-                statement = connection.prepareStatement(sql);
-                statement.setString(1, applicationName);
-                statement.setString(2, key);
-                statement.setLong(3, lastUpdate.getTime());
-                statement.executeUpdate();
-            }
-
-            sql = "SELECT * FROM [message] WHERE [item_application_name] = ? AND [item_key] = ?;";
-            statement = connection.prepareStatement(sql);
-            statement.setString(1, applicationName);
-            statement.setString(2, key);
-            resultSet = statement.executeQuery();
-            Set<UUID> after = new HashSet<>();
-            while (resultSet.next()) {
-                after.add(UUID.fromString(resultSet.getString("uuid")));
-            }
-            resultSet.close();
-
-            for (UUID messageUuid : before) {
-                if (!after.contains(messageUuid)) {
-                    this.getStorage().getAckService().removeAck(messageUuid);
-                }
-            }
-        } catch (SQLException exception) {
-            exception.printStackTrace();
         }
     }
 }

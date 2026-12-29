@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 474" width="900" height="474">
+<defs><marker id="end" orient="auto" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="10" refY="5.5"><path d="M0 1L10 5.5L0 10Z" fill="#52687b"/></marker></defs>
+<rect width="900" height="474" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#122e45"><rect x="4" y="5" width="257" height="104" fill="white" stroke="#52687b" stroke-width="1.5"/>
+<rect x="5" y="6" width="255" height="35" fill="#122e45" stroke="none" stroke-width="1.5"/>
+<text x="132" y="30" fill="white" font-size="19" text-anchor="middle" font-weight="700" >Worker</text>
+<text x="16" y="66" fill="#122e45" font-size="18" text-anchor="start" font-weight="400" >+ run()</text>
+<text x="16" y="92" fill="#52687b" font-size="18" text-anchor="start" font-weight="400" >轮询、重连</text>
+<rect x="322" y="5" width="257" height="104" fill="white" stroke="#52687b" stroke-width="1.5"/>
+<rect x="323" y="6" width="255" height="35" fill="#122e45" stroke="none" stroke-width="1.5"/>
+<text x="450" y="30" fill="white" font-size="19" text-anchor="middle" font-weight="700" >Node</text>
+<text x="334" y="66" fill="#122e45" font-size="18" text-anchor="start" font-weight="400" >+ propagateMessage()</text>
+<text x="334" y="92" fill="#52687b" font-size="18" text-anchor="start" font-weight="400" >协调提交与分发</text>
+<rect x="639" y="5" width="257" height="104" fill="white" stroke="#52687b" stroke-width="1.5"/>
+<rect x="640" y="6" width="255" height="35" fill="#edf4f4" stroke="none" stroke-width="1.5"/>
+<text x="767" y="30" fill="#007767" font-size="19" text-anchor="middle" font-weight="700" >«I» Overlay</text>
+<text x="651" y="66" fill="#122e45" font-size="18" text-anchor="start" font-weight="400" >+ calculateNodesToSync()</text>
+<text x="651" y="92" fill="#52687b" font-size="18" text-anchor="start" font-weight="400" >确定转发路径与目标集</text>
+<rect x="4" y="184" width="257" height="104" fill="white" stroke="#52687b" stroke-width="1.5"/>
+<rect x="5" y="185" width="255" height="35" fill="#122e45" stroke="none" stroke-width="1.5"/>
+<text x="132" y="209" fill="white" font-size="19" text-anchor="middle" font-weight="700" >Tracker</text>
+<text x="16" y="245" fill="#122e45" font-size="18" text-anchor="start" font-weight="400" >+ retry()  /  recordAck()</text>
+<text x="16" y="271" fill="#52687b" font-size="18" text-anchor="start" font-weight="400" >匹配响应与缺失副本</text>
+<rect x="322" y="184" width="257" height="104" fill="white" stroke="#52687b" stroke-width="1.5"/>
+<rect x="323" y="185" width="255" height="35" fill="#edf4f4" stroke="none" stroke-width="1.5"/>
+<text x="450" y="209" fill="#007767" font-size="19" text-anchor="middle" font-weight="700" >«I» ReplicaStorage</text>
+<text x="334" y="245" fill="#122e45" font-size="18" text-anchor="start" font-weight="400" >+ accept()</text>
+<text x="334" y="271" fill="#52687b" font-size="18" text-anchor="start" font-weight="400" >原子写入与幂等判断</text>
+<rect x="639" y="184" width="257" height="104" fill="white" stroke="#52687b" stroke-width="1.5"/>
+<rect x="640" y="185" width="255" height="35" fill="#edf4f4" stroke="none" stroke-width="1.5"/>
+<text x="767" y="209" fill="#007767" font-size="19" text-anchor="middle" font-weight="700" >«I» ClientDispatcher</text>
+<text x="651" y="245" fill="#122e45" font-size="18" text-anchor="start" font-weight="400" >+ notifyClients()</text>
+<text x="651" y="271" fill="#52687b" font-size="18" text-anchor="start" font-weight="400" >订阅者回调</text>
+<rect x="4" y="363" width="257" height="104" fill="white" stroke="#52687b" stroke-width="1.5"/>
+<rect x="5" y="364" width="255" height="35" fill="#122e45" stroke="none" stroke-width="1.5"/>
+<text x="132" y="388" fill="white" font-size="19" text-anchor="middle" font-weight="700" >SqliteAckService</text>
+<text x="16" y="424" fill="#122e45" font-size="18" text-anchor="start" font-weight="400" >+ recordAck()</text>
+<text x="16" y="450" fill="#52687b" font-size="18" text-anchor="start" font-weight="400" >合并确认集合</text>
+<rect x="322" y="363" width="257" height="104" fill="white" stroke="#52687b" stroke-width="1.5"/>
+<rect x="323" y="364" width="255" height="35" fill="#122e45" stroke="none" stroke-width="1.5"/>
+<text x="450" y="388" fill="white" font-size="19" text-anchor="middle" font-weight="700" >SqliteStorage</text>
+<text x="334" y="424" fill="#122e45" font-size="18" text-anchor="start" font-weight="400" >+ accept()</text>
+<text x="334" y="450" fill="#52687b" font-size="18" text-anchor="start" font-weight="400" >持有 JDBC 连接</text>
+<rect x="639" y="363" width="257" height="104" fill="white" stroke="#52687b" stroke-width="1.5"/>
+<rect x="640" y="364" width="255" height="35" fill="#122e45" stroke="none" stroke-width="1.5"/>
+<text x="767" y="388" fill="white" font-size="19" text-anchor="middle" font-weight="700" >SqliteMessageService</text>
+<text x="651" y="424" fill="#122e45" font-size="18" text-anchor="start" font-weight="400" >+ findMessages()</text>
+<text x="651" y="450" fill="#52687b" font-size="18" text-anchor="start" font-weight="400" >读取近期历史与基准</text>
+<path d="M262,57 L321,57" stroke="#52687b" stroke-width="1.8" fill="none" marker-end="url(#end)" />
+<path d="M580,57 L638,57" stroke="#52687b" stroke-width="1.8" fill="none" marker-end="url(#end)" />
+<path d="M132,110 L132,183" stroke="#52687b" stroke-width="1.8" fill="none" marker-end="url(#end)" stroke-dasharray="7 6" />
+<path d="M450,110 L450,183" stroke="#52687b" stroke-width="1.8" fill="none" marker-end="url(#end)" />
+<path d="M360,110 L220,183" stroke="#52687b" stroke-width="1.8" fill="none" marker-end="url(#end)" />
+<path d="M545,110 L714,183" stroke="#52687b" stroke-width="1.8" fill="none" marker-end="url(#end)" />
+<path d="M261,236 L321,236" stroke="#52687b" stroke-width="1.8" fill="none" marker-end="url(#end)" stroke-dasharray="7 6" />
+<path d="M450,362 L450,306" stroke="#52687b" stroke-width="1.8" fill="none" stroke-dasharray="7 6" />
+<path d="M439 306 L450 289 L461 306Z" stroke="#52687b" stroke-width="1.8" fill="white"/>
+<path d="M322,415 L262,415" stroke="#52687b" stroke-width="1.8" fill="none" marker-end="url(#end)" />
+<path d="M580,415 L638,415" stroke="#52687b" stroke-width="1.8" fill="none" marker-end="url(#end)" />
+<text x="95" y="153" fill="#52687b" font-size="17" text-anchor="middle" font-weight="400" >调度</text>
+<text x="259" y="140" fill="#52687b" font-size="17" text-anchor="middle" font-weight="400" >跟踪</text>
+<text x="479" y="153" fill="#52687b" font-size="17" text-anchor="middle" font-weight="400" >提交</text>
+<text x="672" y="142" fill="#52687b" font-size="17" text-anchor="middle" font-weight="400" >通知</text>
+<text x="482" y="337" fill="#52687b" font-size="17" text-anchor="middle" font-weight="400" >实现</text></g></svg>

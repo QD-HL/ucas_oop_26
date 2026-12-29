@@ -36,7 +36,8 @@ public class Worker implements Runnable {
 
     @Override
     public void run() {
-        while (!Thread.currentThread().isInterrupted() && this.getNode().isRunning()) {
+        while (!Thread.currentThread().isInterrupted() && this.getNode().isRunning()
+                && (this.getNode().getWorkingThread() == null || Thread.currentThread() == this.getNode().getWorkingThread())) {
             try {
                 LOGGER.info("[Worker] Reconnecting.");
                 this.getNode().reconnect(this.getNode().getNodeList());
@@ -47,12 +48,14 @@ public class Worker implements Runnable {
                 LOGGER.info("[Worker] Monitor CPU load.");
                 this.getNode().updateCpuLoad(1000);
                 LOGGER.info("[Worker] Current CPU load is {}.", this.getNode().getCurrentCpuLoad());
+            } catch (Exception exception) {
+                LOGGER.warn("Background pass failed", exception);
+            }
+            try {
                 Thread.sleep(INTERVAL);
             } catch (InterruptedException exception) {
                 LOGGER.info("[Worker] Interrupted.");
                 return;
-            } catch (Exception exception) {
-                exception.printStackTrace();
             }
         }
     }

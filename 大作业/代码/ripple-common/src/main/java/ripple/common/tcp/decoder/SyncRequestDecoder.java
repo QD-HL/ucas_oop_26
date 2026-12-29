@@ -12,6 +12,7 @@ package ripple.common.tcp.decoder;
 
 import io.netty.buffer.ByteBuf;
 import ripple.common.entity.Constants;
+import ripple.common.entity.UpdateMessage;
 import ripple.common.helper.TypeHelper;
 import ripple.common.tcp.Decoder;
 import ripple.common.tcp.Message;
@@ -42,6 +43,12 @@ public class SyncRequestDecoder implements Decoder {
         syncRequest.setLastUpdate(TypeHelper.readTimestamp(byteBuf));
         syncRequest.setLastUpdateServerId(TypeHelper.readSVarInt(byteBuf));
         syncRequest.setFromId(TypeHelper.readSVarInt(byteBuf));
+        if (byteBuf.isReadable() && Constants.MESSAGE_TYPE_INCREMENTAL_UPDATE.equals(syncRequest.getOperationType())) {
+            Date timestamp = TypeHelper.readTimestamp(byteBuf);
+            int source = TypeHelper.readSVarInt(byteBuf);
+            syncRequest.setRepairBase(new UpdateMessage(syncRequest.getBaseMessageUuid(), syncRequest.getApplicationName(),
+                    syncRequest.getKey(), TypeHelper.readString(byteBuf), timestamp, source));
+        }
         return syncRequest;
     }
 }

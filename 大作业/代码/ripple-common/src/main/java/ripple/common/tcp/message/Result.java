@@ -15,7 +15,8 @@ package ripple.common.tcp.message;
  */
 public enum Result {
     SUCCESS((byte) 0),
-    DUPLICATED((byte) 1);
+    DUPLICATED((byte) 1),
+    FAILED((byte) 2);
 
     private byte value;
 

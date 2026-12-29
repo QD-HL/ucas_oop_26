@@ -1,0 +1,110 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO]
+[INFO] ripple                                                             [pom]
+[INFO] ripple-common                                                      [jar]
+[INFO] ripple-server                                                      [jar]
+[INFO] ripple-client                                                      [jar]
+[INFO]
+[INFO] ---------------------------< ripple:ripple >----------------------------
+[INFO] Building ripple 1.0.0                                              [1/4]
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] ------------------------< ripple:ripple-common >------------------------
+[INFO] Building ripple-common 1.0.0                                       [2/4]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ ripple-common ---
+[INFO] Using 'utf-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory <project>/ripple-common/src/main/resources
+[INFO]
+[INFO] --- maven-compiler-plugin:3.5.1:compile (default-compile) @ ripple-common ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 132 source files to <project>/ripple-common/target/classes
+[INFO]
+[INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ ripple-common ---
+[INFO] Using 'utf-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory <project>/ripple-common/src/test/resources
+[INFO]
+[INFO] --- maven-compiler-plugin:3.5.1:testCompile (default-testCompile) @ ripple-common ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 3 source files to <project>/ripple-common/target/test-classes
+[INFO]
+[INFO] --- maven-surefire-plugin:2.12.4:test (default-test) @ ripple-common ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- maven-jar-plugin:2.4:jar (default-jar) @ ripple-common ---
+[INFO] Building jar: <project>/ripple-common/target/ripple-common.jar
+[INFO]
+[INFO] ------------------------< ripple:ripple-server >------------------------
+[INFO] Building ripple-server 1.0.0                                       [3/4]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ ripple-server ---
+[INFO] Using 'utf-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory <project>/ripple-server/src/main/resources
+[INFO]
+[INFO] --- maven-compiler-plugin:3.5.1:compile (default-compile) @ ripple-server ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 69 source files to <project>/ripple-server/target/classes
+[INFO]
+[INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ ripple-server ---
+[INFO] Using 'utf-8' encoding to copy filtered resources.
+[INFO] Copying 1 resource
+[INFO]
+[INFO] --- maven-compiler-plugin:3.5.1:testCompile (default-testCompile) @ ripple-server ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 3 source files to <project>/ripple-server/target/test-classes
+[INFO]
+[INFO] --- maven-surefire-plugin:2.12.4:test (default-test) @ ripple-server ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- maven-jar-plugin:3.2.0:jar (default-jar) @ ripple-server ---
+[INFO] Building jar: <project>/ripple-server/target/ripple-server.jar
+[INFO]
+[INFO] --- maven-assembly-plugin:3.3.0:single (make-zip) @ ripple-server ---
+[INFO] Reading assembly descriptor: assembly.xml
+[INFO] Building tar: <project>/ripple-server/target/ripple-server-publish.tar.gz
+[INFO]
+[INFO] ------------------------< ripple:ripple-client >------------------------
+[INFO] Building ripple-client 1.0.0                                       [4/4]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ ripple-client ---
+[INFO] Using 'utf-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory <project>/ripple-client/src/main/resources
+[INFO]
+[INFO] --- maven-compiler-plugin:3.5.1:compile (default-compile) @ ripple-client ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 34 source files to <project>/ripple-client/target/classes
+[INFO]
+[INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ ripple-client ---
+[INFO] Using 'utf-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory <project>/ripple-client/src/test/resources
+[INFO]
+[INFO] --- maven-compiler-plugin:3.5.1:testCompile (default-testCompile) @ ripple-client ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- maven-surefire-plugin:2.12.4:test (default-test) @ ripple-client ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- maven-jar-plugin:3.2.0:jar (default-jar) @ ripple-client ---
+[INFO] Building jar: <project>/ripple-client/target/ripple-client.jar
+[INFO]
+[INFO] --- maven-assembly-plugin:3.3.0:single (make-zip) @ ripple-client ---
+[INFO] Reading assembly descriptor: assembly.xml
+[INFO] Building tar: <project>/ripple-client/target/ripple-client-publish.tar.gz
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for ripple 1.0.0:
+[INFO]
+[INFO] ripple ............................................. SUCCESS [  0.002 s]
+[INFO] ripple-common ...................................... SUCCESS [  2.241 s]
+[INFO] ripple-server ...................................... SUCCESS [  2.991 s]
+[INFO] ripple-client ...................................... SUCCESS [  1.372 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.678 s
+[INFO] Finished at: 2026-12-29T20:41:32+08:00
+[INFO] ------------------------------------------------------------------------

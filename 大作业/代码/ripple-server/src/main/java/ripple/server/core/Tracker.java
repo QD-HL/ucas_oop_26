@@ -11,14 +11,22 @@
 package ripple.server.core;
 
 import io.netty.channel.Channel;
+import ripple.common.tcp.message.Result;
+import ripple.common.tcp.message.SyncRequest;
+import ripple.common.tcp.message.SyncResponse;
+import java.util.concurrent.TimeUnit;
+import io.netty.util.concurrent.ScheduledFuture;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ripple.common.entity.AbstractMessage;
 import ripple.common.entity.Ack;
+import ripple.common.entity.IncrementalUpdateMessage;
+import ripple.common.entity.UpdateMessage;
 import ripple.common.entity.NodeMetadata;
 import ripple.server.core.overlay.Overlay;
 import ripple.server.helper.Api;
 
+import java.util.AbstractMap.SimpleImmutableEntry;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -57,85 +65,149 @@ public class Tracker {
         this.setOverlay(overlay);
     }
 
-    private Map<UUID, AbstractMessage> getPendingMessages() {
-        Map<UUID, AbstractMessage> map = new ConcurrentHashMap<>();
-        List<Ack> ackList = this.getNode().getStorage().getAckService().getAllAcks();
-        for (Ack ack : ackList) {
-            AbstractMessage message = this.getNode().getStorage().getMessageService().getMessageByUuid(ack.getMessageUuid());
-            map.put(message.getUuid(), message);
+    // Only server-to-server requests participate in replica confirmation.
+    private final Map<UUID, PendingSync> pending = new ConcurrentHashMap<>();
+
+    // A worker retry may overlap the first send. Allow one attempt per replica.
+    private final Map<Map.Entry<UUID,Integer>, UUID> inFlight = new ConcurrentHashMap<>();
+
+    private static final class PendingSync {
+        final Channel channel;
+        final UUID messageId;
+        final int sourceId, targetId;
+        final Map.Entry<UUID,Integer> key;
+        volatile ScheduledFuture<?> expiry;
+
+        PendingSync(Channel channel, SyncRequest request, int targetId) {
+            this.channel = channel;
+            this.messageId = request.getMessageUuid();
+            this.sourceId = request.getLastUpdateServerId();
+            this.targetId = targetId;
+            this.key = new SimpleImmutableEntry<>(messageId, targetId);
         }
-        return map;
+    }
+
+    void sendSync(Channel channel, AbstractMessage message, int targetId) {
+        sendSync(channel, message, targetId, null);
+    }
+
+    private void sendSync(Channel channel, AbstractMessage message, int targetId, UpdateMessage repairBase) {
+        if (!channel.isActive()) return;
+        SyncRequest request = Api.createSync(message);
+        request.setRepairBase(repairBase);
+        request.setFromId(node.getId());
+        UUID id = request.getUuid();
+        PendingSync entry = new PendingSync(channel, request, targetId);
+        if (inFlight.putIfAbsent(entry.key, id) != null) return;
+        pending.put(id, entry);
+        try {
+            // Time out this attempt only. The persistent ACK remains eligible for retry.
+            entry.expiry = channel.eventLoop().schedule(() -> {
+                forget(id, entry);
+            }, 10, TimeUnit.SECONDS);
+            channel.writeAndFlush(request).addListener(future -> {
+                if (!future.isSuccess()) forget(id, entry);
+            });
+        } catch (RuntimeException e) {
+            forget(id, entry);
+            throw e;
+        }
+    }
+
+    private boolean forget(UUID id, PendingSync entry) {
+        if (!pending.remove(id, entry)) return false;
+        inFlight.remove(entry.key, id);
+        if (entry.expiry != null) entry.expiry.cancel(false);
+        return true;
+    }
+
+    public void disconnected(Channel channel) {
+        pending.forEach((id, entry) -> {
+            if (entry.channel == channel) forget(id, entry);
+        });
+    }
+
+    public void onSyncResponse(Channel channel, SyncResponse response) {
+        UUID id = response.getUuid();
+        PendingSync entry = pending.get(id);
+        if (entry == null || entry.channel != channel || !forget(id, entry)) return;
+        if (response.getResult() == Result.SUCCESS || response.getResult() == Result.DUPLICATED) {
+            recordAck(entry.messageId, entry.sourceId, entry.targetId);
+        }
     }
 
     public void retry() {
-        Set<UUID> keys = this.getPendingMessages().keySet();
-        for (UUID uuid : keys) {
-            this.retrySending(uuid);
+        List<Ack> acks = node.getStorage().getAckService().getAllAcks();
+        if (acks == null) return;
+        for (Ack ack : acks) {
+            if (ack.getAckNodes().containsAll(ack.getNodeList())) continue;
+            try {
+                retrySending(ack.getMessageUuid());
+            } catch (RuntimeException failure) {
+                LOGGER.warn("Deferring retry of {}", ack.getMessageUuid(), failure);
+            }
         }
     }
 
     public void retrySending(UUID messageUuid) {
-        try {
-            Set<Integer> nodeList = this.getNodesToRetry(messageUuid);
-            AbstractMessage message = this.getPendingMessages().get(messageUuid);
-            for (Integer id : nodeList) {
-                NodeMetadata metadata = this.getNode().findServerById(id);
-                LOGGER.info("[Tracker] Retry sync {} with server {}:{}.", message.getType(), metadata.getAddress(), metadata.getPort());
-                Channel channel = this.getNode().getApiServer().findChannel(metadata.getAddress(), metadata.getPort());
-                if (channel == null) {
-                    LOGGER.info("[Tracker] Node-{} ({}:{}) is unreachable, skipping.", metadata.getId(), metadata.getAddress(), metadata.getPort());
-                } else {
-                    Api.sync(channel, message);
-                    LOGGER.info("[Tracker] Record ACK of message {} from server {} to server {}.", message.getUuid(), metadata.getId(), message.getLastUpdateServerId());
-                    this.recordAck(message.getUuid(), message.getLastUpdateServerId(), metadata.getId());
-                }
+        Set<Integer> missing = getNodesToRetry(messageUuid);
+        if (missing.isEmpty()) return;
+        AbstractMessage message = node.getStorage().getMessageService().getMessageByUuid(messageUuid);
+        if (message == null) return; // Recycled after the ACK snapshot.
+        UpdateMessage base = null;
+        if (message instanceof IncrementalUpdateMessage) {
+            UUID baseId = ((IncrementalUpdateMessage) message).getBaseMessageUuid();
+            AbstractMessage original = node.getStorage().getMessageService().getMessageByUuid(baseId);
+            if (!(original instanceof UpdateMessage)) {
+                LOGGER.warn("Missing base {} for {}", baseId, messageUuid);
+                return;
             }
-        } catch (Exception exception) {
-            exception.printStackTrace();
+            base = (UpdateMessage) original;
+        }
+        for (Integer id : missing) {
+            NodeMetadata metadata = node.findServerById(id);
+            if (metadata == null || id == node.getId()) continue;
+            Channel channel = node.getApiServer().findChannel(metadata.getAddress(), metadata.getPort());
+            if (channel == null || !channel.isWritable()) continue;
+            try {
+                sendSync(channel, message, id, base);
+            } catch (RuntimeException failure) {
+                LOGGER.warn("Deferring retry of {} to node {}", messageUuid, id, failure);
+            }
         }
     }
 
-    public void initProgress(AbstractMessage message) {
-        LOGGER.info("[Tracker] Initialize ACK progress of message {} (application name = {}, key = {})."
-                , message.getUuid(), message.getApplicationName(), message.getKey());
-        this.getPendingMessages().put(message.getUuid(), message);
-        List<Integer> nodeList = new ArrayList<>();
-        List<NodeMetadata> toCollect = this.getOverlay().calculateNodesToCollectAck(message);
-        for (NodeMetadata metadata : toCollect) {
-            LOGGER.info("[Tracker] Attempting to collect ACK of message {} from server {}({}:{})."
-                    , message.getUuid(), metadata.getId(), metadata.getAddress(), metadata.getPort());
-            nodeList.add(metadata.getId());
+    List<Integer> targetsFor(AbstractMessage message) {
+        List<Integer> targets = new ArrayList<>();
+        targets.add(node.getId());
+        for (NodeMetadata peer : overlay.calculateNodesToCollectAck(message)) {
+            if (peer.getId() != node.getId()) targets.add(peer.getId());
         }
-        this.getNode().getStorage().getAckService().initAck(message.getUuid(), nodeList);
-        this.getNode().getStorage().getAckService().recordAck(message.getUuid(), this.getNode().getId());
+        return targets;
     }
 
     public void recordAck(UUID messageUuid, int sourceId, int nodeId) {
-        if (this.getNode().getStorage().getAckService().getAck(messageUuid) != null) {
-            // Update local progress
-            LOGGER.info("[Tracker] Update local ACK progress of message {} from server {}.", messageUuid, nodeId);
-            this.getNode().getStorage().getAckService().recordAck(messageUuid, nodeId);
-        } else {
-            // Transfer ACK to the original sender
-            LOGGER.info("[Tracker] Resend ACK of message {} from server {} to message source {}.", messageUuid, nodeId, sourceId);
-            NodeMetadata metadata = this.getNode().findServerById(sourceId);
-            Channel channel = this.getNode().getApiServer().findChannel(metadata.getAddress(), metadata.getPort());
-            Api.ack(channel, messageUuid, sourceId, nodeId);
+        if (sourceId == node.getId()) {
+            // A late ACK for a recycled version terminates here, never forward to self.
+            Ack ack = node.getStorage().getAckService().getAck(messageUuid);
+            if (ack != null && ack.getNodeList().contains(nodeId) && !ack.getAckNodes().contains(nodeId)) {
+                node.getStorage().getAckService().recordAck(messageUuid, nodeId);
+            }
+            return;
         }
+        NodeMetadata source = node.findServerById(sourceId);
+        if (source == null) return;
+        Channel channel = node.getApiServer().findChannel(source.getAddress(), source.getPort());
+        if (channel != null) Api.ack(channel, messageUuid, sourceId, nodeId);
     }
 
     public Set<Integer> getNodesToRetry(UUID messageUuid) {
-        if (!this.getPendingMessages().containsKey(messageUuid)) {
-            return null;
+        Ack ack = node.getStorage().getAckService().getAck(messageUuid);
+        Set<Integer> missing = new HashSet<>();
+        if (ack != null) {
+            missing.addAll(ack.getNodeList());
+            missing.removeAll(ack.getAckNodes());
         }
-        Ack ack = this.getNode().getStorage().getAckService().getAck(messageUuid);
-
-        Set<Integer> ret = new HashSet<>();
-        for (Integer id : ack.getNodeList()) {
-            if (!ack.getAckNodes().contains(id)) {
-                ret.add(id);
-            }
-        }
-        return ret;
+        return missing;
     }
 }

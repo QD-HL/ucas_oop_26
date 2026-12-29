@@ -1,6 +1,8 @@
-# 测试结果与真机抓包总览
+# 测试结果与复现入口
 
-本目录存放 Ripple 3.3 网络带宽优化的全部真机三节点集群测试结果、原始 `tcpdump` 抓包（`.pcap`）与复现脚本，按实验主题分为四个子目录：
+本目录按实验阶段保存数据。请从 [06 终版验证](06-终版验证/) 开始。核心证据包括 [120 批带宽对照](06-终版验证/results/summary.csv)、[进程重启与丢响应](06-终版验证/results/cold.jsonl)、[离线存储](06-终版验证/results/final-storage.csv) 和 [协议模型](06-终版验证/results/model.json)。[05 第三版验证](05-第三版验证/) 保存汇报时的结果和复用的测试程序。
+
+01–04 是历史抓包。其中 03、04 的 IPv4 总量包含协议头和重传，06 的帧字节在 TCP 发送之前计数，两者口径不同。
 
 | 目录 | 内容说明 | 原始抓包数 |
 |---|---|---:|
@@ -10,15 +12,13 @@
 | [04-多客户端扇出实测/](./04-多客户端扇出实测/) | 3 服务端 + `k = 1 / 2 / 4 / 8` 独立客户端 JVM 的 4B 与 1KiB JSON 订阅扇出真机对照实测 | 16 份 `.pcap` |
 | [scripts/](./scripts/) | 弱网与多客户端扇出自动化复现脚本（`run_weaknet_benchmark.py`、`run_fanout_benchmark.py`） | — |
 
-## 复现命令（WSL2 / Linux）
+## 复核终版
+
+在本目录下执行以下命令。第一条读取已保存的记录，第二条在独立回环网络中重做对照。完整环境要求见 [复现实验说明](06-终版验证/README.md)。
 
 ```bash
-# 全量 38 项单元测试
-cd 大作业/代码 && mvn test
-
-# 5 场景 tc netem 边缘弱网真机对照
-sudo python3 大作业/测试结果/scripts/run_weaknet_benchmark.py
-
-# k=1/2/4/8 多客户端扇出真机对照
-sudo python3 大作业/测试结果/scripts/run_fanout_benchmark.py
+python3 -B 06-终版验证/check.py 06-终版验证/results
+python3 -B 06-终版验证/reproduce.py /tmp/ripple-lab-new
 ```
+
+历史第二版对应本仓库 [70228bf](https://github.com/QD-HL/ucas_oop_26/tree/70228bf8feca1b1e5f4568596ea9bee7eea9b956/大作业/代码)。原有 scripts 中的脚本需要匹配当时的目录和网络环境。复核终版无需运行这些脚本。

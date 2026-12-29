@@ -14,7 +14,17 @@ import ripple.common.storage.AckService;
 import ripple.common.storage.ItemService;
 import ripple.common.storage.MessageService;
 import ripple.common.storage.RecycleStrategy;
-import ripple.common.storage.Storage;
+import ripple.common.storage.ReplicaStorage;
+import ripple.common.entity.AbstractMessage;
+import ripple.common.entity.Constants;
+import ripple.common.entity.IncrementalUpdateMessage;
+import ripple.common.entity.UpdateMessage;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.List;
+import java.util.UUID;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -24,8 +34,16 @@ import java.sql.Statement;
 /**
  * @author Zhen Tang
  */
-public class SqliteStorage implements Storage {
+public class SqliteStorage implements ReplicaStorage {
+    private static final Logger LOG = LoggerFactory.getLogger(SqliteStorage.class);
+    private long highWater;
     private String location;
+
+    @Override
+    public synchronized long nextTimestamp() {
+        highWater = Math.max(System.currentTimeMillis(), Math.addExact(highWater, 1));
+        return highWater;
+    }
     private Connection connection;
     private ItemService itemService;
     private MessageService messageService;
@@ -99,13 +117,14 @@ public class SqliteStorage implements Storage {
             this.setConnection(DriverManager.getConnection("jdbc:sqlite:" + this.getLocation()));
             this.initTables();
         } catch (SQLException exception) {
-            exception.printStackTrace();
+            close();
+            throw new IllegalStateException("Unable to initialize SQLite", exception);
         }
     }
 
-    private void initTables() {
-        try {
-            Statement statement = this.getConnection().createStatement();
+    private void initTables() throws SQLException {
+        try (Statement statement = connection.createStatement()) {
+            statement.execute("PRAGMA synchronous = FULL;");
             statement.execute("PRAGMA foreign_keys = ON;");
 
             // Item: application_name, item_key
@@ -136,13 +155,85 @@ public class SqliteStorage implements Storage {
                     "PRIMARY KEY ([message_uuid]), " +
                     "FOREIGN KEY ([message_uuid]) REFERENCES [message]([uuid]) ON DELETE CASCADE ON UPDATE CASCADE);");
 
-        } catch (Exception exception) {
-            exception.printStackTrace();
+
+            statement.execute("CREATE INDEX IF NOT EXISTS msg_order ON message(" +
+                    "item_application_name, item_key, last_update DESC, last_update_id DESC, uuid DESC)");
+            try (ResultSet rs = statement.executeQuery("SELECT COALESCE(MAX(last_update),0) FROM message")) {
+                if (rs.next()) highWater = rs.getLong(1);
+            }
+            // A receipt survives payload collection. It is not a second copy of the value.
+            statement.execute("CREATE TABLE IF NOT EXISTS retired(uuid TEXT PRIMARY KEY NOT NULL) WITHOUT ROWID");
+            statement.execute("CREATE TRIGGER IF NOT EXISTS remember_retired AFTER DELETE ON message " +
+                    "BEGIN INSERT OR IGNORE INTO retired(uuid) VALUES (OLD.uuid); END");
+        }
+    }
+
+    private boolean committed(UUID id) throws SQLException {
+        try (PreparedStatement q = connection.prepareStatement(
+                "SELECT 1 FROM message WHERE uuid=? UNION ALL SELECT 1 FROM retired WHERE uuid=? LIMIT 1")) {
+            q.setString(1, id.toString());
+            q.setString(2, id.toString());
+            try (ResultSet rs = q.executeQuery()) { return rs.next(); }
+        }
+    }
+
+    private void ensureBase(IncrementalUpdateMessage delta, UpdateMessage repair) throws SQLException {
+        if (!Constants.ATOMIC_OPERATION_ADD_ENTRY.equals(delta.getAtomicOperation())
+                && !Constants.ATOMIC_OPERATION_REMOVE_ENTRY.equals(delta.getAtomicOperation())) {
+            throw new SQLException("Unsupported delta operation");
+        }
+        AbstractMessage base = messageService.getMessageByUuid(delta.getBaseMessageUuid());
+        boolean missing = base == null;
+        if (missing) base = repair;
+        if (!(base instanceof UpdateMessage) || !base.getUuid().equals(delta.getBaseMessageUuid())
+                || !base.getKey().equals(delta.getKey())
+                || !base.getApplicationName().equals(delta.getApplicationName())) {
+            throw new SQLException("No matching full base for delta");
+        }
+        // A restored dependency is not a new publication. Do not re-dispatch its callbacks.
+        if (missing && !messageService.newMessage(base)) throw new SQLException("Base insert failed");
+    }
+
+    // All services using this single JDBC connection take the same reentrant monitor.
+    // No callback, network write or response is allowed inside the transaction.
+    @Override
+    public synchronized Write accept(AbstractMessage message, List<Integer> targets, UpdateMessage repairBase) {
+        try {
+            if (committed(message.getUuid())) return Write.ALREADY_COMMITTED;
+            connection.setAutoCommit(false);
+            try {
+                itemService.newItem(message.getApplicationName(), message.getKey());
+                if (message instanceof IncrementalUpdateMessage) {
+                    ensureBase((IncrementalUpdateMessage) message, targets == null ? repairBase : null);
+                }
+                if (!messageService.newMessage(message)) throw new SQLException("Message insert failed");
+                if (targets != null && (!ackService.initAck(message.getUuid(), targets)
+                        || !ackService.recordAck(message.getUuid(), message.getLastUpdateServerId()))) {
+                    throw new SQLException("ACK initialization failed");
+                }
+                recycleStrategy.recycle(message.getApplicationName(), message.getKey());
+                connection.commit();
+                highWater = Math.max(highWater, message.getLastUpdate().getTime());
+                return Write.INSERTED;
+            } catch (Exception failure) {
+                try {
+                    connection.rollback();
+                } catch (SQLException rollbackFailure) {
+                    failure.addSuppressed(rollbackFailure);
+                    close(); // Never turn auto-commit back on after a failed rollback.
+                }
+                throw failure;
+            } finally {
+                if (!connection.isClosed()) connection.setAutoCommit(true);
+            }
+        } catch (Exception failure) {
+            LOG.warn("Rejected message {}: {}", message.getUuid(), failure.toString());
+            return Write.REJECTED;
         }
     }
 
     @Override
-    public void close() {
+    public synchronized void close() {
         try {
             if (this.getConnection() != null) {
                 this.getConnection().close();

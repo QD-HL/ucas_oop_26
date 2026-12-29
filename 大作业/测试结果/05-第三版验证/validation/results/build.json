@@ -1,0 +1,17 @@
+{
+  "upstream": {
+    "zip": "Ripple-468e9cb.zip",
+    "sha256": "08c6cb597733406d6754816c310fca473bd0d697642d82663107c6151cb230f9",
+    "maven": 0
+  },
+  "P2": {
+    "zip": "../P2-backup.zip",
+    "sha256": "15640225f35046ab4b80da7833c92ded4183869a907f6bbb84dda255746b1329",
+    "maven": 0
+  },
+  "P3": {
+    "zip": "../Ripple-P3-src.zip",
+    "sha256": "cd3c3ab7c2e8dd792fbba5ee24e228c464d943053091fc286a109bf817c1c7c2",
+    "maven": 0
+  }
+}

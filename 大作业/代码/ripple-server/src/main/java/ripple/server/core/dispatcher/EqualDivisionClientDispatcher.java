@@ -73,7 +73,7 @@ public class EqualDivisionClientDispatcher implements ClientDispatcher {
                 LOGGER.info("[EqualDivisionClientDispatcher] Node-{}: Sync {} message ({}) to client {}:{}."
                         , this.getNode().getId(), message.getType(), message.getUuid(), metadata.getAddress(), metadata.getPort());
                 Channel channel = this.getNode().getApiServer().findChannel(metadata.getAddress(), metadata.getPort());
-                Api.sync(channel, message);
+                if (channel != null) Api.sync(channel, message);
             } else {
                 ClientMetadata metadata = list.get(0);
                 List<ClientMetadata> remaining = list.subList(1, list.size());
@@ -85,7 +85,7 @@ public class EqualDivisionClientDispatcher implements ClientDispatcher {
                 LOGGER.info("[EqualDivisionClientDispatcher] Node-{}: Dispatch {} message ({}) to client {}:{}, Signature = {}."
                         , this.getNode().getId(), message.getType(), message.getUuid(), metadata.getAddress(), metadata.getPort(), signature);
                 Channel channel = this.getNode().getApiServer().findChannel(metadata.getAddress(), metadata.getPort());
-                Api.dispatch(channel, signature, message);
+                if (channel != null) Api.dispatch(channel, signature, message);
             }
         }
         return true;

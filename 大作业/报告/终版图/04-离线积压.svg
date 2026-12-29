@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 235" width="900" height="235">
+<defs><marker id="end" orient="auto" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="10" refY="5.5"><path d="M0 1L10 5.5L0 10Z" fill="#52687b"/></marker></defs>
+<rect width="900" height="235" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#122e45"><text x="0" y="23" fill="#122e45" font-size="20" text-anchor="start" font-weight="700" >A 库内的待确认消息数</text>
+<text x="0" y="64" fill="#122e45" font-size="18" text-anchor="start" font-weight="400" >写入 3 次</text>
+<rect x="155" y="51" width="3.63" height="16" fill="#007767" stroke="none" stroke-width="1.5"/>
+<text x="168" y="66" fill="#007767" font-size="18" text-anchor="start" font-weight="700" >3</text>
+<rect x="155" y="69" width="3.63" height="10" fill="#b05230" stroke="none" stroke-width="1.5"/>
+<text x="170" y="80" fill="#a74c2e" font-size="16" text-anchor="start" font-weight="400" >3</text>
+<text x="0" y="110" fill="#122e45" font-size="18" text-anchor="start" font-weight="400" >写入 50 次</text>
+<rect x="155" y="97" width="60.5" height="16" fill="#007767" stroke="none" stroke-width="1.5"/>
+<text x="225" y="112" fill="#007767" font-size="18" text-anchor="start" font-weight="700" >50</text>
+<rect x="155" y="115" width="3.63" height="10" fill="#b05230" stroke="none" stroke-width="1.5"/>
+<text x="170" y="126" fill="#a74c2e" font-size="16" text-anchor="start" font-weight="400" >3</text>
+<text x="0" y="156" fill="#122e45" font-size="18" text-anchor="start" font-weight="400" >写入 200 次</text>
+<rect x="155" y="143" width="242.0" height="16" fill="#007767" stroke="none" stroke-width="1.5"/>
+<text x="406" y="158" fill="#007767" font-size="18" text-anchor="start" font-weight="700" >200</text>
+<rect x="155" y="161" width="3.63" height="10" fill="#b05230" stroke="none" stroke-width="1.5"/>
+<text x="170" y="172" fill="#a74c2e" font-size="16" text-anchor="start" font-weight="400" >3</text>
+<text x="0" y="202" fill="#122e45" font-size="18" text-anchor="start" font-weight="400" >写入 500 次</text>
+<rect x="155" y="189" width="605.0" height="16" fill="#007767" stroke="none" stroke-width="1.5"/>
+<text x="769" y="204" fill="#007767" font-size="18" text-anchor="start" font-weight="700" >500</text>
+<rect x="155" y="207" width="3.63" height="10" fill="#b05230" stroke="none" stroke-width="1.5"/>
+<text x="170" y="218" fill="#a74c2e" font-size="16" text-anchor="start" font-weight="400" >3</text>
+<rect x="645" y="7" width="23" height="14" fill="#007767" stroke="none" stroke-width="1.5"/>
+<text x="677" y="20" fill="#122e45" font-size="18" text-anchor="start" font-weight="400" >终版</text>
+<rect x="752" y="7" width="23" height="14" fill="#b05230" stroke="none" stroke-width="1.5"/>
+<text x="784" y="20" fill="#122e45" font-size="18" text-anchor="start" font-weight="400" >第三版</text>
+<path d="M154,42 L154,227" stroke="#52687b" stroke-width="1.8" fill="none" /></g></svg>

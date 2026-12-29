@@ -1,0 +1,735 @@
+MEASURE	network	interfaces=lo	externalRoutes=0
+MEASURE	cluster	branch=1	channels=9	health=3x3	storage=sqlite
+MEASURE	sample	i=1	pub=63	kind=test	valueB=1043	wireB=1952	checkedUs=23343	whenMs=33
+MEASURE	sample	i=2	pub=13	kind=test	valueB=1044	wireB=1956	checkedUs=19240	whenMs=287
+MEASURE	sample	i=3	pub=142	kind=test	valueB=1044	wireB=1954	checkedUs=14332	whenMs=498
+MEASURE	sample	i=4	pub=59	kind=test	valueB=1044	wireB=1957	checkedUs=16545	whenMs=707
+MEASURE	sample	i=5	pub=730	kind=test	valueB=1044	wireB=1956	checkedUs=16933	whenMs=921
+MEASURE	sample	i=6	pub=96	kind=test	valueB=1045	wireB=1946	checkedUs=16753	whenMs=1142
+MEASURE	sample	i=7	pub=73	kind=test	valueB=1045	wireB=1951	checkedUs=14443	whenMs=1348
+MEASURE	sample	i=8	pub=771	kind=test	valueB=1045	wireB=1962	checkedUs=16546	whenMs=1552
+MEASURE	sample	i=9	pub=123	kind=test	valueB=1045	wireB=1942	checkedUs=14419	whenMs=1761
+MEASURE	sample	i=10	pub=577	kind=test	valueB=1045	wireB=1941	checkedUs=14257	whenMs=1970
+MEASURE	sample	i=11	pub=164	kind=test	valueB=1045	wireB=1953	checkedUs=18995	whenMs=2178
+MEASURE	sample	i=12	pub=479	kind=test	valueB=1045	wireB=1953	checkedUs=14525	whenMs=2384
+MEASURE	sample	i=13	pub=129	kind=test	valueB=1045	wireB=1941	checkedUs=16763	whenMs=2597
+MEASURE	sample	i=14	pub=413	kind=test	valueB=1045	wireB=1942	checkedUs=14207	whenMs=2794
+MEASURE	sample	i=15	pub=663	kind=test	valueB=1045	wireB=1946	checkedUs=14263	whenMs=3000
+MEASURE	sample	i=16	pub=382	kind=test	valueB=1045	wireB=1957	checkedUs=14456	whenMs=3207
+MEASURE	sample	i=17	pub=627	kind=test	valueB=1045	wireB=1945	checkedUs=14528	whenMs=3408
+MEASURE	sample	i=18	pub=774	kind=test	valueB=1045	wireB=1945	checkedUs=14339	whenMs=3610
+MEASURE	sample	i=19	pub=589	kind=test	valueB=1045	wireB=1943	checkedUs=14608	whenMs=3811
+MEASURE	sample	i=20	pub=678	kind=test	valueB=1045	wireB=1946	checkedUs=14571	whenMs=4012
+MEASURE	sample	i=21	pub=942	kind=test	valueB=1045	wireB=1948	checkedUs=14798	whenMs=4212
+MEASURE	sample	i=22	pub=399	kind=test	valueB=1045	wireB=1947	checkedUs=12080	whenMs=4411
+MEASURE	sample	i=23	pub=767	kind=test	valueB=1045	wireB=1939	checkedUs=16595	whenMs=4617
+MEASURE	sample	i=24	pub=326	kind=test	valueB=1045	wireB=1950	checkedUs=12139	whenMs=4812
+MEASURE	sample	i=25	pub=876	kind=test	valueB=1045	wireB=1945	checkedUs=14331	whenMs=5015
+MEASURE	sample	i=26	pub=358	kind=test	valueB=1045	wireB=1955	checkedUs=12275	whenMs=5215
+MEASURE	sample	i=27	pub=725	kind=test	valueB=1045	wireB=1942	checkedUs=14660	whenMs=5418
+MEASURE	sample	i=28	pub=483	kind=test	valueB=1045	wireB=1946	checkedUs=13271	whenMs=5617
+MEASURE	sample	i=29	pub=579	kind=test	valueB=1045	wireB=1945	checkedUs=11883	whenMs=5818
+MEASURE	sample	i=30	pub=938	kind=test	valueB=1045	wireB=1952	checkedUs=16015	whenMs=6023
+MEASURE	sample	i=31	pub=896	kind=test	valueB=1045	wireB=1955	checkedUs=12357	whenMs=6220
+MEASURE	sample	i=32	pub=10	kind=test	valueB=1045	wireB=1948	checkedUs=14332	whenMs=6424
+MEASURE	sample	i=33	pub=863	kind=test	valueB=1045	wireB=1936	checkedUs=14461	whenMs=6623
+MEASURE	sample	i=34	pub=211	kind=test	valueB=1045	wireB=1936	checkedUs=14615	whenMs=6825
+MEASURE	sample	i=35	pub=527	kind=test	valueB=1045	wireB=1952	checkedUs=14536	whenMs=7024
+MEASURE	sample	i=36	pub=821	kind=test	valueB=1045	wireB=1935	checkedUs=14508	whenMs=7227
+MEASURE	sample	i=37	pub=661	kind=test	valueB=1045	wireB=1958	checkedUs=23963	whenMs=7451
+MEASURE	sample	i=38	pub=800	kind=test	valueB=1045	wireB=1958	checkedUs=12091	whenMs=7627
+MEASURE	sample	i=39	pub=227	kind=test	valueB=1045	wireB=1944	checkedUs=12221	whenMs=7830
+MEASURE	sample	i=40	pub=857	kind=test	valueB=1045	wireB=1954	checkedUs=14967	whenMs=8031
+MEASURE	sample	i=41	pub=189	kind=test	valueB=1045	wireB=1950	checkedUs=11945	whenMs=8229
+MEASURE	sample	i=42	pub=564	kind=test	valueB=1045	wireB=1949	checkedUs=12086	whenMs=8431
+MEASURE	sample	i=43	pub=121	kind=test	valueB=1045	wireB=1955	checkedUs=12340	whenMs=8632
+MEASURE	sample	i=44	pub=299	kind=test	valueB=1045	wireB=1958	checkedUs=12103	whenMs=8833
+MEASURE	sample	i=45	pub=922	kind=test	valueB=1045	wireB=1943	checkedUs=12390	whenMs=9034
+MEASURE	sample	i=46	pub=594	kind=test	valueB=1045	wireB=1954	checkedUs=11939	whenMs=9233
+MEASURE	sample	i=47	pub=948	kind=test	valueB=1045	wireB=1959	checkedUs=12863	whenMs=9436
+MEASURE	sample	i=48	pub=74	kind=test	valueB=1045	wireB=1950	checkedUs=12172	whenMs=9638
+MEASURE	sample	i=49	pub=994	kind=test	valueB=1045	wireB=1950	checkedUs=12236	whenMs=9839
+MEASURE	sample	i=50	pub=608	kind=test	valueB=1047	wireB=1939	checkedUs=12163	whenMs=10042
+MEASURE	sample	i=51	pub=837	kind=test	valueB=1047	wireB=1949	checkedUs=9664	whenMs=10242
+MEASURE	sample	i=52	pub=496	kind=test	valueB=1047	wireB=1954	checkedUs=12584	whenMs=10446
+MEASURE	sample	i=53	pub=837	kind=test	valueB=1047	wireB=1948	checkedUs=14642	whenMs=10649
+MEASURE	sample	i=54	pub=720	kind=test	valueB=1047	wireB=1952	checkedUs=17119	whenMs=10854
+MEASURE	sample	i=55	pub=720	kind=test	valueB=1047	wireB=1952	checkedUs=12155	whenMs=11049
+MEASURE	sample	i=56	pub=395	kind=test	valueB=1047	wireB=1957	checkedUs=12571	whenMs=11251
+MEASURE	sample	i=57	pub=524	kind=test	valueB=1047	wireB=1952	checkedUs=12061	whenMs=11453
+MEASURE	sample	i=58	pub=344	kind=test	valueB=1047	wireB=1949	checkedUs=12004	whenMs=11653
+MEASURE	sample	i=59	pub=652	kind=test	valueB=1047	wireB=1958	checkedUs=14268	whenMs=11858
+MEASURE	sample	i=60	pub=608	kind=test	valueB=1047	wireB=1954	checkedUs=12452	whenMs=12059
+MEASURE	sample	i=61	pub=367	kind=test	valueB=1047	wireB=1953	checkedUs=12224	whenMs=12260
+MEASURE	sample	i=62	pub=803	kind=test	valueB=1047	wireB=1946	checkedUs=12375	whenMs=12462
+MEASURE	sample	i=63	pub=142	kind=test	valueB=1047	wireB=1951	checkedUs=12798	whenMs=12664
+MEASURE	sample	i=64	pub=663	kind=test	valueB=1047	wireB=1964	checkedUs=12366	whenMs=12864
+MEASURE	sample	i=65	pub=338	kind=test	valueB=1047	wireB=1939	checkedUs=14888	whenMs=13069
+MEASURE	sample	i=66	pub=785	kind=test	valueB=1047	wireB=1948	checkedUs=14299	whenMs=13272
+MEASURE	sample	i=67	pub=267	kind=test	valueB=1047	wireB=1957	checkedUs=9595	whenMs=13467
+MEASURE	sample	i=68	pub=497	kind=test	valueB=1047	wireB=1939	checkedUs=12019	whenMs=13670
+MEASURE	sample	i=69	pub=773	kind=test	valueB=1047	wireB=1952	checkedUs=9635	whenMs=13871
+MEASURE	sample	i=70	pub=65	kind=test	valueB=1047	wireB=1947	checkedUs=12469	whenMs=14076
+MEASURE	sample	i=71	pub=224	kind=test	valueB=1047	wireB=1949	checkedUs=14698	whenMs=14279
+MEASURE	sample	i=72	pub=878	kind=test	valueB=1047	wireB=1949	checkedUs=14470	whenMs=14476
+MEASURE	sample	i=73	pub=247	kind=test	valueB=1047	wireB=1942	checkedUs=14473	whenMs=14679
+MEASURE	sample	i=74	pub=703	kind=test	valueB=1047	wireB=1948	checkedUs=14104	whenMs=14878
+MEASURE	sample	i=75	pub=375	kind=test	valueB=1047	wireB=1959	checkedUs=17930	whenMs=15084
+MEASURE	sample	i=76	pub=979	kind=test	valueB=1047	wireB=1958	checkedUs=11833	whenMs=15278
+MEASURE	sample	i=77	pub=774	kind=test	valueB=1047	wireB=1941	checkedUs=11599	whenMs=15477
+MEASURE	sample	i=78	pub=321	kind=test	valueB=1047	wireB=1942	checkedUs=10405	whenMs=15678
+MEASURE	sample	i=79	pub=993	kind=test	valueB=1047	wireB=1943	checkedUs=10223	whenMs=15878
+MEASURE	sample	i=80	pub=128	kind=test	valueB=1047	wireB=1945	checkedUs=9483	whenMs=16077
+MEASURE	sample	i=81	pub=126	kind=test	valueB=1047	wireB=1956	checkedUs=11590	whenMs=16279
+MEASURE	sample	i=82	pub=811	kind=test	valueB=1047	wireB=1959	checkedUs=10406	whenMs=16478
+MEASURE	sample	i=83	pub=882	kind=test	valueB=1047	wireB=1956	checkedUs=10294	whenMs=16680
+MEASURE	sample	i=84	pub=440	kind=test	valueB=1047	wireB=1955	checkedUs=11715	whenMs=16882
+MEASURE	sample	i=85	pub=236	kind=test	valueB=1047	wireB=1946	checkedUs=10013	whenMs=17080
+MEASURE	sample	i=86	pub=882	kind=test	valueB=1047	wireB=1950	checkedUs=9539	whenMs=17281
+MEASURE	sample	i=87	pub=797	kind=test	valueB=1047	wireB=1940	checkedUs=9983	whenMs=17486
+MEASURE	sample	i=88	pub=273	kind=test	valueB=1047	wireB=1946	checkedUs=11864	whenMs=17685
+MEASURE	sample	i=89	pub=29	kind=test	valueB=1047	wireB=1944	checkedUs=12290	whenMs=17889
+MEASURE	sample	i=90	pub=270	kind=test	valueB=1047	wireB=1955	checkedUs=12153	whenMs=18090
+MEASURE	sample	i=91	pub=453	kind=test	valueB=1047	wireB=1953	checkedUs=14316	whenMs=18295
+MEASURE	sample	i=92	pub=36	kind=test	valueB=1047	wireB=1946	checkedUs=12469	whenMs=18491
+MEASURE	sample	i=93	pub=704	kind=test	valueB=1047	wireB=1946	checkedUs=14336	whenMs=18697
+MEASURE	sample	i=94	pub=576	kind=test	valueB=1047	wireB=1961	checkedUs=14131	whenMs=18894
+MEASURE	sample	i=95	pub=574	kind=test	valueB=1047	wireB=1963	checkedUs=11722	whenMs=19093
+MEASURE	sample	i=96	pub=782	kind=test	valueB=1047	wireB=1964	checkedUs=11301	whenMs=19292
+MEASURE	sample	i=97	pub=756	kind=test	valueB=1047	wireB=1948	checkedUs=13874	whenMs=19313
+MEASURE	sample	i=98	pub=579	kind=test	valueB=1047	wireB=1944	checkedUs=9391	whenMs=19330
+MEASURE	sample	i=99	pub=542	kind=test	valueB=1047	wireB=1947	checkedUs=9756	whenMs=19346
+MEASURE	sample	i=100	pub=621	kind=test	valueB=1047	wireB=1947	checkedUs=9408	whenMs=19362
+MEASURE	sample	i=101	pub=935	kind=test	valueB=1047	wireB=1959	checkedUs=9709	whenMs=19379
+MEASURE	sample	i=102	pub=615	kind=test	valueB=1047	wireB=1939	checkedUs=11507	whenMs=19398
+MEASURE	sample	i=103	pub=459	kind=test	valueB=1047	wireB=1956	checkedUs=11728	whenMs=19598
+MEASURE	sample	i=104	pub=623	kind=test	valueB=1047	wireB=1944	checkedUs=9409	whenMs=19797
+MEASURE	sample	i=105	pub=29	kind=test	valueB=1047	wireB=1950	checkedUs=9532	whenMs=19997
+MEASURE	sample	i=106	pub=608	kind=test	valueB=1047	wireB=1952	checkedUs=11634	whenMs=20200
+MEASURE	sample	i=107	pub=1	kind=test	valueB=1047	wireB=1958	checkedUs=9708	whenMs=20402
+MEASURE	sample	i=108	pub=835	kind=test	valueB=1047	wireB=1952	checkedUs=12398	whenMs=20606
+MEASURE	sample	i=109	pub=857	kind=test	valueB=1047	wireB=1948	checkedUs=12376	whenMs=20806
+MEASURE	sample	i=110	pub=237	kind=test	valueB=1047	wireB=1955	checkedUs=14409	whenMs=21008
+MEASURE	sample	i=111	pub=848	kind=test	valueB=1047	wireB=1953	checkedUs=14613	whenMs=21210
+MEASURE	sample	i=112	pub=163	kind=test	valueB=1047	wireB=1958	checkedUs=12110	whenMs=21409
+MEASURE	sample	i=113	pub=299	kind=test	valueB=1047	wireB=1961	checkedUs=12458	whenMs=21611
+MEASURE	sample	i=114	pub=605	kind=test	valueB=1047	wireB=1940	checkedUs=14546	whenMs=21813
+MEASURE	sample	i=115	pub=600	kind=test	valueB=1047	wireB=1954	checkedUs=11822	whenMs=22011
+MEASURE	sample	i=116	pub=633	kind=test	valueB=1047	wireB=1965	checkedUs=11657	whenMs=22214
+MEASURE	sample	i=117	pub=278	kind=test	valueB=1047	wireB=1957	checkedUs=11981	whenMs=22414
+MEASURE	sample	i=118	pub=788	kind=test	valueB=1047	wireB=1946	checkedUs=14306	whenMs=22618
+MEASURE	sample	i=119	pub=970	kind=test	valueB=1047	wireB=1947	checkedUs=11845	whenMs=22817
+MEASURE	sample	i=120	pub=558	kind=test	valueB=1047	wireB=1953	checkedUs=11783	whenMs=23017
+MEASURE	sample	i=121	pub=836	kind=test	valueB=1047	wireB=1946	checkedUs=14125	whenMs=23220
+MEASURE	sample	i=122	pub=402	kind=test	valueB=1047	wireB=1947	checkedUs=14121	whenMs=23424
+MEASURE	sample	i=123	pub=413	kind=test	valueB=1047	wireB=1956	checkedUs=11730	whenMs=23619
+MEASURE	sample	i=124	pub=665	kind=test	valueB=1047	wireB=1944	checkedUs=12270	whenMs=23821
+MEASURE	sample	i=125	pub=81	kind=test	valueB=1047	wireB=1949	checkedUs=12101	whenMs=24023
+MEASURE	sample	i=126	pub=53	kind=test	valueB=1047	wireB=1954	checkedUs=9441	whenMs=24221
+MEASURE	sample	i=127	pub=362	kind=test	valueB=1047	wireB=1951	checkedUs=9416	whenMs=24422
+MEASURE	sample	i=128	pub=677	kind=test	valueB=1047	wireB=1939	checkedUs=9420	whenMs=24623
+MEASURE	sample	i=129	pub=81	kind=test	valueB=1047	wireB=1954	checkedUs=11902	whenMs=24827
+MEASURE	sample	i=130	pub=173	kind=test	valueB=1047	wireB=1953	checkedUs=11918	whenMs=25028
+MEASURE	sample	i=131	pub=452	kind=test	valueB=1047	wireB=1954	checkedUs=9396	whenMs=25262
+MEASURE	sample	i=132	pub=84	kind=test	valueB=1047	wireB=1946	checkedUs=9987	whenMs=25428
+MEASURE	sample	i=133	pub=391	kind=test	valueB=1047	wireB=1958	checkedUs=12150	whenMs=25632
+MEASURE	sample	i=134	pub=813	kind=test	valueB=1047	wireB=1963	checkedUs=11801	whenMs=25833
+MEASURE	sample	i=135	pub=943	kind=test	valueB=1047	wireB=1945	checkedUs=12087	whenMs=26033
+MEASURE	sample	i=136	pub=831	kind=test	valueB=1047	wireB=1944	checkedUs=11873	whenMs=26233
+MEASURE	sample	i=137	pub=515	kind=test	valueB=1047	wireB=1943	checkedUs=12108	whenMs=26438
+MEASURE	sample	i=138	pub=409	kind=test	valueB=1047	wireB=1956	checkedUs=11663	whenMs=26637
+MEASURE	sample	i=139	pub=948	kind=test	valueB=1047	wireB=1958	checkedUs=9512	whenMs=26836
+MEASURE	sample	i=140	pub=31	kind=test	valueB=1047	wireB=1954	checkedUs=11819	whenMs=27038
+MEASURE	sample	i=141	pub=350	kind=test	valueB=1047	wireB=1945	checkedUs=11742	whenMs=27251
+MEASURE	sample	i=142	pub=995	kind=test	valueB=1047	wireB=1942	checkedUs=11568	whenMs=27443
+MEASURE	sample	i=143	pub=454	kind=test	valueB=1047	wireB=1949	checkedUs=11702	whenMs=27643
+MEASURE	sample	i=144	pub=662	kind=test	valueB=1047	wireB=1954	checkedUs=12435	whenMs=27844
+MEASURE	sample	i=145	pub=205	kind=test	valueB=1047	wireB=1959	checkedUs=10061	whenMs=28045
+MEASURE	sample	i=146	pub=696	kind=test	valueB=1047	wireB=1958	checkedUs=12156	whenMs=28248
+MEASURE	sample	i=147	pub=324	kind=test	valueB=1047	wireB=1951	checkedUs=11735	whenMs=28449
+MEASURE	sample	i=148	pub=599	kind=test	valueB=1047	wireB=1953	checkedUs=11704	whenMs=28648
+MEASURE	sample	i=149	pub=624	kind=test	valueB=1047	wireB=1955	checkedUs=9643	whenMs=28847
+MEASURE	sample	i=150	pub=271	kind=test	valueB=1047	wireB=1949	checkedUs=9688	whenMs=29049
+MEASURE	sample	i=151	pub=731	kind=test	valueB=1047	wireB=1944	checkedUs=10134	whenMs=29252
+MEASURE	sample	i=152	pub=316	kind=test	valueB=1047	wireB=1962	checkedUs=9372	whenMs=29450
+MEASURE	sample	i=153	pub=350	kind=test	valueB=1047	wireB=1941	checkedUs=11601	whenMs=29654
+MEASURE	sample	i=154	pub=242	kind=test	valueB=1047	wireB=1948	checkedUs=9505	whenMs=29853
+MEASURE	sample	i=155	pub=944	kind=test	valueB=1047	wireB=1963	checkedUs=10094	whenMs=30055
+MEASURE	sample	i=156	pub=846	kind=test	valueB=1047	wireB=1943	checkedUs=9597	whenMs=30258
+MEASURE	sample	i=157	pub=183	kind=test	valueB=1047	wireB=1957	checkedUs=8925	whenMs=30454
+MEASURE	sample	i=158	pub=757	kind=test	valueB=1047	wireB=1945	checkedUs=8995	whenMs=30656
+MEASURE	sample	i=159	pub=207	kind=test	valueB=1047	wireB=1942	checkedUs=24034	whenMs=30878
+MEASURE	sample	i=160	pub=878	kind=test	valueB=1047	wireB=1941	checkedUs=35516	whenMs=31090
+MEASURE	sample	i=161	pub=717	kind=test	valueB=1047	wireB=1949	checkedUs=9458	whenMs=31262
+MEASURE	sample	i=162	pub=491	kind=test	valueB=1047	wireB=1948	checkedUs=9476	whenMs=31461
+MEASURE	sample	i=163	pub=786	kind=test	valueB=1047	wireB=1942	checkedUs=11587	whenMs=31665
+MEASURE	sample	i=164	pub=634	kind=test	valueB=1047	wireB=1947	checkedUs=11198	whenMs=31865
+MEASURE	sample	i=165	pub=712	kind=test	valueB=1047	wireB=1948	checkedUs=11721	whenMs=32068
+MEASURE	sample	i=166	pub=831	kind=test	valueB=1047	wireB=1950	checkedUs=11214	whenMs=32269
+MEASURE	sample	i=167	pub=866	kind=test	valueB=1047	wireB=1954	checkedUs=9169	whenMs=32467
+MEASURE	sample	i=168	pub=572	kind=test	valueB=1047	wireB=1948	checkedUs=11342	whenMs=32672
+MEASURE	sample	i=169	pub=125	kind=test	valueB=1047	wireB=1957	checkedUs=11259	whenMs=32871
+MEASURE	sample	i=170	pub=16	kind=test	valueB=1047	wireB=1962	checkedUs=11473	whenMs=33075
+MEASURE	sample	i=171	pub=323	kind=test	valueB=1047	wireB=1942	checkedUs=11615	whenMs=33278
+MEASURE	sample	i=172	pub=300	kind=test	valueB=1047	wireB=1946	checkedUs=11762	whenMs=33497
+MEASURE	sample	i=173	pub=818	kind=test	valueB=1047	wireB=1968	checkedUs=9124	whenMs=33709
+MEASURE	sample	i=174	pub=270	kind=test	valueB=1047	wireB=1941	checkedUs=9005	whenMs=33913
+MEASURE	sample	i=175	pub=871	kind=test	valueB=1047	wireB=1929	checkedUs=9026	whenMs=34132
+MEASURE	sample	i=176	pub=958	kind=test	valueB=1047	wireB=1947	checkedUs=9100	whenMs=34349
+MEASURE	sample	i=177	pub=937	kind=test	valueB=1047	wireB=1958	checkedUs=9173	whenMs=34564
+MEASURE	sample	i=178	pub=834	kind=test	valueB=1047	wireB=1958	checkedUs=9020	whenMs=34782
+MEASURE	sample	i=179	pub=457	kind=test	valueB=1047	wireB=1951	checkedUs=8985	whenMs=35000
+MEASURE	sample	i=180	pub=558	kind=test	valueB=1047	wireB=1954	checkedUs=9173	whenMs=35217
+MEASURE	sample	i=181	pub=198	kind=test	valueB=1047	wireB=1951	checkedUs=11303	whenMs=35438
+MEASURE	sample	i=182	pub=274	kind=test	valueB=1047	wireB=1951	checkedUs=9125	whenMs=35651
+MEASURE	sample	i=183	pub=500	kind=test	valueB=1047	wireB=1964	checkedUs=8884	whenMs=35867
+MEASURE	sample	i=184	pub=696	kind=test	valueB=1047	wireB=1947	checkedUs=9431	whenMs=36073
+MEASURE	sample	i=185	pub=646	kind=test	valueB=1047	wireB=1939	checkedUs=8960	whenMs=36290
+MEASURE	sample	i=186	pub=809	kind=test	valueB=1047	wireB=1946	checkedUs=12277	whenMs=36497
+MEASURE	sample	i=187	pub=416	kind=test	valueB=1047	wireB=1949	checkedUs=9312	whenMs=36711
+MEASURE	sample	i=188	pub=508	kind=test	valueB=1047	wireB=1952	checkedUs=9518	whenMs=36930
+MEASURE	sample	i=189	pub=926	kind=test	valueB=1047	wireB=1957	checkedUs=11695	whenMs=37151
+MEASURE	sample	i=190	pub=844	kind=test	valueB=1047	wireB=1949	checkedUs=11718	whenMs=37355
+MEASURE	sample	i=191	pub=521	kind=test	valueB=1047	wireB=1954	checkedUs=11644	whenMs=37572
+MEASURE	sample	i=192	pub=14	kind=test	valueB=1047	wireB=1955	checkedUs=9357	whenMs=37788
+MEASURE	sample	i=193	pub=589	kind=test	valueB=1047	wireB=1949	checkedUs=8816	whenMs=38006
+MEASURE	sample	i=194	pub=769	kind=test	valueB=1047	wireB=1949	checkedUs=9171	whenMs=38207
+MEASURE	sample	i=195	pub=452	kind=test	valueB=1047	wireB=1948	checkedUs=7313	whenMs=38422
+MEASURE	sample	i=196	pub=76	kind=test	valueB=1047	wireB=1955	checkedUs=8923	whenMs=38642
+MEASURE	sample	i=197	pub=727	kind=test	valueB=1047	wireB=1947	checkedUs=11164	whenMs=38858
+MEASURE	sample	i=198	pub=739	kind=test	valueB=1047	wireB=1947	checkedUs=9271	whenMs=39075
+MEASURE	sample	i=199	pub=462	kind=test	valueB=1047	wireB=1943	checkedUs=9074	whenMs=39291
+MEASURE	sample	i=200	pub=536	kind=test	valueB=1047	wireB=1946	checkedUs=8982	whenMs=39508
+MEASURE	sample	i=201	pub=751	kind=test	valueB=1047	wireB=1966	checkedUs=9182	whenMs=39726
+MEASURE	sample	i=202	pub=944	kind=test	valueB=1047	wireB=1954	checkedUs=9595	whenMs=39944
+MEASURE	sample	i=203	pub=458	kind=test	valueB=1047	wireB=1955	checkedUs=9066	whenMs=40160
+MEASURE	sample	i=204	pub=541	kind=test	valueB=1047	wireB=1949	checkedUs=9246	whenMs=40372
+MEASURE	sample	i=205	pub=377	kind=test	valueB=1047	wireB=1938	checkedUs=9217	whenMs=40575
+MEASURE	sample	i=206	pub=675	kind=test	valueB=1047	wireB=1946	checkedUs=11572	whenMs=40777
+MEASURE	sample	i=207	pub=511	kind=test	valueB=1047	wireB=1952	checkedUs=9590	whenMs=40975
+MEASURE	sample	i=208	pub=207	kind=test	valueB=1047	wireB=1944	checkedUs=11416	whenMs=41179
+MEASURE	mismatch	node=1	stamp=1798191493169	previousTS=1798191494099	maxTS=1798191494099	wall=1798191493180	expected=1047-41422 41 1798191034633 GiO	actual=1047-41222 41 1798191034433 wUW	uuid=49143936-4d5d-48b8-ad3c-3e681f9d6cb8
+MEASURE	history	uuid=b2ec3f25-7fa8-4c5f-86e4-f2af473c3276	time=1798191493699	content=1047-40821 40 1798191034032 ixy
+MEASURE	history	uuid=66607161-afba-4142-a256-86d1cb833c90	time=1798191493898	content=1047-41021 41 1798191034232 sH2
+MEASURE	history	uuid=389eea74-6915-4258-b8e9-efdd6a10979f	time=1798191494099	content=1047-41222 41 1798191034433 wUW
+MEASURE	mismatch	node=2	stamp=1798191493169	previousTS=1798191494099	maxTS=1798191494099	wall=1798191493191	expected=1047-41422 41 1798191034633 GiO	actual=1047-41222 41 1798191034433 wUW	uuid=49143936-4d5d-48b8-ad3c-3e681f9d6cb8
+MEASURE	history	uuid=b2ec3f25-7fa8-4c5f-86e4-f2af473c3276	time=1798191493699	content=1047-40821 40 1798191034032 ixy
+MEASURE	history	uuid=66607161-afba-4142-a256-86d1cb833c90	time=1798191493898	content=1047-41021 41 1798191034232 sH2
+MEASURE	history	uuid=389eea74-6915-4258-b8e9-efdd6a10979f	time=1798191494099	content=1047-41222 41 1798191034433 wUW
+MEASURE	mismatch	node=3	stamp=1798191493169	previousTS=1798191494099	maxTS=1798191494099	wall=1798191493195	expected=1047-41422 41 1798191034633 GiO	actual=1047-41222 41 1798191034433 wUW	uuid=49143936-4d5d-48b8-ad3c-3e681f9d6cb8
+MEASURE	history	uuid=b2ec3f25-7fa8-4c5f-86e4-f2af473c3276	time=1798191493699	content=1047-40821 40 1798191034032 ixy
+MEASURE	history	uuid=66607161-afba-4142-a256-86d1cb833c90	time=1798191493898	content=1047-41021 41 1798191034232 sH2
+MEASURE	history	uuid=389eea74-6915-4258-b8e9-efdd6a10979f	time=1798191494099	content=1047-41222 41 1798191034433 wUW
+MEASURE	mismatch	node=subscriber	stamp=1798191493169	previousTS=1798191494099	maxTS=1798191494099	expected=1047-41422 41 1798191034633 GiO	actual=1047-41222 41 1798191034433 wUW
+MEASURE	sample	i=209	pub=441	kind=test	valueB=1047	wireB=1938	checkedUs=9621	whenMs=41393
+MEASURE	mismatch	node=1	stamp=1798191493370	previousTS=1798191493169	maxTS=1798191494099	wall=1798191493381	expected=1047-41623 41 1798191034834 kEQ	actual=1047-41222 41 1798191034433 wUW	uuid=999a31cc-1def-4347-81d3-abdabd7e8519
+MEASURE	history	uuid=b2ec3f25-7fa8-4c5f-86e4-f2af473c3276	time=1798191493699	content=1047-40821 40 1798191034032 ixy
+MEASURE	history	uuid=66607161-afba-4142-a256-86d1cb833c90	time=1798191493898	content=1047-41021 41 1798191034232 sH2
+MEASURE	history	uuid=389eea74-6915-4258-b8e9-efdd6a10979f	time=1798191494099	content=1047-41222 41 1798191034433 wUW
+MEASURE	mismatch	node=2	stamp=1798191493370	previousTS=1798191493169	maxTS=1798191494099	wall=1798191493385	expected=1047-41623 41 1798191034834 kEQ	actual=1047-41222 41 1798191034433 wUW	uuid=999a31cc-1def-4347-81d3-abdabd7e8519
+MEASURE	history	uuid=b2ec3f25-7fa8-4c5f-86e4-f2af473c3276	time=1798191493699	content=1047-40821 40 1798191034032 ixy
+MEASURE	history	uuid=66607161-afba-4142-a256-86d1cb833c90	time=1798191493898	content=1047-41021 41 1798191034232 sH2
+MEASURE	history	uuid=389eea74-6915-4258-b8e9-efdd6a10979f	time=1798191494099	content=1047-41222 41 1798191034433 wUW
+MEASURE	mismatch	node=3	stamp=1798191493370	previousTS=1798191493169	maxTS=1798191494099	wall=1798191493389	expected=1047-41623 41 1798191034834 kEQ	actual=1047-41222 41 1798191034433 wUW	uuid=999a31cc-1def-4347-81d3-abdabd7e8519
+MEASURE	history	uuid=b2ec3f25-7fa8-4c5f-86e4-f2af473c3276	time=1798191493699	content=1047-40821 40 1798191034032 ixy
+MEASURE	history	uuid=66607161-afba-4142-a256-86d1cb833c90	time=1798191493898	content=1047-41021 41 1798191034232 sH2
+MEASURE	history	uuid=389eea74-6915-4258-b8e9-efdd6a10979f	time=1798191494099	content=1047-41222 41 1798191034433 wUW
+MEASURE	mismatch	node=subscriber	stamp=1798191493370	previousTS=1798191493169	maxTS=1798191494099	expected=1047-41623 41 1798191034834 kEQ	actual=1047-41222 41 1798191034433 wUW
+MEASURE	sample	i=210	pub=109	kind=test	valueB=1047	wireB=1964	checkedUs=9357	whenMs=41586
+MEASURE	mismatch	node=1	stamp=1798191493573	previousTS=1798191493370	maxTS=1798191494099	wall=1798191493591	expected=1047-41824 41 1798191035035 8pZ	actual=1047-41222 41 1798191034433 wUW	uuid=4daac511-e34c-4b44-a26e-5f08be32a03e
+MEASURE	history	uuid=b2ec3f25-7fa8-4c5f-86e4-f2af473c3276	time=1798191493699	content=1047-40821 40 1798191034032 ixy
+MEASURE	history	uuid=66607161-afba-4142-a256-86d1cb833c90	time=1798191493898	content=1047-41021 41 1798191034232 sH2
+MEASURE	history	uuid=389eea74-6915-4258-b8e9-efdd6a10979f	time=1798191494099	content=1047-41222 41 1798191034433 wUW
+MEASURE	mismatch	node=2	stamp=1798191493573	previousTS=1798191493370	maxTS=1798191494099	wall=1798191493595	expected=1047-41824 41 1798191035035 8pZ	actual=1047-41222 41 1798191034433 wUW	uuid=4daac511-e34c-4b44-a26e-5f08be32a03e
+MEASURE	history	uuid=b2ec3f25-7fa8-4c5f-86e4-f2af473c3276	time=1798191493699	content=1047-40821 40 1798191034032 ixy
+MEASURE	history	uuid=66607161-afba-4142-a256-86d1cb833c90	time=1798191493898	content=1047-41021 41 1798191034232 sH2
+MEASURE	history	uuid=389eea74-6915-4258-b8e9-efdd6a10979f	time=1798191494099	content=1047-41222 41 1798191034433 wUW
+MEASURE	mismatch	node=3	stamp=1798191493573	previousTS=1798191493370	maxTS=1798191494099	wall=1798191493600	expected=1047-41824 41 1798191035035 8pZ	actual=1047-41222 41 1798191034433 wUW	uuid=4daac511-e34c-4b44-a26e-5f08be32a03e
+MEASURE	history	uuid=b2ec3f25-7fa8-4c5f-86e4-f2af473c3276	time=1798191493699	content=1047-40821 40 1798191034032 ixy
+MEASURE	history	uuid=66607161-afba-4142-a256-86d1cb833c90	time=1798191493898	content=1047-41021 41 1798191034232 sH2
+MEASURE	history	uuid=389eea74-6915-4258-b8e9-efdd6a10979f	time=1798191494099	content=1047-41222 41 1798191034433 wUW
+MEASURE	mismatch	node=subscriber	stamp=1798191493573	previousTS=1798191493370	maxTS=1798191494099	expected=1047-41824 41 1798191035035 8pZ	actual=1047-41222 41 1798191034433 wUW
+MEASURE	sample	i=211	pub=540	kind=test	valueB=1047	wireB=1951	checkedUs=17466	whenMs=41799
+MEASURE	mismatch	node=1	stamp=1798191493774	previousTS=1798191493573	maxTS=1798191494099	wall=1798191493784	expected=1047-42026 42 1798191035237 0l9	actual=1047-41222 41 1798191034433 wUW	uuid=f633d9c6-ff37-46e2-9543-682c1603337a
+MEASURE	history	uuid=66607161-afba-4142-a256-86d1cb833c90	time=1798191493898	content=1047-41021 41 1798191034232 sH2
+MEASURE	history	uuid=389eea74-6915-4258-b8e9-efdd6a10979f	time=1798191494099	content=1047-41222 41 1798191034433 wUW
+MEASURE	history	uuid=f633d9c6-ff37-46e2-9543-682c1603337a	time=1798191493774	content=1047-42026 42 1798191035237 0l9
+MEASURE	mismatch	node=2	stamp=1798191493774	previousTS=1798191493573	maxTS=1798191494099	wall=1798191493788	expected=1047-42026 42 1798191035237 0l9	actual=1047-41222 41 1798191034433 wUW	uuid=f633d9c6-ff37-46e2-9543-682c1603337a
+MEASURE	history	uuid=66607161-afba-4142-a256-86d1cb833c90	time=1798191493898	content=1047-41021 41 1798191034232 sH2
+MEASURE	history	uuid=389eea74-6915-4258-b8e9-efdd6a10979f	time=1798191494099	content=1047-41222 41 1798191034433 wUW
+MEASURE	history	uuid=f633d9c6-ff37-46e2-9543-682c1603337a	time=1798191493774	content=1047-42026 42 1798191035237 0l9
+MEASURE	mismatch	node=3	stamp=1798191493774	previousTS=1798191493573	maxTS=1798191494099	wall=1798191493793	expected=1047-42026 42 1798191035237 0l9	actual=1047-41222 41 1798191034433 wUW	uuid=f633d9c6-ff37-46e2-9543-682c1603337a
+MEASURE	history	uuid=66607161-afba-4142-a256-86d1cb833c90	time=1798191493898	content=1047-41021 41 1798191034232 sH2
+MEASURE	history	uuid=389eea74-6915-4258-b8e9-efdd6a10979f	time=1798191494099	content=1047-41222 41 1798191034433 wUW
+MEASURE	history	uuid=f633d9c6-ff37-46e2-9543-682c1603337a	time=1798191493774	content=1047-42026 42 1798191035237 0l9
+MEASURE	mismatch	node=subscriber	stamp=1798191493774	previousTS=1798191493573	maxTS=1798191494099	expected=1047-42026 42 1798191035237 0l9	actual=1047-41222 41 1798191034433 wUW
+MEASURE	sample	i=212	pub=451	kind=test	valueB=1047	wireB=1936	checkedUs=9426	whenMs=41989
+MEASURE	mismatch	node=1	stamp=1798191493974	previousTS=1798191493774	maxTS=1798191494099	wall=1798191493985	expected=1047-42227 42 1798191035438 1AQ	actual=1047-41222 41 1798191034433 wUW	uuid=0b48000b-77a9-4596-869a-15fbacb1fb66
+MEASURE	history	uuid=66607161-afba-4142-a256-86d1cb833c90	time=1798191493898	content=1047-41021 41 1798191034232 sH2
+MEASURE	history	uuid=389eea74-6915-4258-b8e9-efdd6a10979f	time=1798191494099	content=1047-41222 41 1798191034433 wUW
+MEASURE	history	uuid=0b48000b-77a9-4596-869a-15fbacb1fb66	time=1798191493974	content=1047-42227 42 1798191035438 1AQ
+MEASURE	mismatch	node=2	stamp=1798191493974	previousTS=1798191493774	maxTS=1798191494099	wall=1798191493989	expected=1047-42227 42 1798191035438 1AQ	actual=1047-41222 41 1798191034433 wUW	uuid=0b48000b-77a9-4596-869a-15fbacb1fb66
+MEASURE	history	uuid=66607161-afba-4142-a256-86d1cb833c90	time=1798191493898	content=1047-41021 41 1798191034232 sH2
+MEASURE	history	uuid=389eea74-6915-4258-b8e9-efdd6a10979f	time=1798191494099	content=1047-41222 41 1798191034433 wUW
+MEASURE	history	uuid=0b48000b-77a9-4596-869a-15fbacb1fb66	time=1798191493974	content=1047-42227 42 1798191035438 1AQ
+MEASURE	mismatch	node=3	stamp=1798191493974	previousTS=1798191493774	maxTS=1798191494099	wall=1798191493993	expected=1047-42227 42 1798191035438 1AQ	actual=1047-41222 41 1798191034433 wUW	uuid=0b48000b-77a9-4596-869a-15fbacb1fb66
+MEASURE	history	uuid=66607161-afba-4142-a256-86d1cb833c90	time=1798191493898	content=1047-41021 41 1798191034232 sH2
+MEASURE	history	uuid=389eea74-6915-4258-b8e9-efdd6a10979f	time=1798191494099	content=1047-41222 41 1798191034433 wUW
+MEASURE	history	uuid=0b48000b-77a9-4596-869a-15fbacb1fb66	time=1798191493974	content=1047-42227 42 1798191035438 1AQ
+MEASURE	mismatch	node=subscriber	stamp=1798191493974	previousTS=1798191493774	maxTS=1798191494099	expected=1047-42227 42 1798191035438 1AQ	actual=1047-41222 41 1798191034433 wUW
+MEASURE	sample	i=213	pub=635	kind=test	valueB=1047	wireB=1948	checkedUs=9309	whenMs=42190
+MEASURE	sample	i=214	pub=823	kind=test	valueB=1047	wireB=1961	checkedUs=9431	whenMs=42382
+MEASURE	sample	i=215	pub=649	kind=test	valueB=1047	wireB=1954	checkedUs=9199	whenMs=42584
+MEASURE	sample	i=216	pub=645	kind=test	valueB=1047	wireB=1945	checkedUs=9277	whenMs=42785
+MEASURE	sample	i=217	pub=232	kind=test	valueB=1047	wireB=1957	checkedUs=9412	whenMs=42987
+MEASURE	sample	i=218	pub=714	kind=test	valueB=1047	wireB=1958	checkedUs=9404	whenMs=43188
+MEASURE	sample	i=219	pub=147	kind=test	valueB=1047	wireB=1952	checkedUs=9665	whenMs=43390
+MEASURE	sample	i=220	pub=153	kind=test	valueB=1047	wireB=1953	checkedUs=9235	whenMs=43592
+MEASURE	sample	i=221	pub=961	kind=test	valueB=1047	wireB=1951	checkedUs=9411	whenMs=43792
+MEASURE	sample	i=222	pub=887	kind=test	valueB=1047	wireB=1951	checkedUs=9676	whenMs=43995
+MEASURE	sample	i=223	pub=580	kind=test	valueB=1047	wireB=1953	checkedUs=9448	whenMs=44195
+MEASURE	sample	i=224	pub=657	kind=test	valueB=1047	wireB=1955	checkedUs=9727	whenMs=44396
+MEASURE	sample	i=225	pub=140	kind=test	valueB=1047	wireB=1941	checkedUs=9302	whenMs=44601
+MEASURE	sample	i=226	pub=523	kind=test	valueB=1047	wireB=1947	checkedUs=9474	whenMs=44802
+MEASURE	sample	i=227	pub=117	kind=test	valueB=1047	wireB=1950	checkedUs=9419	whenMs=45004
+MEASURE	sample	i=228	pub=700	kind=test	valueB=1047	wireB=1945	checkedUs=11875	whenMs=45206
+MEASURE	sample	i=229	pub=952	kind=test	valueB=1047	wireB=1953	checkedUs=20506	whenMs=45436
+MEASURE	sample	i=230	pub=778	kind=test	valueB=1047	wireB=1953	checkedUs=9128	whenMs=45607
+MEASURE	sample	i=231	pub=432	kind=test	valueB=1047	wireB=1950	checkedUs=9660	whenMs=45810
+MEASURE	sample	i=232	pub=288	kind=test	valueB=1047	wireB=1949	checkedUs=11396	whenMs=46014
+MEASURE	sample	i=233	pub=710	kind=test	valueB=1047	wireB=1948	checkedUs=11765	whenMs=46215
+MEASURE	sample	i=234	pub=141	kind=test	valueB=1047	wireB=1946	checkedUs=9485	whenMs=46415
+MEASURE	sample	i=235	pub=742	kind=test	valueB=1047	wireB=1961	checkedUs=9225	whenMs=46615
+MEASURE	sample	i=236	pub=574	kind=test	valueB=1047	wireB=1958	checkedUs=9139	whenMs=46816
+MEASURE	sample	i=237	pub=926	kind=test	valueB=1047	wireB=1947	checkedUs=9227	whenMs=47020
+MEASURE	sample	i=238	pub=205	kind=test	valueB=1047	wireB=1964	checkedUs=9309	whenMs=47220
+MEASURE	sample	i=239	pub=786	kind=test	valueB=1047	wireB=1947	checkedUs=9302	whenMs=47422
+MEASURE	sample	i=240	pub=564	kind=test	valueB=1047	wireB=1949	checkedUs=9733	whenMs=47624
+MEASURE	sample	i=241	pub=291	kind=test	valueB=1047	wireB=1940	checkedUs=12037	whenMs=47830
+MEASURE	sample	i=242	pub=175	kind=test	valueB=1047	wireB=1959	checkedUs=9443	whenMs=48027
+MEASURE	sample	i=243	pub=136	kind=test	valueB=1047	wireB=1952	checkedUs=9279	whenMs=48227
+MEASURE	sample	i=244	pub=417	kind=test	valueB=1047	wireB=1953	checkedUs=9694	whenMs=48430
+MEASURE	sample	i=245	pub=92	kind=test	valueB=1047	wireB=1947	checkedUs=9495	whenMs=48632
+MEASURE	sample	i=246	pub=250	kind=test	valueB=1047	wireB=1951	checkedUs=9374	whenMs=48832
+MEASURE	sample	i=247	pub=406	kind=test	valueB=1047	wireB=1951	checkedUs=9731	whenMs=49034
+MEASURE	sample	i=248	pub=217	kind=test	valueB=1047	wireB=1954	checkedUs=9445	whenMs=49236
+MEASURE	sample	i=249	pub=456	kind=test	valueB=1047	wireB=1947	checkedUs=9606	whenMs=49438
+MEASURE	sample	i=250	pub=899	kind=test	valueB=1047	wireB=1948	checkedUs=9715	whenMs=49642
+MEASURE	sample	i=251	pub=541	kind=test	valueB=1047	wireB=1934	checkedUs=9548	whenMs=49860
+MEASURE	sample	i=252	pub=247	kind=test	valueB=1047	wireB=1951	checkedUs=9400	whenMs=50078
+MEASURE	sample	i=253	pub=341	kind=test	valueB=1047	wireB=1957	checkedUs=11902	whenMs=50300
+MEASURE	sample	i=254	pub=866	kind=test	valueB=1047	wireB=1949	checkedUs=9712	whenMs=50500
+MEASURE	sample	i=255	pub=171	kind=test	valueB=1047	wireB=1954	checkedUs=9396	whenMs=50717
+MEASURE	sample	i=256	pub=506	kind=test	valueB=1047	wireB=1946	checkedUs=9390	whenMs=50934
+MEASURE	sample	i=257	pub=853	kind=test	valueB=1047	wireB=1951	checkedUs=11769	whenMs=51154
+MEASURE	sample	i=258	pub=877	kind=test	valueB=1047	wireB=1953	checkedUs=9211	whenMs=51369
+MEASURE	sample	i=259	pub=441	kind=test	valueB=1047	wireB=1957	checkedUs=9307	whenMs=51586
+MEASURE	sample	i=260	pub=200	kind=test	valueB=1047	wireB=1957	checkedUs=9310	whenMs=51609
+MEASURE	sample	i=261	pub=518	kind=test	valueB=1047	wireB=1957	checkedUs=11302	whenMs=51628
+MEASURE	sample	i=262	pub=570	kind=test	valueB=1047	wireB=1961	checkedUs=11611	whenMs=51759
+MEASURE	sample	i=263	pub=484	kind=test	valueB=1047	wireB=1956	checkedUs=9384	whenMs=51974
+MEASURE	sample	i=264	pub=488	kind=test	valueB=1047	wireB=1952	checkedUs=9106	whenMs=52173
+MEASURE	sample	i=265	pub=645	kind=test	valueB=1047	wireB=1956	checkedUs=6967	whenMs=52386
+MEASURE	sample	i=266	pub=386	kind=test	valueB=1047	wireB=1948	checkedUs=9200	whenMs=52607
+MEASURE	sample	i=267	pub=114	kind=test	valueB=1047	wireB=1951	checkedUs=9187	whenMs=52825
+MEASURE	sample	i=268	pub=68	kind=test	valueB=1047	wireB=1953	checkedUs=9100	whenMs=53042
+MEASURE	sample	i=269	pub=526	kind=test	valueB=1047	wireB=1953	checkedUs=9174	whenMs=53249
+MEASURE	sample	i=270	pub=65	kind=test	valueB=1047	wireB=1967	checkedUs=7646	whenMs=53465
+MEASURE	sample	i=271	pub=275	kind=test	valueB=1047	wireB=1945	checkedUs=9201	whenMs=53684
+MEASURE	sample	i=272	pub=243	kind=test	valueB=1047	wireB=1949	checkedUs=32483	whenMs=53923
+MEASURE	sample	i=273	pub=754	kind=test	valueB=1047	wireB=1945	checkedUs=9109	whenMs=54119
+MEASURE	sample	i=274	pub=490	kind=test	valueB=1047	wireB=1957	checkedUs=9055	whenMs=54336
+MEASURE	sample	i=275	pub=890	kind=test	valueB=1047	wireB=1952	checkedUs=9155	whenMs=54555
+MEASURE	sample	i=276	pub=652	kind=test	valueB=1047	wireB=1955	checkedUs=9791	whenMs=54771
+MEASURE	sample	i=277	pub=349	kind=test	valueB=1047	wireB=1951	checkedUs=9473	whenMs=54992
+MEASURE	sample	i=278	pub=0	kind=test	valueB=1047	wireB=1950	checkedUs=9306	whenMs=55205
+MEASURE	sample	i=279	pub=94	kind=test	valueB=1047	wireB=1943	checkedUs=9593	whenMs=55422
+MEASURE	sample	i=280	pub=798	kind=test	valueB=1047	wireB=1955	checkedUs=9787	whenMs=55643
+MEASURE	sample	i=281	pub=554	kind=test	valueB=1047	wireB=1955	checkedUs=9756	whenMs=55857
+MEASURE	sample	i=282	pub=95	kind=test	valueB=1047	wireB=1935	checkedUs=9817	whenMs=56063
+MEASURE	sample	i=283	pub=201	kind=test	valueB=1047	wireB=1940	checkedUs=7905	whenMs=56263
+MEASURE	sample	i=284	pub=477	kind=test	valueB=1047	wireB=1957	checkedUs=9951	whenMs=56468
+MEASURE	sample	i=285	pub=646	kind=test	valueB=1047	wireB=1940	checkedUs=10816	whenMs=56677
+MEASURE	sample	i=286	pub=968	kind=test	valueB=1047	wireB=1951	checkedUs=12148	whenMs=56878
+MEASURE	sample	i=287	pub=44	kind=test	valueB=1047	wireB=1958	checkedUs=9883	whenMs=57076
+MEASURE	sample	i=288	pub=662	kind=test	valueB=1047	wireB=1950	checkedUs=9697	whenMs=57279
+MEASURE	sample	i=289	pub=918	kind=test	valueB=1047	wireB=1954	checkedUs=9928	whenMs=57481
+MEASURE	sample	i=290	pub=315	kind=test	valueB=1047	wireB=1947	checkedUs=9890	whenMs=57683
+MEASURE	sample	i=291	pub=941	kind=test	valueB=1047	wireB=1950	checkedUs=10055	whenMs=57901
+MEASURE	sample	i=292	pub=220	kind=test	valueB=1047	wireB=1950	checkedUs=10103	whenMs=58116
+MEASURE	sample	i=293	pub=734	kind=test	valueB=1047	wireB=1954	checkedUs=9888	whenMs=58328
+MEASURE	sample	i=294	pub=447	kind=test	valueB=1047	wireB=1941	checkedUs=9855	whenMs=58539
+MEASURE	sample	i=295	pub=14	kind=test	valueB=1047	wireB=1952	checkedUs=9942	whenMs=58749
+MEASURE	sample	i=296	pub=715	kind=test	valueB=1047	wireB=1945	checkedUs=9763	whenMs=58959
+MEASURE	sample	i=297	pub=55	kind=test	valueB=1047	wireB=1942	checkedUs=9996	whenMs=59170
+MEASURE	sample	i=298	pub=277	kind=test	valueB=1047	wireB=1962	checkedUs=10025	whenMs=59379
+MEASURE	sample	i=299	pub=203	kind=test	valueB=1047	wireB=1951	checkedUs=9751	whenMs=59582
+MEASURE	sample	i=300	pub=322	kind=test	valueB=1047	wireB=1945	checkedUs=10038	whenMs=59792
+MEASURE	sample	i=301	pub=612	kind=test	valueB=1047	wireB=1949	checkedUs=10055	whenMs=59993
+MEASURE	sample	i=302	pub=139	kind=test	valueB=1047	wireB=1954	checkedUs=10218	whenMs=60206
+MEASURE	sample	i=303	pub=552	kind=test	valueB=1047	wireB=1946	checkedUs=9852	whenMs=60414
+MEASURE	sample	i=304	pub=230	kind=test	valueB=1047	wireB=1948	checkedUs=9950	whenMs=60625
+MEASURE	sample	i=305	pub=810	kind=test	valueB=1047	wireB=1961	checkedUs=9854	whenMs=60837
+MEASURE	sample	i=306	pub=908	kind=test	valueB=1047	wireB=1946	checkedUs=9702	whenMs=61044
+MEASURE	sample	i=307	pub=220	kind=test	valueB=1047	wireB=1957	checkedUs=9941	whenMs=61252
+MEASURE	sample	i=308	pub=705	kind=test	valueB=1047	wireB=1955	checkedUs=9673	whenMs=61454
+MEASURE	sample	i=309	pub=33	kind=test	valueB=1047	wireB=1957	checkedUs=9873	whenMs=61662
+MEASURE	sample	i=310	pub=484	kind=test	valueB=1047	wireB=1945	checkedUs=9815	whenMs=61874
+MEASURE	sample	i=311	pub=351	kind=test	valueB=1047	wireB=1944	checkedUs=10056	whenMs=62085
+MEASURE	sample	i=312	pub=705	kind=test	valueB=1047	wireB=1940	checkedUs=9605	whenMs=62295
+MEASURE	sample	i=313	pub=755	kind=test	valueB=1047	wireB=1964	checkedUs=10124	whenMs=62506
+MEASURE	sample	i=314	pub=250	kind=test	valueB=1047	wireB=1954	checkedUs=9479	whenMs=62717
+MEASURE	sample	i=315	pub=91	kind=test	valueB=1047	wireB=1946	checkedUs=7538	whenMs=62924
+MEASURE	sample	i=316	pub=884	kind=test	valueB=1047	wireB=1940	checkedUs=9724	whenMs=63138
+MEASURE	sample	i=317	pub=975	kind=test	valueB=1047	wireB=1940	checkedUs=10205	whenMs=63345
+MEASURE	sample	i=318	pub=614	kind=test	valueB=1047	wireB=1958	checkedUs=9735	whenMs=63554
+MEASURE	sample	i=319	pub=497	kind=test	valueB=1047	wireB=1950	checkedUs=10294	whenMs=63766
+MEASURE	sample	i=320	pub=713	kind=test	valueB=1047	wireB=1950	checkedUs=7858	whenMs=63976
+MEASURE	sample	i=321	pub=2	kind=test	valueB=1047	wireB=1950	checkedUs=10158	whenMs=64188
+MEASURE	sample	i=322	pub=721	kind=test	valueB=1047	wireB=1953	checkedUs=10085	whenMs=64400
+MEASURE	sample	i=323	pub=500	kind=test	valueB=1047	wireB=1957	checkedUs=10338	whenMs=64605
+MEASURE	sample	i=324	pub=35	kind=test	valueB=1047	wireB=1948	checkedUs=12467	whenMs=64805
+MEASURE	sample	i=325	pub=196	kind=test	valueB=1047	wireB=1959	checkedUs=9873	whenMs=65005
+MEASURE	sample	i=326	pub=468	kind=test	valueB=1047	wireB=1950	checkedUs=9902	whenMs=65202
+MEASURE	sample	i=327	pub=210	kind=test	valueB=1047	wireB=1959	checkedUs=9733	whenMs=65407
+MEASURE	sample	i=328	pub=623	kind=test	valueB=1047	wireB=1952	checkedUs=10041	whenMs=65605
+MEASURE	sample	i=329	pub=850	kind=test	valueB=1047	wireB=1958	checkedUs=9826	whenMs=65807
+MEASURE	sample	i=330	pub=545	kind=test	valueB=1047	wireB=1947	checkedUs=10196	whenMs=66007
+MEASURE	sample	i=331	pub=772	kind=test	valueB=1047	wireB=1952	checkedUs=10308	whenMs=66208
+MEASURE	sample	i=332	pub=932	kind=test	valueB=1047	wireB=1945	checkedUs=9771	whenMs=66410
+MEASURE	sample	i=333	pub=285	kind=test	valueB=1047	wireB=1938	checkedUs=10088	whenMs=66616
+MEASURE	sample	i=334	pub=598	kind=test	valueB=1047	wireB=1954	checkedUs=12410	whenMs=66824
+MEASURE	sample	i=335	pub=467	kind=test	valueB=1047	wireB=1955	checkedUs=12127	whenMs=67022
+MEASURE	sample	i=336	pub=482	kind=test	valueB=1047	wireB=1943	checkedUs=9910	whenMs=67226
+MEASURE	sample	i=337	pub=191	kind=test	valueB=1047	wireB=1944	checkedUs=9872	whenMs=67431
+MEASURE	sample	i=338	pub=104	kind=test	valueB=1047	wireB=1951	checkedUs=9638	whenMs=67633
+MEASURE	sample	i=339	pub=301	kind=test	valueB=1047	wireB=1949	checkedUs=10216	whenMs=67843
+MEASURE	sample	i=340	pub=162	kind=test	valueB=1047	wireB=1957	checkedUs=9946	whenMs=68045
+MEASURE	sample	i=341	pub=29	kind=test	valueB=1047	wireB=1966	checkedUs=9633	whenMs=68247
+MEASURE	sample	i=342	pub=123	kind=test	valueB=1047	wireB=1955	checkedUs=10133	whenMs=68452
+MEASURE	sample	i=343	pub=451	kind=test	valueB=1047	wireB=1959	checkedUs=9929	whenMs=68657
+MEASURE	sample	i=344	pub=222	kind=test	valueB=1047	wireB=1945	checkedUs=9871	whenMs=68863
+MEASURE	sample	i=345	pub=669	kind=test	valueB=1047	wireB=1952	checkedUs=9699	whenMs=69067
+MEASURE	sample	i=346	pub=383	kind=test	valueB=1047	wireB=1948	checkedUs=9902	whenMs=69274
+MEASURE	sample	i=347	pub=72	kind=test	valueB=1047	wireB=1950	checkedUs=9640	whenMs=69477
+MEASURE	sample	i=348	pub=90	kind=test	valueB=1047	wireB=1946	checkedUs=9702	whenMs=69683
+MEASURE	sample	i=349	pub=757	kind=test	valueB=1047	wireB=1955	checkedUs=10024	whenMs=69889
+MEASURE	sample	i=350	pub=103	kind=test	valueB=1047	wireB=1959	checkedUs=12193	whenMs=70098
+MEASURE	sample	i=351	pub=648	kind=test	valueB=1047	wireB=1955	checkedUs=10468	whenMs=70299
+MEASURE	sample	i=352	pub=615	kind=test	valueB=1047	wireB=1943	checkedUs=10176	whenMs=70500
+MEASURE	sample	i=353	pub=174	kind=test	valueB=1047	wireB=1945	checkedUs=13732	whenMs=70704
+MEASURE	sample	i=354	pub=899	kind=test	valueB=1047	wireB=1948	checkedUs=11343	whenMs=70903
+MEASURE	sample	i=355	pub=330	kind=test	valueB=1047	wireB=1960	checkedUs=11800	whenMs=71109
+MEASURE	sample	i=356	pub=521	kind=test	valueB=1047	wireB=1952	checkedUs=11821	whenMs=71308
+MEASURE	sample	i=357	pub=939	kind=test	valueB=1047	wireB=1955	checkedUs=13681	whenMs=71511
+MEASURE	sample	i=358	pub=814	kind=test	valueB=1047	wireB=1949	checkedUs=11915	whenMs=71708
+MEASURE	sample	i=359	pub=700	kind=test	valueB=1047	wireB=1953	checkedUs=9586	whenMs=71908
+MEASURE	sample	i=360	pub=630	kind=test	valueB=1047	wireB=1959	checkedUs=11945	whenMs=72114
+MEASURE	sample	i=361	pub=506	kind=test	valueB=1047	wireB=1945	checkedUs=14799	whenMs=72315
+MEASURE	sample	i=362	pub=906	kind=test	valueB=1047	wireB=1952	checkedUs=9413	whenMs=72509
+MEASURE	sample	i=363	pub=698	kind=test	valueB=1047	wireB=1961	checkedUs=9434	whenMs=72713
+MEASURE	sample	i=364	pub=550	kind=test	valueB=1047	wireB=1944	checkedUs=9806	whenMs=72913
+MEASURE	sample	i=365	pub=269	kind=test	valueB=1047	wireB=1946	checkedUs=10192	whenMs=73115
+MEASURE	sample	i=366	pub=878	kind=test	valueB=1047	wireB=1951	checkedUs=9751	whenMs=73319
+MEASURE	sample	i=367	pub=266	kind=test	valueB=1047	wireB=1953	checkedUs=14352	whenMs=73526
+MEASURE	sample	i=368	pub=482	kind=test	valueB=1047	wireB=1955	checkedUs=12547	whenMs=73723
+MEASURE	sample	i=369	pub=829	kind=test	valueB=1047	wireB=1960	checkedUs=12169	whenMs=73926
+MEASURE	sample	i=370	pub=641	kind=test	valueB=1047	wireB=1929	checkedUs=12093	whenMs=74126
+MEASURE	sample	i=371	pub=206	kind=test	valueB=1047	wireB=1962	checkedUs=12574	whenMs=74327
+MEASURE	sample	i=372	pub=245	kind=test	valueB=1047	wireB=1956	checkedUs=11796	whenMs=74526
+MEASURE	sample	i=373	pub=173	kind=test	valueB=1047	wireB=1940	checkedUs=12032	whenMs=74728
+MEASURE	sample	i=374	pub=81	kind=test	valueB=1047	wireB=1952	checkedUs=12090	whenMs=74928
+MEASURE	sample	i=375	pub=151	kind=test	valueB=1047	wireB=1943	checkedUs=9393	whenMs=75123
+MEASURE	sample	i=376	pub=592	kind=test	valueB=1047	wireB=1951	checkedUs=7501	whenMs=75322
+MEASURE	sample	i=377	pub=686	kind=test	valueB=1047	wireB=1940	checkedUs=7349	whenMs=75523
+MEASURE	sample	i=378	pub=348	kind=test	valueB=1047	wireB=1950	checkedUs=7002	whenMs=75723
+MEASURE	sample	i=379	pub=779	kind=test	valueB=1047	wireB=1955	checkedUs=7175	whenMs=75924
+MEASURE	sample	i=380	pub=530	kind=test	valueB=1047	wireB=1950	checkedUs=12360	whenMs=76130
+MEASURE	sample	i=381	pub=492	kind=test	valueB=1047	wireB=1956	checkedUs=14313	whenMs=76333
+MEASURE	sample	i=382	pub=896	kind=test	valueB=1047	wireB=1939	checkedUs=9411	whenMs=76528
+MEASURE	sample	i=383	pub=963	kind=test	valueB=1047	wireB=1959	checkedUs=7050	whenMs=76723
+MEASURE	sample	i=384	pub=908	kind=test	valueB=1047	wireB=1941	checkedUs=7091	whenMs=76928
+MEASURE	sample	i=385	pub=876	kind=test	valueB=1047	wireB=1951	checkedUs=12386	whenMs=77133
+MEASURE	sample	i=386	pub=342	kind=test	valueB=1047	wireB=1944	checkedUs=9433	whenMs=77329
+MEASURE	sample	i=387	pub=300	kind=test	valueB=1047	wireB=1951	checkedUs=9776	whenMs=77530
+MEASURE	sample	i=388	pub=714	kind=test	valueB=1047	wireB=1952	checkedUs=9578	whenMs=77730
+MEASURE	sample	i=389	pub=736	kind=test	valueB=1047	wireB=1950	checkedUs=9591	whenMs=77931
+MEASURE	sample	i=390	pub=504	kind=test	valueB=1047	wireB=1940	checkedUs=9330	whenMs=78132
+MEASURE	sample	i=391	pub=920	kind=test	valueB=1047	wireB=1951	checkedUs=9371	whenMs=78332
+MEASURE	sample	i=392	pub=597	kind=test	valueB=1047	wireB=1953	checkedUs=7135	whenMs=78530
+MEASURE	sample	i=393	pub=841	kind=test	valueB=1047	wireB=1945	checkedUs=7455	whenMs=78731
+MEASURE	sample	i=394	pub=243	kind=test	valueB=1047	wireB=1957	checkedUs=7252	whenMs=78931
+MEASURE	sample	i=395	pub=255	kind=test	valueB=1047	wireB=1942	checkedUs=7218	whenMs=79130
+MEASURE	sample	i=396	pub=989	kind=test	valueB=1047	wireB=1951	checkedUs=7367	whenMs=79332
+MEASURE	sample	i=397	pub=944	kind=test	valueB=1047	wireB=1948	checkedUs=7448	whenMs=79532
+MEASURE	sample	i=398	pub=368	kind=test	valueB=1047	wireB=1951	checkedUs=9068	whenMs=79736
+MEASURE	sample	i=399	pub=991	kind=test	valueB=1047	wireB=1943	checkedUs=9141	whenMs=79934
+MEASURE	sample	i=400	pub=868	kind=test	valueB=1047	wireB=1954	checkedUs=9092	whenMs=80136
+MEASURE	sample	i=401	pub=385	kind=test	valueB=1047	wireB=1970	checkedUs=9286	whenMs=80335
+MEASURE	sample	i=402	pub=125	kind=test	valueB=1047	wireB=1954	checkedUs=9184	whenMs=80537
+MEASURE	sample	i=403	pub=942	kind=test	valueB=1047	wireB=1956	checkedUs=6876	whenMs=80735
+MEASURE	sample	i=404	pub=790	kind=test	valueB=1047	wireB=1948	checkedUs=6950	whenMs=80936
+MEASURE	sample	i=405	pub=668	kind=test	valueB=1047	wireB=1945	checkedUs=6981	whenMs=81136
+MEASURE	sample	i=406	pub=1	kind=test	valueB=1047	wireB=1952	checkedUs=9332	whenMs=81340
+MEASURE	sample	i=407	pub=863	kind=test	valueB=1047	wireB=1953	checkedUs=11148	whenMs=81541
+MEASURE	sample	i=408	pub=700	kind=test	valueB=1047	wireB=1956	checkedUs=6882	whenMs=81739
+MEASURE	sample	i=409	pub=409	kind=test	valueB=1047	wireB=1946	checkedUs=9563	whenMs=81941
+MEASURE	sample	i=410	pub=484	kind=test	valueB=1047	wireB=1950	checkedUs=30023	whenMs=82162
+MEASURE	sample	i=411	pub=529	kind=test	valueB=1047	wireB=1947	checkedUs=8948	whenMs=82341
+MEASURE	sample	i=412	pub=288	kind=test	valueB=1047	wireB=1947	checkedUs=9210	whenMs=82543
+MEASURE	sample	i=413	pub=703	kind=test	valueB=1047	wireB=1944	checkedUs=9105	whenMs=82744
+MEASURE	sample	i=414	pub=700	kind=test	valueB=1047	wireB=1949	checkedUs=9189	whenMs=82944
+MEASURE	sample	i=415	pub=176	kind=test	valueB=1047	wireB=1945	checkedUs=9035	whenMs=83144
+MEASURE	sample	i=416	pub=499	kind=test	valueB=1047	wireB=1947	checkedUs=9073	whenMs=83345
+MEASURE	sample	i=417	pub=754	kind=test	valueB=1047	wireB=1946	checkedUs=9077	whenMs=83546
+MEASURE	sample	i=418	pub=220	kind=test	valueB=1047	wireB=1939	checkedUs=9366	whenMs=83746
+MEASURE	sample	i=419	pub=45	kind=test	valueB=1047	wireB=1949	checkedUs=9276	whenMs=83947
+MEASURE	sample	i=420	pub=434	kind=test	valueB=1047	wireB=1954	checkedUs=6921	whenMs=83960
+MEASURE	sample	i=421	pub=783	kind=test	valueB=1047	wireB=1952	checkedUs=9262	whenMs=83976
+MEASURE	sample	i=422	pub=959	kind=test	valueB=1047	wireB=1952	checkedUs=9114	whenMs=83991
+MEASURE	sample	i=423	pub=377	kind=test	valueB=1047	wireB=1961	checkedUs=9164	whenMs=84007
+MEASURE	sample	i=424	pub=151	kind=test	valueB=1047	wireB=1941	checkedUs=9201	whenMs=84023
+MEASURE	sample	i=425	pub=476	kind=test	valueB=1047	wireB=1956	checkedUs=9422	whenMs=84039
+MEASURE	sample	i=426	pub=730	kind=test	valueB=1047	wireB=1962	checkedUs=9160	whenMs=84175
+MEASURE	sample	i=427	pub=50	kind=test	valueB=1047	wireB=1955	checkedUs=8976	whenMs=84376
+MEASURE	sample	i=428	pub=252	kind=test	valueB=1047	wireB=1949	checkedUs=9016	whenMs=84577
+MEASURE	sample	i=429	pub=161	kind=test	valueB=1047	wireB=1945	checkedUs=8984	whenMs=84777
+MEASURE	sample	i=430	pub=816	kind=test	valueB=1047	wireB=1963	checkedUs=8983	whenMs=84979
+MEASURE	sample	i=431	pub=719	kind=test	valueB=1047	wireB=1950	checkedUs=8958	whenMs=85180
+MEASURE	sample	i=432	pub=882	kind=test	valueB=1047	wireB=1952	checkedUs=7154	whenMs=85378
+MEASURE	sample	i=433	pub=13	kind=test	valueB=1047	wireB=1954	checkedUs=9003	whenMs=85580
+MEASURE	sample	i=434	pub=855	kind=test	valueB=1047	wireB=1948	checkedUs=9099	whenMs=85780
+MEASURE	sample	i=435	pub=806	kind=test	valueB=1047	wireB=1952	checkedUs=8993	whenMs=85981
+MEASURE	sample	i=436	pub=24	kind=test	valueB=1047	wireB=1947	checkedUs=9072	whenMs=86184
+MEASURE	sample	i=437	pub=735	kind=test	valueB=1047	wireB=1949	checkedUs=6903	whenMs=86379
+MEASURE	sample	i=438	pub=623	kind=test	valueB=1047	wireB=1936	checkedUs=6991	whenMs=86580
+MEASURE	sample	i=439	pub=991	kind=test	valueB=1047	wireB=1949	checkedUs=6874	whenMs=86780
+MEASURE	sample	i=440	pub=926	kind=test	valueB=1047	wireB=1955	checkedUs=6851	whenMs=86982
+MEASURE	sample	i=441	pub=634	kind=test	valueB=1047	wireB=1944	checkedUs=6852	whenMs=87183
+MEASURE	sample	i=442	pub=715	kind=test	valueB=1047	wireB=1948	checkedUs=9209	whenMs=87386
+MEASURE	sample	i=443	pub=973	kind=test	valueB=1047	wireB=1959	checkedUs=9146	whenMs=87586
+MEASURE	sample	i=444	pub=841	kind=test	valueB=1047	wireB=1950	checkedUs=7027	whenMs=87784
+MEASURE	sample	i=445	pub=603	kind=test	valueB=1047	wireB=1954	checkedUs=9795	whenMs=87988
+MEASURE	sample	i=446	pub=248	kind=test	valueB=1047	wireB=1957	checkedUs=9162	whenMs=88188
+MEASURE	sample	i=447	pub=281	kind=test	valueB=1047	wireB=1945	checkedUs=6812	whenMs=88386
+MEASURE	sample	i=448	pub=489	kind=test	valueB=1047	wireB=1953	checkedUs=9054	whenMs=88588
+MEASURE	sample	i=449	pub=994	kind=test	valueB=1047	wireB=1951	checkedUs=6895	whenMs=88787
+MEASURE	sample	i=450	pub=458	kind=test	valueB=1047	wireB=1950	checkedUs=6660	whenMs=88985
+MEASURE	sample	i=451	pub=114	kind=test	valueB=1047	wireB=1948	checkedUs=6544	whenMs=89187
+MEASURE	sample	i=452	pub=22	kind=test	valueB=1047	wireB=1965	checkedUs=6565	whenMs=89386
+MEASURE	sample	i=453	pub=235	kind=test	valueB=1047	wireB=1951	checkedUs=6585	whenMs=89587
+MEASURE	sample	i=454	pub=126	kind=test	valueB=1047	wireB=1962	checkedUs=6819	whenMs=89787
+MEASURE	sample	i=455	pub=933	kind=test	valueB=1047	wireB=1943	checkedUs=6702	whenMs=89990
+MEASURE	sample	i=456	pub=994	kind=test	valueB=1047	wireB=1951	checkedUs=6845	whenMs=90191
+MEASURE	sample	i=457	pub=240	kind=test	valueB=1047	wireB=1950	checkedUs=6674	whenMs=90391
+MEASURE	sample	i=458	pub=874	kind=test	valueB=1047	wireB=1950	checkedUs=6660	whenMs=90596
+MEASURE	sample	i=459	pub=900	kind=test	valueB=1047	wireB=1956	checkedUs=13080	whenMs=90804
+MEASURE	sample	i=460	pub=375	kind=test	valueB=1047	wireB=1951	checkedUs=6687	whenMs=90999
+MEASURE	sample	i=461	pub=725	kind=test	valueB=1047	wireB=1953	checkedUs=6642	whenMs=91201
+MEASURE	sample	i=462	pub=929	kind=test	valueB=1047	wireB=1949	checkedUs=6657	whenMs=91403
+MEASURE	sample	i=463	pub=310	kind=test	valueB=1047	wireB=1951	checkedUs=6704	whenMs=91610
+MEASURE	sample	i=464	pub=433	kind=test	valueB=1047	wireB=1940	checkedUs=6930	whenMs=91825
+MEASURE	sample	i=465	pub=327	kind=test	valueB=1047	wireB=1953	checkedUs=6723	whenMs=92041
+MEASURE	sample	i=466	pub=291	kind=test	valueB=1047	wireB=1955	checkedUs=6585	whenMs=92257
+MEASURE	sample	i=467	pub=876	kind=test	valueB=1047	wireB=1959	checkedUs=6925	whenMs=92470
+MEASURE	sample	i=468	pub=662	kind=test	valueB=1047	wireB=1957	checkedUs=6530	whenMs=92682
+MEASURE	sample	i=469	pub=201	kind=test	valueB=1047	wireB=1943	checkedUs=6704	whenMs=92900
+MEASURE	sample	i=470	pub=48	kind=test	valueB=1047	wireB=1951	checkedUs=6811	whenMs=93109
+MEASURE	sample	i=471	pub=491	kind=test	valueB=1047	wireB=1943	checkedUs=6680	whenMs=93315
+MEASURE	sample	i=472	pub=522	kind=test	valueB=1047	wireB=1950	checkedUs=6869	whenMs=93527
+MEASURE	sample	i=473	pub=893	kind=test	valueB=1047	wireB=1950	checkedUs=6747	whenMs=93744
+MEASURE	sample	i=474	pub=893	kind=test	valueB=1047	wireB=1951	checkedUs=6874	whenMs=93961
+MEASURE	sample	i=475	pub=963	kind=test	valueB=1047	wireB=1960	checkedUs=6731	whenMs=94178
+MEASURE	sample	i=476	pub=688	kind=test	valueB=1047	wireB=1955	checkedUs=6734	whenMs=94395
+MEASURE	sample	i=477	pub=908	kind=test	valueB=1047	wireB=1951	checkedUs=6911	whenMs=94602
+MEASURE	sample	i=478	pub=991	kind=test	valueB=1047	wireB=1946	checkedUs=6797	whenMs=94801
+MEASURE	sample	i=479	pub=43	kind=test	valueB=1047	wireB=1952	checkedUs=6858	whenMs=95002
+MEASURE	sample	i=480	pub=674	kind=test	valueB=1047	wireB=1963	checkedUs=6979	whenMs=95205
+MEASURE	sample	i=481	pub=594	kind=test	valueB=1047	wireB=1954	checkedUs=6812	whenMs=95409
+MEASURE	sample	i=482	pub=213	kind=test	valueB=1047	wireB=1956	checkedUs=7298	whenMs=95611
+MEASURE	sample	i=483	pub=118	kind=test	valueB=1047	wireB=1961	checkedUs=9173	whenMs=95815
+MEASURE	sample	i=484	pub=433	kind=test	valueB=1047	wireB=1957	checkedUs=6828	whenMs=96016
+MEASURE	sample	i=485	pub=673	kind=test	valueB=1047	wireB=1943	checkedUs=6612	whenMs=96226
+MEASURE	sample	i=486	pub=802	kind=test	valueB=1047	wireB=1942	checkedUs=6652	whenMs=96444
+MEASURE	sample	i=487	pub=974	kind=test	valueB=1047	wireB=1944	checkedUs=6718	whenMs=96661
+MEASURE	sample	i=488	pub=688	kind=test	valueB=1047	wireB=1952	checkedUs=6760	whenMs=96868
+MEASURE	sample	i=489	pub=496	kind=test	valueB=1047	wireB=1953	checkedUs=6905	whenMs=97085
+MEASURE	sample	i=490	pub=503	kind=test	valueB=1047	wireB=1941	checkedUs=6677	whenMs=97302
+MEASURE	sample	i=491	pub=907	kind=test	valueB=1047	wireB=1955	checkedUs=6768	whenMs=97521
+MEASURE	sample	i=492	pub=787	kind=test	valueB=1047	wireB=1945	checkedUs=6683	whenMs=97738
+MEASURE	sample	i=493	pub=247	kind=test	valueB=1047	wireB=1951	checkedUs=6721	whenMs=97955
+MEASURE	sample	i=494	pub=751	kind=test	valueB=1047	wireB=1950	checkedUs=11315	whenMs=98181
+MEASURE	sample	i=495	pub=704	kind=test	valueB=1047	wireB=1944	checkedUs=6756	whenMs=98389
+MEASURE	sample	i=496	pub=685	kind=test	valueB=1047	wireB=1951	checkedUs=6743	whenMs=98607
+MEASURE	sample	i=497	pub=650	kind=test	valueB=1047	wireB=1958	checkedUs=7086	whenMs=98809
+MEASURE	sample	i=498	pub=948	kind=test	valueB=1047	wireB=1949	checkedUs=6784	whenMs=99010
+MEASURE	sample	i=499	pub=235	kind=test	valueB=1047	wireB=1960	checkedUs=6770	whenMs=99212
+MEASURE	sample	i=500	pub=871	kind=test	valueB=1047	wireB=1944	checkedUs=6745	whenMs=99413
+MEASURE	sample	i=501	pub=400	kind=test	valueB=1047	wireB=1954	checkedUs=7081	whenMs=99617
+MEASURE	sample	i=502	pub=344	kind=test	valueB=1047	wireB=1946	checkedUs=6758	whenMs=99820
+MEASURE	sample	i=503	pub=943	kind=test	valueB=1049	wireB=1940	checkedUs=6752	whenMs=100022
+MEASURE	sample	i=504	pub=516	kind=test	valueB=1049	wireB=1948	checkedUs=7236	whenMs=100223
+MEASURE	sample	i=505	pub=718	kind=test	valueB=1049	wireB=1952	checkedUs=9113	whenMs=100427
+MEASURE	sample	i=506	pub=342	kind=test	valueB=1049	wireB=1951	checkedUs=9105	whenMs=100629
+MEASURE	sample	i=507	pub=448	kind=test	valueB=1049	wireB=1966	checkedUs=6798	whenMs=100830
+MEASURE	sample	i=508	pub=713	kind=test	valueB=1049	wireB=1954	checkedUs=9256	whenMs=101035
+MEASURE	sample	i=509	pub=941	kind=test	valueB=1049	wireB=1954	checkedUs=9360	whenMs=101235
+MEASURE	sample	i=510	pub=966	kind=test	valueB=1049	wireB=1948	checkedUs=9061	whenMs=101437
+MEASURE	sample	i=511	pub=698	kind=test	valueB=1049	wireB=1955	checkedUs=9044	whenMs=101639
+MEASURE	sample	i=512	pub=386	kind=test	valueB=1049	wireB=1956	checkedUs=9025	whenMs=101840
+MEASURE	sample	i=513	pub=661	kind=test	valueB=1049	wireB=1964	checkedUs=9084	whenMs=102042
+MEASURE	sample	i=514	pub=359	kind=test	valueB=1049	wireB=1957	checkedUs=9092	whenMs=102247
+MEASURE	sample	i=515	pub=622	kind=test	valueB=1049	wireB=1946	checkedUs=9358	whenMs=102448
+MEASURE	sample	i=516	pub=40	kind=test	valueB=1049	wireB=1954	checkedUs=7127	whenMs=102648
+MEASURE	sample	i=517	pub=284	kind=test	valueB=1049	wireB=1951	checkedUs=9911	whenMs=102855
+MEASURE	sample	i=518	pub=814	kind=test	valueB=1049	wireB=1949	checkedUs=9283	whenMs=103060
+MEASURE	sample	i=519	pub=665	kind=test	valueB=1049	wireB=1953	checkedUs=9336	whenMs=103264
+MEASURE	sample	i=520	pub=542	kind=test	valueB=1049	wireB=1954	checkedUs=11612	whenMs=103476
+MEASURE	sample	i=521	pub=608	kind=test	valueB=1049	wireB=1954	checkedUs=9050	whenMs=103675
+MEASURE	sample	i=522	pub=325	kind=test	valueB=1049	wireB=1956	checkedUs=9022	whenMs=103880
+MEASURE	sample	i=523	pub=939	kind=test	valueB=1049	wireB=1961	checkedUs=21507	whenMs=104100
+MEASURE	sample	i=524	pub=291	kind=test	valueB=1049	wireB=1944	checkedUs=11230	whenMs=104291
+MEASURE	sample	i=525	pub=188	kind=test	valueB=1049	wireB=1951	checkedUs=9107	whenMs=104488
+MEASURE	sample	i=526	pub=696	kind=test	valueB=1049	wireB=1957	checkedUs=10032	whenMs=104692
+MEASURE	sample	i=527	pub=553	kind=test	valueB=1049	wireB=1949	checkedUs=11438	whenMs=104898
+MEASURE	sample	i=528	pub=10	kind=test	valueB=1049	wireB=1951	checkedUs=9567	whenMs=105099
+MEASURE	sample	i=529	pub=298	kind=test	valueB=1049	wireB=1940	checkedUs=12663	whenMs=105305
+MEASURE	sample	i=530	pub=696	kind=test	valueB=1049	wireB=1952	checkedUs=11674	whenMs=105499
+MEASURE	sample	i=531	pub=504	kind=test	valueB=1049	wireB=1964	checkedUs=11344	whenMs=105702
+MEASURE	sample	i=532	pub=244	kind=test	valueB=1049	wireB=1959	checkedUs=11758	whenMs=105901
+MEASURE	sample	i=533	pub=230	kind=test	valueB=1049	wireB=1962	checkedUs=9422	whenMs=106100
+MEASURE	sample	i=534	pub=450	kind=test	valueB=1049	wireB=1965	checkedUs=9105	whenMs=106299
+MEASURE	sample	i=535	pub=551	kind=test	valueB=1049	wireB=1942	checkedUs=9019	whenMs=106501
+MEASURE	sample	i=536	pub=487	kind=test	valueB=1049	wireB=1953	checkedUs=9229	whenMs=106703
+MEASURE	sample	i=537	pub=66	kind=test	valueB=1049	wireB=1944	checkedUs=8951	whenMs=106900
+MEASURE	sample	i=538	pub=242	kind=test	valueB=1049	wireB=1963	checkedUs=10574	whenMs=107108
+MEASURE	sample	i=539	pub=887	kind=test	valueB=1049	wireB=1944	checkedUs=9236	whenMs=107309
+MEASURE	sample	i=540	pub=968	kind=test	valueB=1049	wireB=1954	checkedUs=9328	whenMs=107513
+MEASURE	sample	i=541	pub=555	kind=test	valueB=1049	wireB=1952	checkedUs=9116	whenMs=107715
+MEASURE	mismatch	node=1	stamp=1798191558584	previousTS=1798191559508	maxTS=1798191559508	wall=1798191558594	expected=1049-107962 107 1798191101173 9	actual=1049-107761 107 1798191100972 q	uuid=92343a5c-3f9a-4d64-875f-cc6de6edf9bc
+MEASURE	history	uuid=7f799e4f-c381-4b7b-8fed-b134f0d14b63	time=1798191559103	content=1049-107356 107 1798191100567 _
+MEASURE	history	uuid=1c785694-bba9-4a25-80b0-e8dc1ee2424b	time=1798191559307	content=1049-107560 107 1798191100771 0
+MEASURE	history	uuid=c7e4386d-c55b-495f-86e9-6bbf8a04a8f8	time=1798191559508	content=1049-107761 107 1798191100972 q
+MEASURE	mismatch	node=2	stamp=1798191558584	previousTS=1798191559508	maxTS=1798191559508	wall=1798191558599	expected=1049-107962 107 1798191101173 9	actual=1049-107761 107 1798191100972 q	uuid=92343a5c-3f9a-4d64-875f-cc6de6edf9bc
+MEASURE	history	uuid=7f799e4f-c381-4b7b-8fed-b134f0d14b63	time=1798191559103	content=1049-107356 107 1798191100567 _
+MEASURE	history	uuid=1c785694-bba9-4a25-80b0-e8dc1ee2424b	time=1798191559307	content=1049-107560 107 1798191100771 0
+MEASURE	history	uuid=c7e4386d-c55b-495f-86e9-6bbf8a04a8f8	time=1798191559508	content=1049-107761 107 1798191100972 q
+MEASURE	mismatch	node=3	stamp=1798191558584	previousTS=1798191559508	maxTS=1798191559508	wall=1798191558603	expected=1049-107962 107 1798191101173 9	actual=1049-107761 107 1798191100972 q	uuid=92343a5c-3f9a-4d64-875f-cc6de6edf9bc
+MEASURE	history	uuid=7f799e4f-c381-4b7b-8fed-b134f0d14b63	time=1798191559103	content=1049-107356 107 1798191100567 _
+MEASURE	history	uuid=1c785694-bba9-4a25-80b0-e8dc1ee2424b	time=1798191559307	content=1049-107560 107 1798191100771 0
+MEASURE	history	uuid=c7e4386d-c55b-495f-86e9-6bbf8a04a8f8	time=1798191559508	content=1049-107761 107 1798191100972 q
+MEASURE	mismatch	node=subscriber	stamp=1798191558584	previousTS=1798191559508	maxTS=1798191559508	expected=1049-107962 107 1798191101173 9	actual=1049-107761 107 1798191100972 q
+MEASURE	sample	i=542	pub=281	kind=test	valueB=1049	wireB=1955	checkedUs=9424	whenMs=107924
+MEASURE	mismatch	node=1	stamp=1798191558785	previousTS=1798191558584	maxTS=1798191559508	wall=1798191558798	expected=1049-108163 108 1798191101374 I	actual=1049-107761 107 1798191100972 q	uuid=17a48913-128d-4134-9534-a77d69ee8e15
+MEASURE	history	uuid=7f799e4f-c381-4b7b-8fed-b134f0d14b63	time=1798191559103	content=1049-107356 107 1798191100567 _
+MEASURE	history	uuid=1c785694-bba9-4a25-80b0-e8dc1ee2424b	time=1798191559307	content=1049-107560 107 1798191100771 0
+MEASURE	history	uuid=c7e4386d-c55b-495f-86e9-6bbf8a04a8f8	time=1798191559508	content=1049-107761 107 1798191100972 q
+MEASURE	mismatch	node=2	stamp=1798191558785	previousTS=1798191558584	maxTS=1798191559508	wall=1798191558803	expected=1049-108163 108 1798191101374 I	actual=1049-107761 107 1798191100972 q	uuid=17a48913-128d-4134-9534-a77d69ee8e15
+MEASURE	history	uuid=7f799e4f-c381-4b7b-8fed-b134f0d14b63	time=1798191559103	content=1049-107356 107 1798191100567 _
+MEASURE	history	uuid=1c785694-bba9-4a25-80b0-e8dc1ee2424b	time=1798191559307	content=1049-107560 107 1798191100771 0
+MEASURE	history	uuid=c7e4386d-c55b-495f-86e9-6bbf8a04a8f8	time=1798191559508	content=1049-107761 107 1798191100972 q
+MEASURE	mismatch	node=3	stamp=1798191558785	previousTS=1798191558584	maxTS=1798191559508	wall=1798191558808	expected=1049-108163 108 1798191101374 I	actual=1049-107761 107 1798191100972 q	uuid=17a48913-128d-4134-9534-a77d69ee8e15
+MEASURE	history	uuid=7f799e4f-c381-4b7b-8fed-b134f0d14b63	time=1798191559103	content=1049-107356 107 1798191100567 _
+MEASURE	history	uuid=1c785694-bba9-4a25-80b0-e8dc1ee2424b	time=1798191559307	content=1049-107560 107 1798191100771 0
+MEASURE	history	uuid=c7e4386d-c55b-495f-86e9-6bbf8a04a8f8	time=1798191559508	content=1049-107761 107 1798191100972 q
+MEASURE	mismatch	node=subscriber	stamp=1798191558785	previousTS=1798191558584	maxTS=1798191559508	expected=1049-108163 108 1798191101374 I	actual=1049-107761 107 1798191100972 q
+MEASURE	sample	i=543	pub=162	kind=test	valueB=1049	wireB=1954	checkedUs=12333	whenMs=108130
+MEASURE	mismatch	node=1	stamp=1798191558989	previousTS=1798191558785	maxTS=1798191559508	wall=1798191558999	expected=1049-108367 108 1798191101578 M	actual=1049-107761 107 1798191100972 q	uuid=5c123634-6d84-4330-aec1-cb99d78a05cb
+MEASURE	history	uuid=7f799e4f-c381-4b7b-8fed-b134f0d14b63	time=1798191559103	content=1049-107356 107 1798191100567 _
+MEASURE	history	uuid=1c785694-bba9-4a25-80b0-e8dc1ee2424b	time=1798191559307	content=1049-107560 107 1798191100771 0
+MEASURE	history	uuid=c7e4386d-c55b-495f-86e9-6bbf8a04a8f8	time=1798191559508	content=1049-107761 107 1798191100972 q
+MEASURE	mismatch	node=2	stamp=1798191558989	previousTS=1798191558785	maxTS=1798191559508	wall=1798191559003	expected=1049-108367 108 1798191101578 M	actual=1049-107761 107 1798191100972 q	uuid=5c123634-6d84-4330-aec1-cb99d78a05cb
+MEASURE	history	uuid=7f799e4f-c381-4b7b-8fed-b134f0d14b63	time=1798191559103	content=1049-107356 107 1798191100567 _
+MEASURE	history	uuid=1c785694-bba9-4a25-80b0-e8dc1ee2424b	time=1798191559307	content=1049-107560 107 1798191100771 0
+MEASURE	history	uuid=c7e4386d-c55b-495f-86e9-6bbf8a04a8f8	time=1798191559508	content=1049-107761 107 1798191100972 q
+MEASURE	mismatch	node=3	stamp=1798191558989	previousTS=1798191558785	maxTS=1798191559508	wall=1798191559007	expected=1049-108367 108 1798191101578 M	actual=1049-107761 107 1798191100972 q	uuid=5c123634-6d84-4330-aec1-cb99d78a05cb
+MEASURE	history	uuid=7f799e4f-c381-4b7b-8fed-b134f0d14b63	time=1798191559103	content=1049-107356 107 1798191100567 _
+MEASURE	history	uuid=1c785694-bba9-4a25-80b0-e8dc1ee2424b	time=1798191559307	content=1049-107560 107 1798191100771 0
+MEASURE	history	uuid=c7e4386d-c55b-495f-86e9-6bbf8a04a8f8	time=1798191559508	content=1049-107761 107 1798191100972 q
+MEASURE	mismatch	node=subscriber	stamp=1798191558989	previousTS=1798191558785	maxTS=1798191559508	expected=1049-108367 108 1798191101578 M	actual=1049-107761 107 1798191100972 q
+MEASURE	sample	i=544	pub=901	kind=test	valueB=1049	wireB=1947	checkedUs=9120	whenMs=108329
+MEASURE	mismatch	node=1	stamp=1798191559192	previousTS=1798191558989	maxTS=1798191559508	wall=1798191559202	expected=1049-108570 108 1798191101781 p	actual=1049-107761 107 1798191100972 q	uuid=765bd414-a053-4d3c-80a0-d4cad1bbb3cd
+MEASURE	history	uuid=1c785694-bba9-4a25-80b0-e8dc1ee2424b	time=1798191559307	content=1049-107560 107 1798191100771 0
+MEASURE	history	uuid=c7e4386d-c55b-495f-86e9-6bbf8a04a8f8	time=1798191559508	content=1049-107761 107 1798191100972 q
+MEASURE	history	uuid=765bd414-a053-4d3c-80a0-d4cad1bbb3cd	time=1798191559192	content=1049-108570 108 1798191101781 p
+MEASURE	mismatch	node=2	stamp=1798191559192	previousTS=1798191558989	maxTS=1798191559508	wall=1798191559206	expected=1049-108570 108 1798191101781 p	actual=1049-107761 107 1798191100972 q	uuid=765bd414-a053-4d3c-80a0-d4cad1bbb3cd
+MEASURE	history	uuid=1c785694-bba9-4a25-80b0-e8dc1ee2424b	time=1798191559307	content=1049-107560 107 1798191100771 0
+MEASURE	history	uuid=c7e4386d-c55b-495f-86e9-6bbf8a04a8f8	time=1798191559508	content=1049-107761 107 1798191100972 q
+MEASURE	history	uuid=765bd414-a053-4d3c-80a0-d4cad1bbb3cd	time=1798191559192	content=1049-108570 108 1798191101781 p
+MEASURE	mismatch	node=3	stamp=1798191559192	previousTS=1798191558989	maxTS=1798191559508	wall=1798191559210	expected=1049-108570 108 1798191101781 p	actual=1049-107761 107 1798191100972 q	uuid=765bd414-a053-4d3c-80a0-d4cad1bbb3cd
+MEASURE	history	uuid=1c785694-bba9-4a25-80b0-e8dc1ee2424b	time=1798191559307	content=1049-107560 107 1798191100771 0
+MEASURE	history	uuid=c7e4386d-c55b-495f-86e9-6bbf8a04a8f8	time=1798191559508	content=1049-107761 107 1798191100972 q
+MEASURE	history	uuid=765bd414-a053-4d3c-80a0-d4cad1bbb3cd	time=1798191559192	content=1049-108570 108 1798191101781 p
+MEASURE	mismatch	node=subscriber	stamp=1798191559192	previousTS=1798191558989	maxTS=1798191559508	expected=1049-108570 108 1798191101781 p	actual=1049-107761 107 1798191100972 q
+MEASURE	sample	i=545	pub=287	kind=test	valueB=1049	wireB=1959	checkedUs=9478	whenMs=108533
+MEASURE	mismatch	node=1	stamp=1798191559393	previousTS=1798191559192	maxTS=1798191559508	wall=1798191559403	expected=1049-108771 108 1798191101982 Y	actual=1049-107761 107 1798191100972 q	uuid=5db65aca-eee6-48b1-89e5-2443490b5c65
+MEASURE	history	uuid=1c785694-bba9-4a25-80b0-e8dc1ee2424b	time=1798191559307	content=1049-107560 107 1798191100771 0
+MEASURE	history	uuid=c7e4386d-c55b-495f-86e9-6bbf8a04a8f8	time=1798191559508	content=1049-107761 107 1798191100972 q
+MEASURE	history	uuid=5db65aca-eee6-48b1-89e5-2443490b5c65	time=1798191559393	content=1049-108771 108 1798191101982 Y
+MEASURE	mismatch	node=2	stamp=1798191559393	previousTS=1798191559192	maxTS=1798191559508	wall=1798191559407	expected=1049-108771 108 1798191101982 Y	actual=1049-107761 107 1798191100972 q	uuid=5db65aca-eee6-48b1-89e5-2443490b5c65
+MEASURE	history	uuid=1c785694-bba9-4a25-80b0-e8dc1ee2424b	time=1798191559307	content=1049-107560 107 1798191100771 0
+MEASURE	history	uuid=c7e4386d-c55b-495f-86e9-6bbf8a04a8f8	time=1798191559508	content=1049-107761 107 1798191100972 q
+MEASURE	history	uuid=5db65aca-eee6-48b1-89e5-2443490b5c65	time=1798191559393	content=1049-108771 108 1798191101982 Y
+MEASURE	mismatch	node=3	stamp=1798191559393	previousTS=1798191559192	maxTS=1798191559508	wall=1798191559411	expected=1049-108771 108 1798191101982 Y	actual=1049-107761 107 1798191100972 q	uuid=5db65aca-eee6-48b1-89e5-2443490b5c65
+MEASURE	history	uuid=1c785694-bba9-4a25-80b0-e8dc1ee2424b	time=1798191559307	content=1049-107560 107 1798191100771 0
+MEASURE	history	uuid=c7e4386d-c55b-495f-86e9-6bbf8a04a8f8	time=1798191559508	content=1049-107761 107 1798191100972 q
+MEASURE	history	uuid=5db65aca-eee6-48b1-89e5-2443490b5c65	time=1798191559393	content=1049-108771 108 1798191101982 Y
+MEASURE	mismatch	node=subscriber	stamp=1798191559393	previousTS=1798191559192	maxTS=1798191559508	expected=1049-108771 108 1798191101982 Y	actual=1049-107761 107 1798191100972 q
+MEASURE	sample	i=546	pub=925	kind=test	valueB=1049	wireB=1954	checkedUs=9182	whenMs=108733
+MEASURE	sample	i=547	pub=405	kind=test	valueB=1049	wireB=1954	checkedUs=9249	whenMs=108927
+MEASURE	sample	i=548	pub=493	kind=test	valueB=1049	wireB=1956	checkedUs=9595	whenMs=109131
+MEASURE	sample	i=549	pub=218	kind=test	valueB=1049	wireB=1946	checkedUs=9667	whenMs=109335
+MEASURE	sample	i=550	pub=455	kind=test	valueB=1049	wireB=1944	checkedUs=9095	whenMs=109537
+MEASURE	sample	i=551	pub=91	kind=test	valueB=1049	wireB=1955	checkedUs=9018	whenMs=109738
+MEASURE	sample	i=552	pub=680	kind=test	valueB=1049	wireB=1952	checkedUs=9042	whenMs=109939
+MEASURE	sample	i=553	pub=788	kind=test	valueB=1049	wireB=1947	checkedUs=9055	whenMs=110139
+MEASURE	sample	i=554	pub=240	kind=test	valueB=1049	wireB=1952	checkedUs=9176	whenMs=110342
+MEASURE	sample	i=555	pub=295	kind=test	valueB=1049	wireB=1958	checkedUs=11473	whenMs=110545
+MEASURE	sample	i=556	pub=643	kind=test	valueB=1049	wireB=1946	checkedUs=9433	whenMs=110743
+MEASURE	sample	i=557	pub=160	kind=test	valueB=1049	wireB=1950	checkedUs=9365	whenMs=110944
+MEASURE	sample	i=558	pub=237	kind=test	valueB=1049	wireB=1949	checkedUs=9149	whenMs=111168
+MEASURE	sample	i=559	pub=101	kind=test	valueB=1049	wireB=1956	checkedUs=9326	whenMs=111345
+MEASURE	sample	i=560	pub=11	kind=test	valueB=1049	wireB=1950	checkedUs=9195	whenMs=111547
+MEASURE	sample	i=561	pub=267	kind=test	valueB=1049	wireB=1961	checkedUs=7293	whenMs=111745
+MEASURE	sample	i=562	pub=962	kind=test	valueB=1049	wireB=1959	checkedUs=6852	whenMs=111944
+MEASURE	sample	i=563	pub=286	kind=test	valueB=1049	wireB=1961	checkedUs=9404	whenMs=112150
+MEASURE	sample	i=564	pub=475	kind=test	valueB=1049	wireB=1948	checkedUs=9131	whenMs=112350
+MEASURE	sample	i=565	pub=711	kind=test	valueB=1049	wireB=1951	checkedUs=9279	whenMs=112550
+MEASURE	sample	i=566	pub=259	kind=test	valueB=1049	wireB=1952	checkedUs=9070	whenMs=112753
+MEASURE	sample	i=567	pub=711	kind=test	valueB=1049	wireB=1939	checkedUs=12141	whenMs=112960
+MEASURE	sample	i=568	pub=577	kind=test	valueB=1049	wireB=1955	checkedUs=9257	whenMs=113160
+MEASURE	sample	i=569	pub=148	kind=test	valueB=1049	wireB=1959	checkedUs=9165	whenMs=113363
+MEASURE	sample	i=570	pub=509	kind=test	valueB=1049	wireB=1950	checkedUs=9059	whenMs=113565
+MEASURE	sample	i=571	pub=221	kind=test	valueB=1049	wireB=1953	checkedUs=9338	whenMs=113770
+MEASURE	sample	i=572	pub=890	kind=test	valueB=1049	wireB=1957	checkedUs=9328	whenMs=113974
+MEASURE	sample	i=573	pub=26	kind=test	valueB=1049	wireB=1947	checkedUs=9319	whenMs=114176
+MEASURE	sample	i=574	pub=642	kind=test	valueB=1049	wireB=1963	checkedUs=9257	whenMs=114380
+MEASURE	sample	i=575	pub=735	kind=test	valueB=1049	wireB=1955	checkedUs=9077	whenMs=114584
+MEASURE	sample	i=576	pub=646	kind=test	valueB=1049	wireB=1956	checkedUs=11591	whenMs=114791
+MEASURE	sample	i=577	pub=109	kind=test	valueB=1049	wireB=1954	checkedUs=9540	whenMs=114992
+MEASURE	sample	i=578	pub=236	kind=test	valueB=1049	wireB=1968	checkedUs=9192	whenMs=115193
+MEASURE	sample	i=579	pub=799	kind=test	valueB=1049	wireB=1950	checkedUs=10043	whenMs=115396
+MEASURE	sample	i=580	pub=702	kind=test	valueB=1049	wireB=1946	checkedUs=12554	whenMs=115605
+MEASURE	sample	i=581	pub=781	kind=test	valueB=1049	wireB=1956	checkedUs=13713	whenMs=115627
+MEASURE	sample	i=582	pub=777	kind=test	valueB=1049	wireB=1959	checkedUs=12125	whenMs=115645
+MEASURE	sample	i=583	pub=710	kind=test	valueB=1049	wireB=1947	checkedUs=9105	whenMs=115660
+MEASURE	sample	i=584	pub=850	kind=test	valueB=1049	wireB=1954	checkedUs=9477	whenMs=115676
+MEASURE	sample	i=585	pub=432	kind=test	valueB=1049	wireB=1952	checkedUs=9240	whenMs=115694
+MEASURE	sample	i=586	pub=356	kind=test	valueB=1049	wireB=1950	checkedUs=13705	whenMs=115715
+MEASURE	sample	i=587	pub=683	kind=test	valueB=1049	wireB=1961	checkedUs=9306	whenMs=115732
+MEASURE	sample	i=588	pub=623	kind=test	valueB=1049	wireB=1956	checkedUs=12014	whenMs=115911
+MEASURE	sample	i=589	pub=654	kind=test	valueB=1049	wireB=1956	checkedUs=11560	whenMs=116111
+MEASURE	sample	i=590	pub=917	kind=test	valueB=1049	wireB=1941	checkedUs=11687	whenMs=116310
+MEASURE	sample	i=591	pub=824	kind=test	valueB=1049	wireB=1956	checkedUs=9080	whenMs=116510
+MEASURE	sample	i=592	pub=965	kind=test	valueB=1049	wireB=1957	checkedUs=9269	whenMs=116712
+MEASURE	sample	i=593	pub=354	kind=test	valueB=1049	wireB=1945	checkedUs=9468	whenMs=116912
+MEASURE	sample	i=594	pub=622	kind=test	valueB=1049	wireB=1954	checkedUs=9224	whenMs=117113
+MEASURE	sample	i=595	pub=154	kind=test	valueB=1049	wireB=1952	checkedUs=12268	whenMs=117317
+MEASURE	sample	i=596	pub=631	kind=test	valueB=1049	wireB=1949	checkedUs=9244	whenMs=117515
+MEASURE	sample	i=597	pub=704	kind=test	valueB=1049	wireB=1950	checkedUs=11534	whenMs=117718
+MEASURE	sample	i=598	pub=454	kind=test	valueB=1049	wireB=1953	checkedUs=9177	whenMs=117916
+MEASURE	sample	i=599	pub=394	kind=test	valueB=1049	wireB=1949	checkedUs=9230	whenMs=118117
+MEASURE	sample	i=600	pub=956	kind=test	valueB=1049	wireB=1943	checkedUs=11530	whenMs=118321
+MEASURE	group	kind=test	n=600	bytes=1170541	min=1929	max=1970
+MEASURE	replay	rows=600	totalWrites=600	uniqueChecked=600	subChecked=600	rawVerified=600	visibilityMiss=10	nonIncreasing=2	skippedPrepare=0	inputB=628292	peerBytes=1170541	sync=1200	ack=600	self=0	speed=1.0	lateBy10ms=20	p50us=9640	p95us=14571	wallMs=118336
+MEASURE	done	ok=true

@@ -134,6 +134,7 @@ public final class TypeHelper {
 
     public static String readString(ByteBuf byteBuf) {
         int size = readVarInt(byteBuf);
+        if (size < 0 || size > byteBuf.readableBytes()) throw new IllegalArgumentException("Invalid string length");
         byte[] bytes = new byte[size];
         byteBuf.readBytes(bytes);
         return new String(bytes, StandardCharsets.UTF_8);

@@ -1,0 +1,11 @@
+MEASURE	network	interfaces=lo	externalRoutes=0
+MEASURE	network	interfaces=lo	externalRoutes=0
+MEASURE	cluster	branch=1	channels=9	health=3x3	storage=sqlite
+MEASURE	restored	confirmed=1000	copies=3000
+MEASURE	selective	records=1000	missing=0	messageReads=0	closedQueries=0	aToC=0	aToB=0	duplicates=0	exactSet=true	peerBytes=0	complete=1000
+MEASURE	selective	records=1000	missing=1	messageReads=1	closedQueries=1	aToC=1	aToB=0	duplicates=1	exactSet=true	peerBytes=932	complete=1000
+MEASURE	selective	records=1000	missing=10	messageReads=10	closedQueries=10	aToC=10	aToB=0	duplicates=10	exactSet=true	peerBytes=9332	complete=1000
+MEASURE	selective	records=1000	missing=100	messageReads=100	closedQueries=100	aToC=100	aToB=0	duplicates=100	exactSet=true	peerBytes=93401	complete=1000
+MEASURE	selective	records=1000	missing=0	messageReads=0	closedQueries=0	aToC=0	aToB=0	duplicates=0	exactSet=true	peerBytes=0	complete=1000
+MEASURE	done	ok=true
+LIMITS normal peakKiB=171004 CstartMiB=17314 CminMiB=17314 CendMiB=17314

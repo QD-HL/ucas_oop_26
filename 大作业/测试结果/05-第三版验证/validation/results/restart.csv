@@ -1,0 +1,16 @@
+﻿build,phase,db,serverValues,ack,clientDB,clientValues,node10Inbound,waitMs
+upstream,initial,10,10,10,30,30,9,168
+upstream,offline,9,9,9,26,26,0,9131
+upstream,restart,10,10,10,26,26,9,30097
+upstream,explicitGet,10,10,10,30,30,9,157
+upstream,nextWrite,10,10,10,30,30,9,166
+P2,initial,10,10,10,30,30,9,162
+P2,offline,9,9,9,18,18,0,9127
+P2,restart,10,10,10,18,18,9,30052
+P2,explicitGet,10,10,10,30,30,9,168
+P2,nextWrite,10,10,10,30,30,9,141
+P3,initial,10,10,10,30,30,9,172
+P3,offline,9,9,9,21,21,0,9060
+P3,restart,10,10,9,21,21,9,30144
+P3,explicitGet,10,10,10,30,30,9,2181
+P3,nextWrite,10,10,10,30,30,9,187

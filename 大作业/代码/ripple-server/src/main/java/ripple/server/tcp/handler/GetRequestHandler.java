@@ -60,6 +60,13 @@ public class GetRequestHandler implements Handler {
                 , remoteAddress.getPort(), getRequest.getUuid(), getRequest.getApplicationName(), getRequest.getKey());
 
         Item item = this.getNode().get(getRequest.getApplicationName(), getRequest.getKey());
+        if (item == null) {
+            GetResponse missing = new GetResponse();
+            missing.setUuid(getRequest.getUuid());
+            missing.setApplicationName(getRequest.getApplicationName());
+            missing.setKey(getRequest.getKey());
+            return missing;
+        }
         List<AbstractMessage> messageList = this.getNode().getStorage().getMessageService()
                 .findMessages(item.getApplicationName(), item.getKey());
         this.getNode().getResolver().merge(item, messageList);

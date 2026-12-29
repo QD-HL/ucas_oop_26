@@ -1,0 +1,58 @@
+MEASURE	network	interfaces=lo	externalRoutes=0
+MEASURE	scenario	servers=10	branch=2	clients=30	subscriptions=30	heartbeat=100
+MEASURE	clientPoll	enabled=false
+MEASURE	callbacks	stage=initial	owner=1	registered=13	available=13	links=1111111111111
+MEASURE	callbacks	stage=initial	owner=9	registered=8	available=8	links=11111111
+MEASURE	callbacks	stage=initial	owner=10	registered=9	available=9	links=111111111
+MEASURE	initial	db=10	serverValues=10	ack=10	clientDB=30	clientValues=30	node10Inbound=9	waitMs=172
+MEASURE	callbacks	stage=offline	owner=1	registered=13	available=13	links=1111111111111
+MEASURE	callbacks	stage=offline	owner=9	registered=8	available=8	links=11111111
+MEASURE	callbacks	stage=offline	owner=10	registered=9	available=0	links=000000000
+MEASURE	offline	db=9	serverValues=9	ack=9	clientDB=21	clientValues=21	node10Inbound=0	waitMs=9060
+java.lang.NullPointerException: Cannot invoke "io.netty.channel.socket.nio.NioSocketChannel.localAddress()" because "channel" is null
+	at ripple.server.helper.Api.dispatch(Api.java:107)
+	at ripple.server.core.dispatcher.EqualDivisionClientDispatcher.notifyClients(EqualDivisionClientDispatcher.java:88)
+	at ripple.server.core.Node.doNotifyClients(Node.java:475)
+	at ripple.server.core.Node.propagateMessage(Node.java:399)
+	at ripple.server.tcp.handler.SyncRequestHandler.handle(SyncRequestHandler.java:97)
+	at ripple.common.tcp.MessageHandler.channelRead0(MessageHandler.java:47)
+	at ripple.common.tcp.MessageHandler.channelRead0(MessageHandler.java:26)
+	at io.netty.channel.SimpleChannelInboundHandler.channelRead(SimpleChannelInboundHandler.java:99)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+	at io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:346)
+	at io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:318)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+	at io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:346)
+	at io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:318)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1410)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:440)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:919)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:166)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:788)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:724)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:650)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:562)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+MEASURE	restart	db=10	serverValues=10	ack=9	clientDB=21	clientValues=21	node10Inbound=9	waitMs=30144
+MEASURE	callbacks	stage=restart	owner=1	registered=13	available=13	links=1111111111111
+MEASURE	callbacks	stage=restart	owner=9	registered=8	available=8	links=11111111
+MEASURE	callbacks	stage=restart	owner=10	registered=9	available=0	links=000000000
+MEASURE	missing	total=9	owners={10=9}
+MEASURE	explicitGet	db=10	serverValues=10	ack=10	clientDB=30	clientValues=30	node10Inbound=9	waitMs=2181
+MEASURE	callbacks	stage=resubscribe	owner=1	registered=13	available=13	links=1111111111111
+MEASURE	callbacks	stage=resubscribe	owner=9	registered=8	available=8	links=11111111
+MEASURE	callbacks	stage=resubscribe	owner=10	registered=9	available=9	links=111111111
+MEASURE	nextWrite	db=10	serverValues=10	ack=10	clientDB=30	clientValues=30	node10Inbound=9	waitMs=187
+MEASURE	loopGuard	self=0
+MEASURE	done	ok=true

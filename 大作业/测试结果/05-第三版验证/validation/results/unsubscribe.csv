@@ -1,0 +1,5 @@
+﻿order,trial,atLoopExit,finalRegistrations,before,after,windowMs,log
+wait,1,11,0,30,0,1500,Platform-P3-TestUnsubscribe.log
+immediate,1,,0,30,0,1500,PlatformRace-P3-1.log
+immediate,2,,0,30,0,1500,PlatformRace-P3-2.log
+immediate,3,,0,30,0,1500,PlatformRace-P3-3.log

@@ -124,7 +124,7 @@ public class NettyServer {
                 return true;
             }
 
-            this.setConnectedNodes(new ArrayList<>());
+            this.setConnectedNodes(new java.util.concurrent.CopyOnWriteArrayList<>());
             this.setBossGroup(new NioEventLoopGroup());
             this.setWorkerGroup(new NioEventLoopGroup());
 
@@ -203,7 +203,7 @@ public class NettyServer {
         List<Channel> toIter = new ArrayList<>(this.getConnectedNodes());
         for (Channel channel : toIter) {
             InetSocketAddress remoteAddress = ((NioSocketChannel) channel).remoteAddress();
-            if (remoteAddress.getHostString().equals(address) && remoteAddress.getPort() == port) {
+            if (channel.isActive() && remoteAddress != null && remoteAddress.getHostString().equals(address) && remoteAddress.getPort() == port) {
                 return channel;
             }
         }

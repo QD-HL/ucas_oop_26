@@ -10,6 +10,7 @@
 
 package ripple.common.tcp.message;
 
+import ripple.common.entity.UpdateMessage;
 import ripple.common.tcp.Message;
 import ripple.common.tcp.MessageType;
 
@@ -30,6 +31,11 @@ public class SyncRequest extends Message {
     private Date lastUpdate;
     private int lastUpdateServerId;
     private int fromId;
+    private UpdateMessage repairBase;
+
+    public UpdateMessage getRepairBase() { return repairBase; }
+
+    public void setRepairBase(UpdateMessage value) { repairBase = value; }
 
     public UUID getMessageUuid() {
         return messageUuid;

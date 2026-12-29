@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 485" width="900" height="485">
+<defs><marker id="end" orient="auto" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="10" refY="5.5"><path d="M0 1L10 5.5L0 10Z" fill="#52687b"/></marker></defs>
+<rect width="900" height="485" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#122e45"><rect x="11" y="5" width="206" height="42" fill="#122e45" stroke="none" stroke-width="1.5"/>
+<text x="114" y="33" fill="white" font-size="20" text-anchor="middle" font-weight="700" >源节点 A</text>
+<path d="M114,49 L114,444" stroke="#d3e0e3" stroke-width="2.4" fill="none" stroke-dasharray="7 6" />
+<rect x="350" y="5" width="206" height="42" fill="#122e45" stroke="none" stroke-width="1.5"/>
+<text x="453" y="33" fill="white" font-size="20" text-anchor="middle" font-weight="700" >接收节点 C</text>
+<path d="M453,49 L453,444" stroke="#d3e0e3" stroke-width="2.4" fill="none" stroke-dasharray="7 6" />
+<rect x="690" y="5" width="206" height="42" fill="#122e45" stroke="none" stroke-width="1.5"/>
+<text x="793" y="33" fill="white" font-size="20" text-anchor="middle" font-weight="700" >C 的 SQLite</text>
+<path d="M793,49 L793,444" stroke="#d3e0e3" stroke-width="2.4" fill="none" stroke-dasharray="7 6" />
+<path d="M114,94 L453,94" stroke="#52687b" stroke-width="1.8" fill="none" marker-end="url(#end)" />
+<text x="283.5" y="84" fill="#122e45" font-size="18" text-anchor="middle" font-weight="700" >SYNC (m, r₁)</text>
+<path d="M453,136 L793,136" stroke="#52687b" stroke-width="1.8" fill="none" marker-end="url(#end)" />
+<text x="623.0" y="126" fill="#122e45" font-size="18" text-anchor="middle" font-weight="700" >插入消息 m</text>
+<path d="M793,178 L453,178" stroke="#52687b" stroke-width="1.8" fill="none" marker-end="url(#end)" stroke-dasharray="7 6" />
+<text x="623.0" y="168" fill="#007767" font-size="18" text-anchor="middle" font-weight="700" >事务提交</text>
+<path d="M453,220 L225,220" stroke="#a74c2e" stroke-width="1.8" fill="none" stroke-dasharray="7 6" />
+<text x="339.0" y="210" fill="#a74c2e" font-size="18" text-anchor="middle" font-weight="700" >SUCCESS (r₁)</text>
+<path d="M214,210 L234,230" stroke="#a74c2e" stroke-width="3" fill="none" />
+<path d="M234,210 L214,230" stroke="#a74c2e" stroke-width="3" fill="none" />
+<text x="196" y="221" fill="#a74c2e" font-size="18" text-anchor="end" font-weight="700" >丢失</text>
+<rect x="9" y="243" width="882" height="43" fill="#edf4f4" stroke="none" stroke-width="1.5"/>
+<text x="450" y="271" fill="#122e45" font-size="19" text-anchor="middle" font-weight="700" >A 超时或崩溃后重启。确认表仍缺 C，后台线程从正文重建请求。</text>
+<path d="M114,327 L453,327" stroke="#52687b" stroke-width="1.8" fill="none" marker-end="url(#end)" />
+<text x="283.5" y="317" fill="#122e45" font-size="18" text-anchor="middle" font-weight="700" >SYNC (m, r₂)</text>
+<path d="M453,367 L793,367" stroke="#52687b" stroke-width="1.8" fill="none" marker-end="url(#end)" />
+<text x="623.0" y="357" fill="#122e45" font-size="18" text-anchor="middle" font-weight="700" >查询正文或已回收的 UUID</text>
+<path d="M793,406 L453,406" stroke="#52687b" stroke-width="1.8" fill="none" marker-end="url(#end)" stroke-dasharray="7 6" />
+<text x="623.0" y="396" fill="#007767" font-size="18" text-anchor="middle" font-weight="700" >已提交过 m</text>
+<path d="M453,443 L114,443" stroke="#52687b" stroke-width="1.8" fill="none" marker-end="url(#end)" stroke-dasharray="7 6" />
+<text x="283.5" y="433" fill="#007767" font-size="18" text-anchor="middle" font-weight="700" >DUPLICATED (r₂)</text>
+<text x="114" y="475" fill="#007767" font-size="18" text-anchor="middle" font-weight="700" >登记 C 的确认</text>
+<text x="793" y="475" fill="#52687b" font-size="18" text-anchor="middle" font-weight="400" >无第二次业务写入</text></g></svg>

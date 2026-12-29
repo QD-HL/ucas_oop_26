@@ -35,6 +35,12 @@ import ripple.common.helper.StringTable;
 import ripple.common.resolver.LastWriteWinsResolver;
 import ripple.common.resolver.MessageBasedResolver;
 import ripple.common.storage.Storage;
+import ripple.common.storage.ReplicaStorage;
+import ripple.common.tcp.CompactFrameEncoder;
+import ripple.common.tcp.encoder.SyncRequestEncoder;
+import ripple.common.tcp.message.SyncRequest;
+import io.netty.buffer.ByteBuf;
+import io.netty.buffer.Unpooled;
 import ripple.common.storage.sqlite.SqliteStorage;
 import ripple.common.tcp.message.Result;
 import ripple.server.core.dispatcher.ClientDispatcher;
@@ -58,12 +64,10 @@ import javax.servlet.Servlet;
 import java.net.InetAddress;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Queue;
 import java.util.Set;
 import java.util.UUID;
-import java.util.concurrent.Callable;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -77,11 +81,11 @@ public class Node {
 
     private ExecutorService executorService;
     private Worker worker;
-    private Thread workingThread;
+    private volatile Thread workingThread;
 
     private int id;
     private Overlay overlay;
-    private Storage storage;
+    private ReplicaStorage storage;
     private List<NodeMetadata> nodeList;
     private ConcurrentHashMap<Item, Set<ClientMetadata>> subscription;
     private Set<ClientMetadata> connectedClients;
@@ -96,7 +100,7 @@ public class Node {
     private int apiPort;
     private Server uiServer;
     private NettyServer apiServer;
-    private boolean running;
+    private volatile boolean running;
 
     private double currentCpuLoad;
 
@@ -147,7 +151,7 @@ public class Node {
         return storage;
     }
 
-    private void setStorage(Storage storage) {
+    private void setStorage(ReplicaStorage storage) {
         this.storage = storage;
     }
 
@@ -301,7 +305,7 @@ public class Node {
         this.setAddress(address);
         this.setApiPort(apiPort);
         this.setUiPort(uiPort);
-        this.setConnectedClients(new HashSet<>());
+        this.setConnectedClients(ConcurrentHashMap.newKeySet());
         this.setClientListCache(new ClientListCache());
         this.setClientDispatcher(new EqualDivisionClientDispatcher(this));
         this.updateCpuLoad(1000);
@@ -339,6 +343,7 @@ public class Node {
 
     public Item getWithValue(String applicationName, String key) {
         Item item = this.get(applicationName, key);
+        if (item == null) return null;
         this.getResolver().merge(item, this.getStorage().getMessageService().findMessages(item.getApplicationName(), item.getKey()));
         return item;
     }
@@ -348,7 +353,7 @@ public class Node {
     }
 
     public boolean put(String applicationName, String key, String value) {
-        Date lastUpdate = new Date(System.currentTimeMillis());
+        Date lastUpdate = new Date(storage.nextTimestamp());
         int lastUpdateServerId = this.getId();
 
         UpdateMessage message = new UpdateMessage(applicationName, key, value, lastUpdate, lastUpdateServerId);
@@ -359,7 +364,7 @@ public class Node {
     }
 
     public boolean incrementalUpdate(String applicationName, String key, UUID baseMessageUuid, String atomicOperation, String value) {
-        Date lastUpdate = new Date(System.currentTimeMillis());
+        Date lastUpdate = new Date(storage.nextTimestamp());
         int lastUpdateServerId = this.getId();
 
         IncrementalUpdateMessage message = new IncrementalUpdateMessage(applicationName, key
@@ -371,7 +376,7 @@ public class Node {
     }
 
     public boolean delete(String applicationName, String key) {
-        Date lastUpdate = new Date(System.currentTimeMillis());
+        Date lastUpdate = new Date(storage.nextTimestamp());
         int lastUpdateServerId = this.getId();
 
         DeleteMessage message = new DeleteMessage(applicationName, key, lastUpdate, lastUpdateServerId);
@@ -381,42 +386,64 @@ public class Node {
         return (result == Result.SUCCESS);
     }
 
-    public Result propagateMessage(final AbstractMessage message) {
-        // Check duplicated messages
-        if (this.getStorage().getMessageService().exist(message.getUuid())) {
-            return Result.DUPLICATED;
+    public Result propagateMessage(AbstractMessage message) {
+        return propagateMessage(message, null);
+    }
+
+    // An origin must be able to send even the largest direct recovery request.
+    private boolean fitsRecoveryFrame(AbstractMessage message) {
+        SyncRequest trial = Api.createSync(message);
+        trial.setFromId(id);
+        if (message instanceof IncrementalUpdateMessage) {
+            AbstractMessage base = storage.getMessageService().getMessageByUuid(trial.getBaseMessageUuid());
+            if (!(base instanceof UpdateMessage)) return false;
+            trial.setRepairBase((UpdateMessage) base);
         }
-
-        // Update local storage
-        this.applyMessageToStorage(message);
-
-        // Init ACK if it is the message source
-        if (message.getLastUpdateServerId() == this.getId()) {
-            this.getTracker().initProgress(message);
+        ByteBuf buf = Unpooled.buffer(256, CompactFrameEncoder.MAX_FRAME_LENGTH);
+        try {
+            new SyncRequestEncoder().encode(trial, buf);
+            return true;
+        } finally {
+            buf.release();
         }
+    }
 
-        // Notify clients
-        this.doNotifyClients(message);
-
+    public Result propagateMessage(final AbstractMessage message, UpdateMessage repairBase) {
+        if (message == null) return Result.FAILED;
         final int sourceId = message.getLastUpdateServerId();
         final int fromId = message.getFromId();
-        final int currentId = this.getId();
+        final int currentId = getId();
+        try {
+            List<Integer> targets = null;
+            if (sourceId == currentId) {
+                if (!fitsRecoveryFrame(message)) return Result.FAILED;
+                targets = tracker.targetsFor(message);
+            }
+            ReplicaStorage.Write write = storage.accept(message, targets, repairBase);
+            if (write == ReplicaStorage.Write.REJECTED) return Result.FAILED;
+            if (write == ReplicaStorage.Write.ALREADY_COMMITTED) return Result.DUPLICATED;
+        } catch (RuntimeException e) {
+            LOGGER.warn("Cannot accept {}: {}", message.getUuid(), e.toString());
+            return Result.FAILED;
+        }
 
-        // this.doSyncWithServer(message, sourceId, currentId);
-
-        this.getExecutorService().submit(new Callable<Void>() {
-            @Override
-            public Void call() throws Exception {
+        // Storage has committed. A missing callback or stopped executor cannot undo it.
+        try {
+            doNotifyClients(message);
+        } catch (RuntimeException e) {
+            LOGGER.warn("Client notification failed for {}", message.getUuid(), e);
+        }
+        try {
+            getExecutorService().execute(() -> {
                 try {
                     doSyncWithServer(message, sourceId, fromId, currentId);
-                    return null;
-                } catch (Exception exception) {
-                    exception.printStackTrace();
-                    return null;
+                } catch (RuntimeException e) {
+                    LOGGER.warn("Initial forwarding failed for {}", message.getUuid(), e);
                 }
-            }
-        });
-
+            });
+        } catch (java.util.concurrent.RejectedExecutionException e) {
+            LOGGER.warn("Deferring {} to the retry worker", message.getUuid());
+        }
         return Result.SUCCESS;
     }
 
@@ -457,11 +484,7 @@ public class Node {
                     LOGGER.info("[Node-{}] Node-{} ({}:{}) is unreachable, skipping."
                             , this.getId(), nodeMetadata.getId(), nodeMetadata.getAddress(), nodeMetadata.getPort());
                 } else {
-                    // Replace fromId
-                    message.setFromId(this.getId());
-                    Api.sync(channel, message);
-                    LOGGER.info("[Node-{}] Record ACK of message {} from server {}.", this.getId(), message.getUuid(), nodeMetadata.getId());
-                    this.getTracker().recordAck(message.getUuid(), message.getLastUpdateServerId(), nodeMetadata.getId());
+                    this.getTracker().sendSync(channel, message, nodeMetadata.getId());
                 }
             } else {
                 LOGGER.info("[Node-{}] Server {}:{} (id = {}) is unreachable, attempting to send to its children."
@@ -480,24 +503,13 @@ public class Node {
         }
     }
 
-    private void applyMessageToStorage(AbstractMessage message) {
-        String applicationName = message.getApplicationName();
-        String key = message.getKey();
-        Item item = this.getStorage().getItemService().getItem(applicationName, key);
-        if (item == null) {
-            this.getStorage().getItemService().newItem(applicationName, key);
-        }
-        this.getStorage().getMessageService().newMessage(message);
-    }
-
-
     public synchronized boolean start() {
         if (this.isRunning()) {
             return true;
         }
         try {
             this.setApiServer(new NettyServer(this, this.getAddress(), this.getApiPort()));
-            this.getApiServer().start();
+            if (!this.getApiServer().start()) return false;
             this.setApiPort(this.getApiServer().getPort());
 
             this.setUiServer(new Server());
@@ -514,6 +526,10 @@ public class Node {
             }
 
             this.setRunning(true);
+            if (this.getWorkingThread() != null) {
+                // start() after stop() on the same object must also restart the worker.
+                initCluster(getNodeList());
+            }
             return true;
         } catch (Exception exception) {
             exception.printStackTrace();
@@ -527,9 +543,10 @@ public class Node {
         }
 
         try {
+            this.setRunning(false);
+            if (this.getWorkingThread() != null) this.getWorkingThread().interrupt();
             this.getApiServer().stop();
             this.getUiServer().stop();
-            this.getWorkingThread().interrupt();
 
             this.executorService.shutdown();
 
@@ -546,7 +563,7 @@ public class Node {
                 , this.getId(), callbackAddress, callbackPort, applicationName, key);
         Item item = new Item(applicationName, key);
         if (this.getSubscription().get(item) == null) {
-            this.getSubscription().put(item, new HashSet<>());
+            this.getSubscription().put(item, ConcurrentHashMap.newKeySet());
         }
         Set<ClientMetadata> subscribers = this.getSubscription().get(item);
         ClientMetadata clientMetadata = new ClientMetadata(callbackAddress, callbackPort);
@@ -586,13 +603,13 @@ public class Node {
         }
     }
 
-    public void initCluster(List<NodeMetadata> nodeList) {
+    public synchronized void initCluster(List<NodeMetadata> nodeList) {
+        if (this.workingThread != null) this.workingThread.interrupt();
         this.setNodeList(nodeList);
         this.getHealthManager().init();
         this.getOverlay().buildOverlay(this.getNodeList());
-        this.setWorkingThread(new Thread(this.getWorker()));
+        this.setWorkingThread(new Thread(this.getWorker(), "ripple-worker-" + getId()));
         this.getWorkingThread().start();
-        this.reconnect(nodeList);
     }
 
     public synchronized void reconnect(List<NodeMetadata> nodeList) {

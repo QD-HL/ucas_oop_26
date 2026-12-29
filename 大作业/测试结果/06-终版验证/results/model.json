@@ -1,0 +1,31 @@
+{
+  "model": {
+    "reachable": 232,
+    "transitions": 1828,
+    "incomplete": 160,
+    "stable_edges_from_incomplete": 720,
+    "max_rank": 6
+  },
+  "counterexamples": {
+    "ack_on_send": {
+      "reason": "ack without prior commit",
+      "trace": [
+        "send B"
+      ]
+    },
+    "early_gc": {
+      "reason": "pending without recovery data",
+      "trace": [
+        "collect source"
+      ]
+    },
+    "ignore_failure": {
+      "reason": "ack without prior commit",
+      "trace": [
+        "send B",
+        "failed write reported as success B",
+        "matching reply B"
+      ]
+    }
+  }
+}

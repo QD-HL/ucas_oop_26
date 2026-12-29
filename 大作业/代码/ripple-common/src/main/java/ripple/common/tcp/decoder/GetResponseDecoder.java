@@ -32,7 +32,11 @@ public class GetResponseDecoder implements Decoder {
         getResponse.setUuid(TypeHelper.readUuid(byteBuf));
         getResponse.setApplicationName(TypeHelper.readString(byteBuf));
         getResponse.setKey(TypeHelper.readString(byteBuf));
-        getResponse.setValue(TypeHelper.readString(byteBuf));
+        int start = byteBuf.readerIndex();
+        if (TypeHelper.readVarInt(byteBuf) != Integer.MAX_VALUE) {
+            byteBuf.readerIndex(start);
+            getResponse.setValue(TypeHelper.readString(byteBuf));
+        }
         getResponse.setItems(new ArrayList<>());
         int itemsCount = TypeHelper.readVarInt(byteBuf);
         int i = 0;

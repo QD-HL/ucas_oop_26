@@ -1,0 +1,31 @@
+qdisc netem 8002: root refcnt 2 limit 1000 delay 20ms rate 1Mbit
+MEASURE	network	interfaces=lo	externalRoutes=0
+MEASURE	cluster	branch=2	channels=9	health=3x3	storage=sqlite
+MEASURE	batch	case=short4	round=0	valueB=4	writes=8	copies=24	responses=16	wireB=1328	requestB=1024	responseB=304	elapsedUs=220579	verifiedUs=245669	digest=0fc2feb212b698dfb7090b2514058bd985e83c1483f1857ee57fc593e0e0495a
+MEASURE	batch	case=json1	round=0	valueB=1066	writes=8	copies=24	responses=16	wireB=4438	requestB=4134	responseB=304	elapsedUs=191261	verifiedUs=199231	digest=0f961d96fb0e005e047a15191a1386112f55f5b028a6f0cd640c6f890602db8c
+MEASURE	batch	case=json8	round=0	valueB=8223	writes=8	copies=24	responses=16	wireB=14946	requestB=14642	responseB=304	elapsedUs=233184	verifiedUs=252571	digest=c3b0412144a5d0763005a3c2e3fd4817f25852a1fccf85453ddbe83ea24294d4
+MEASURE	batch	case=text8	round=0	valueB=8223	writes=8	copies=24	responses=16	wireB=101835	requestB=101531	responseB=304	elapsedUs=1171595	verifiedUs=1180737	digest=d48878c753758fa304674c8e37076abc9292a10744966f69f1ed024c37975c43
+MEASURE	batch	case=short4	round=1	valueB=4	writes=8	copies=24	responses=16	wireB=1328	requestB=1024	responseB=304	elapsedUs=179352	verifiedUs=189452	digest=167acadc7ec84c90d3eea810598fe98f2bfe34f5f9d1f7be8ab57d033f38f76e
+MEASURE	batch	case=json1	round=1	valueB=1066	writes=8	copies=24	responses=16	wireB=4454	requestB=4150	responseB=304	elapsedUs=194019	verifiedUs=201559	digest=100886b74aa41e2ccd5333be1bf2e75814cf95b836cee43906636ef255ed6220
+MEASURE	batch	case=json8	round=1	valueB=8223	writes=8	copies=24	responses=16	wireB=14942	requestB=14638	responseB=304	elapsedUs=262563	verifiedUs=276381	digest=b76c67f83b874a77650141e2274406fcbf9fdcfcf2d18ad0ec06e18d51de0365
+MEASURE	batch	case=text8	round=1	valueB=8223	writes=8	copies=24	responses=16	wireB=101874	requestB=101570	responseB=304	elapsedUs=934365	verifiedUs=944889	digest=b543a6107f365cfde28f1a753a4fdccc53c100d9810e96ddb7911eefe816dd2f
+MEASURE	batch	case=json1	round=2	valueB=1066	writes=8	copies=24	responses=16	wireB=4451	requestB=4147	responseB=304	elapsedUs=190609	verifiedUs=200402	digest=ced882ce38c349ca592e060303ce64a360b7e51f98448a51ad12abf50bf2b254
+MEASURE	batch	case=json8	round=2	valueB=8223	writes=8	copies=24	responses=16	wireB=14980	requestB=14676	responseB=304	elapsedUs=213849	verifiedUs=224661	digest=4e875c084dd6d54569343fe323f752d63676d308466b731f90e710eb66bd9cec
+MEASURE	batch	case=text8	round=2	valueB=8223	writes=8	copies=24	responses=16	wireB=101861	requestB=101557	responseB=304	elapsedUs=946171	verifiedUs=956290	digest=51af7b61151b26171b5302ed16d647db7047b7458ba9d46004548502217bb55c
+MEASURE	batch	case=short4	round=2	valueB=4	writes=8	copies=24	responses=16	wireB=1328	requestB=1024	responseB=304	elapsedUs=170705	verifiedUs=179149	digest=f3064c44c72ae6e8a4d5b5dcf3a80ae385e56a511f933f689150c6fdf8010cc7
+MEASURE	batch	case=json8	round=3	valueB=8223	writes=8	copies=24	responses=16	wireB=14947	requestB=14643	responseB=304	elapsedUs=222044	verifiedUs=231322	digest=fd362fb276eb847048beb15a020c99008cbccc28dffea1a72e47b04410381fb9
+MEASURE	batch	case=text8	round=3	valueB=8223	writes=8	copies=24	responses=16	wireB=101850	requestB=101546	responseB=304	elapsedUs=934970	verifiedUs=948755	digest=07a046ca84d5359e864ac368c0f397097c8687ccac84e4532e644a4be8496081
+MEASURE	batch	case=short4	round=3	valueB=4	writes=8	copies=24	responses=16	wireB=1328	requestB=1024	responseB=304	elapsedUs=173877	verifiedUs=193139	digest=1ac20b8f0e6eb4891f2c0265ad2f34d432a4f178ad7f822e1ffe052abecb0072
+MEASURE	batch	case=json1	round=3	valueB=1066	writes=8	copies=24	responses=16	wireB=4453	requestB=4149	responseB=304	elapsedUs=164351	verifiedUs=170742	digest=03e3973773720c636c10026320ef3cf80306d5cfd4afa649233123c22707dc27
+MEASURE	batch	case=text8	round=4	valueB=8223	writes=8	copies=24	responses=16	wireB=101880	requestB=101576	responseB=304	elapsedUs=936779	verifiedUs=948701	digest=71e78e584fe99770bd76e5adec7bbd5ebd17acccbaa8326c9f66cfa39934f7eb
+MEASURE	batch	case=short4	round=4	valueB=4	writes=8	copies=24	responses=16	wireB=1328	requestB=1024	responseB=304	elapsedUs=179221	verifiedUs=183794	digest=720213af4f9e1c0cd88a40a879db80e4a58d7f876b35f0aefbb3069ea8839b0a
+MEASURE	batch	case=json1	round=4	valueB=1066	writes=8	copies=24	responses=16	wireB=4460	requestB=4156	responseB=304	elapsedUs=177091	verifiedUs=186168	digest=be34cf50c21bce293edc388ffc8737a2c205fc7b14e58a392026ebb42354dde8
+MEASURE	batch	case=json8	round=4	valueB=8223	writes=8	copies=24	responses=16	wireB=14952	requestB=14648	responseB=304	elapsedUs=226411	verifiedUs=238329	digest=36fd8422ca0b529ab72e87431ec8c8d539be8b3c3e92007a615561d4fa5e0946
+MEASURE	batch	case=short4	round=5	valueB=4	writes=8	copies=24	responses=16	wireB=1328	requestB=1024	responseB=304	elapsedUs=231155	verifiedUs=241662	digest=a3a12a31d604312ee83c892c75f31ddaea39833c35b405bfe0fa8d5f2dc123ab
+MEASURE	batch	case=json1	round=5	valueB=1066	writes=8	copies=24	responses=16	wireB=4451	requestB=4147	responseB=304	elapsedUs=148242	verifiedUs=152595	digest=8afd095a6bb89c772944ce1f3cfb104792dfd431dfb3136017b1fc7318d4a8e9
+MEASURE	batch	case=json8	round=5	valueB=8223	writes=8	copies=24	responses=16	wireB=14969	requestB=14665	responseB=304	elapsedUs=210381	verifiedUs=218572	digest=5a5f33b1726a73616b4f05aa04d0554b8f962e36025b18604f9a4cfb928b02a8
+MEASURE	batch	case=text8	round=5	valueB=8223	writes=8	copies=24	responses=16	wireB=101817	requestB=101513	responseB=304	elapsedUs=990112	verifiedUs=1001629	digest=d31546542a76f82d5385d3ac0f5132aa92b3895616f024f5eb76725f6313b21c
+qdisc netem 8002: root refcnt 2 limit 1000 delay 20ms rate 1Mbit
+ Sent 848544 bytes 1029 pkt (dropped 0, overlimits 0 requeues 0)
+ backlog 0b 0p requeues 0
+MEASURE	done	ok=true

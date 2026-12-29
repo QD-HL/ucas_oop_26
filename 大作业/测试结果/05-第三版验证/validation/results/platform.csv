@@ -1,0 +1,11 @@
+﻿example,servers,clients,topology,activeClients,subscriptions,afterUnsubscribe,stage,value,origin,node1ImmediatelyVisible,subscribers,serverValues,ack,clientRows,clientValues,syncOut,ackOut,self,checkMs,log
+TestCreateServerCluster,3,0,tree-3,0,,,,,,,,,,,,,,,,Platform-P3-TestCreateServerCluster.log
+TestClientConnection,10,30,tree-2,30,,,,,,,,,,,,,,,,Platform-P3-TestClientConnection.log
+TestSubscribe,10,30,tree-2,30,30,,,,,,,,,,,,,,,Platform-P3-TestSubscribe.log
+TestDataPushing,10,30,tree-2,30,30,,1,test,1,false,30,10,10,30,30,9,7,0,0,Platform-P3-TestDataPushing.log
+TestDataPushing,10,30,tree-2,30,30,,2,newTest,1,false,30,10,10,30,30,9,7,0,0,Platform-P3-TestDataPushing.log
+TestUnsubscribe,10,30,tree-2,30,30,0,1,test,1,true,30,10,10,30,30,9,7,0,0,Platform-P3-TestUnsubscribe.log
+TestUnsubscribe,10,30,tree-2,30,30,0,2,newTest,1,true,0,10,10,0,0,9,7,0,1500,Platform-P3-TestUnsubscribe.log
+TestStarOverlay,10,30,star,30,30,,1,test,10,false,30,10,10,30,30,9,0,0,0,Platform-P3-TestStarOverlay.log
+TestTreeOverlay,11,33,tree-3,33,33,,1,test,11,false,33,11,11,33,33,10,7,0,0,Platform-P3-TestTreeOverlay.log
+TestSmallCluster,10,10,tree-3,10,10,0,1,test,9,false,10,10,10,10,10,9,6,0,0,Platform-P3-TestSmallCluster.log

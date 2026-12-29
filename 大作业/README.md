@@ -1,79 +1,59 @@
-# Ripple 消息引擎网络带宽优化（选题 3.3）
+# Ripple 消息引擎的网络带宽优化与断网恢复
 
-- **课程**：面向对象程序设计（2026 秋）
-- **姓名 / 学号**：钱翰林 / `2023K8009929010`
-- **基础项目**：[ISCAS-SSG/Ripple](https://github.com/ISCAS-SSG/Ripple)（提交基线 `468e9cb`）
+中国科学院大学 · 面向对象程序设计（2026 秋）· 选题 3.3
 
----
+钱翰林　2023K8009929010
 
-## 1. 目录结构与交付物索引
+[终版报告 PDF](报告/04-系统分析与设计报告-终版.pdf) · [Markdown 正文](报告/04-系统分析与设计报告-终版.md) · [Maven 源码](代码/) · [实验与复现](测试结果/06-终版验证/) · [模型检查](测试结果/06-终版验证/model.py)
 
-| 路径 | 说明 |
-|---|---|
-| `报告/02-系统分析与设计报告-第二版.md` / `.pdf` | **系统分析与设计报告（第二版）**：完整整合字段级变长与枚举编码、紧凑帧头与自适应 Deflate 压缩、`ThreadLocal` 复用与策略扩展、38 项单测及全场景真机集群/弱网/多客户端扇出/跨拓扑实测数据 |
-| `报告/01-系统分析与设计报告-初版.md` / `.pdf` | 系统分析与设计报告（第一版）：基于 UUID 16 字节二进制编码的初版分析与抓包验证 |
-| `核心类图.png` | 核心类图：展示报文继承层次、`TypeHelper` 与 24 对编解码器、`CompactFrameEncoder/Decoder` 与 `FrameCompressor` 接口以及同步拓扑层 |
-| `代码/` | 完整可编译 Maven 多模块工程（`ripple-common`、`ripple-server`、`ripple-client`） |
-| `测试结果/` | 分类归档的全部真机测试结果：第一版抓包（`01`）、第二版常规与跨拓扑实测（`02`）、5 场景 `tc netem` 边缘弱网对照（`03`）、`k=1/2/4/8` 多客户端扇出实测（`04`）及复现脚本（`scripts/`） |
+基于 [ISCAS-SSG/Ripple 的 468e9cb](https://github.com/ISCAS-SSG/Ripple/tree/468e9cb4296110467e3cfdafed412b3dbecfd52a)，保留 [Mulan PSL v2 许可证](代码/LICENSE)。上游发布包与本版报文不同，服务端、客户端应使用同一份代码构建。
 
----
+## 先看结论
 
-## 2. 核心代码改动清单
+| 问题 | 本次实现与证据 |
+| --- | --- |
+| 正常同步节省多少流量 | 1 Mbit/s、20 ms、每批 8 键直发两个副本。与上游相比，4 B 短值节省 55.61%，8,223 B 服务列表节省 88.88%，等长伪随机文本节省 24.27%。[每批记录](测试结果/06-终版验证/results/batches.csv) |
+| 断网后能否找回未确认消息 | 文件库中同时提交正文、目标和自身确认。缺失目标由后台线程重试。三轮源端与接收端重启，每轮均补齐 35 条。[进程实验](测试结果/06-终版验证/results/cold.jsonl) |
+| 旧版本被回收后再收到重传 | 保留已回收 UUID，返回已处理。未收齐确认的正文和所需基准保持可用。[500 次离线写入](测试结果/06-终版验证/results/final-storage.csv) |
+| 证明到什么程度 | 第 6–7 页对固定目标、原库可恢复的副本协议作归纳与活性分析。有限模型遍历 232 个状态，附三种错误规则的反例。[模型结果](测试结果/06-终版验证/results/model.json) |
 
-全部改动集中在线格式原语工具类 `TypeHelper`、Netty 帧编解码与压缩接口以及 8 对报文编解码器中，上层业务实体、拓扑路由与 SQLite 存储层接口保持不变：
+## 构建、启动与检查
 
-| 文件路径 | 改动类型 | 内容说明 |
-|---|---|---|
-| `代码/ripple-common/.../helper/TypeHelper.java` | 修改 | `readUuid` / `writeUuid` 改为 16B 二进制；`readString` / `writeString` 长度前缀改为无符号 `VarInt`；新增 `VarInt`、`SVarInt`、`VarLong`、`SVarLong`、`Timestamp` 及 1B 枚举 `OperationType`、`AtomicOperation`（带 `0xFF` 未知值回退） |
-| `代码/ripple-common/.../tcp/FrameCompressor.java` | 新增 | 帧级载荷压缩接口，声明 `compress(byte[] raw)` 与 `decompress(byte[] compressed, int maxLength)` |
-| `代码/ripple-common/.../tcp/DeflateFrameCompressor.java` | 新增 | 默认 Deflate 压缩实现（`ThreadLocal` 复用 `Deflater`/`Inflater`，内置 `INSTANCE` 与 `FAST` 策略），支持解压输出上限防炸弹校验 |
-| `代码/ripple-common/.../tcp/CompactFrameEncoder.java` | 新增 | 替换 `LengthFieldPrepender(4)`，采用单 `VarInt((payloadLen << 1) \| flag)` 帧头，带 1 MiB 发送侧超长保护、256B 阈值与 4B 最小收益余量的自适应压缩 |
-| `代码/ripple-common/.../tcp/CompactFrameDecoder.java` | 新增 | 替换 `LengthFieldBasedFrameDecoder`，支持流式 VarInt 帧头探测、半包/粘包切分、异常帧防护与按需解压 |
-| `代码/ripple-common/.../tcp/{encoder,decoder}/*`（7 对）<br>`代码/ripple-server/.../tcp/{encoder,decoder}/AckRequest*`（1 对） | 修改 | `SyncRequest`、`DispatchRequest`、`GetResponse`、`IncrementalUpdateRequest`、`SubscribeRequest`、`UnsubscribeRequest`、`GetClientListResponse`、`AckRequest` 切换至紧凑编码原语 |
-| `代码/ripple-server/.../tcp/ServerChannelInitializer.java`<br>`代码/ripple-client/.../tcp/ClientChannelInitializer.java` | 修改 | Netty 管线首部装配 `CompactFrameDecoder` 与 `CompactFrameEncoder` |
-| `代码/ripple-common/src/test/java/ripple/common/tcp/CodecRoundTripTest.java` | 新增 | 原语边界、枚举回退、全部改动报文往返与 7 种报文精确字节数契约（22 项测试） |
-| `代码/ripple-common/src/test/java/ripple/common/tcp/CompactFrameTest.java` | 新增 | 紧凑帧头、大包压缩、高熵回退、逐字节拆包粘包、非法 VarInt/超长帧/解压炸弹/损坏压缩体及策略互操作测试（10 项测试） |
-| `代码/ripple-common/src/test/java/ripple/common/tcp/BandwidthBenchmarkTest.java` | 新增 | 单帧尺寸对比、多客户端扇出与弱网开销模型、以及 `FAST` vs `DEFAULT` 压缩级别 CPU 权衡测试（4 项测试） |
-| `代码/ripple-server/src/test/java/ripple/server/tcp/AckRequestCodecTest.java` | 新增 | 服务端 `AckRequest` 往返、35B 字节数契约及负节点 ID ZigZag 编解码测试（2 项测试） |
-
----
-
-## 3. 编译与测试复现
-
-环境要求：JDK 11+（实测环境为 OpenJDK 17）、Maven 3.8+。
+以下命令从本目录运行。实测环境为 WSL2 Ubuntu 24.04、JDK 17、Maven 3.8.7 和 Python 3.12。全新 Maven 环境首次构建需要下载依赖。工程本身无需 Python，下面的启动和实验脚本只用 Python 标准库。
 
 ```bash
-cd 大作业/代码
-mvn test
-# ripple-common: 36/36, ripple-server: 2/2 -> Total: 38 tests, 0 failures, 0 errors
+cd 代码
+mvn -B package
+cd ..
+python3 run_demo.py --smoke
 ```
 
----
+Maven 会执行 common 42 项、server 11 项测试，并在各模块 `target` 下生成 `ripple-server-publish.tar.gz` 和 `ripple-client-publish.tar.gz`。`--smoke` 使用临时数据库，检查 4 个页面，通过 HTTP 在 1 号节点写入配置，核对三个数据库的 UUID、值及源端确认集，打印 `PASS` 后自动停止。若使用随附运行包的本地归档，可直接执行脚本。Windows 可将 `python3` 换成 `python`。
 
-## 4. 关键实测数据汇总
+**交互演示**　在受信任的本地环境执行 `python3 run_demo.py`。请预留 6201–6204 和 8201–8204 端口。上游 Jetty 管理页不带身份验证，请勿将端口暴露给公网。
 
-### 4.1 单帧含帧头 TCP 载荷字节数对比（单测契约与真机抓包一致）
+1. 打开 [节点 A](http://127.0.0.1:8201/Config/Add)，输入应用名 `demo`、键 `mode`、值 `ready` 后提交。
+2. 在 [节点 B](http://127.0.0.1:8202/Config/Get)、[节点 C](http://127.0.0.1:8203/Config/Get) 查看配置，必要时等待一次巡检后刷新。[客户端](http://127.0.0.1:8204/) 可用于订阅和主动读取。
+3. 在启动终端按 Ctrl+C 停止本次启动的进程。再次执行相同命令会复用 `演示数据` 中的四个独立库。用 `--data 新目录` 可另建一组。要验证写库前断开和回包丢失，请运行下节的实验。
 
-| 报文与负载 | 原始基线 | 第一版（UUID 二进制） | 第二版（紧凑编码 + 自适应帧压缩） | 第二版相比基线降幅 |
-|---|---:|---:|---:|---:|
-| `HEARTBEAT_REQUEST` | 45 B | 21 B | 18 B | −60.0% |
-| `SYNC_RESPONSE` / `PUT_RESPONSE` / `ACK_RESPONSE` | 46 B | 22 B | 19 B | −58.7% |
-| `ACK_REQUEST` | 93 B | 45 B | 36 B | −61.3% |
-| `PUT_REQUEST`（4B 值） | 70 B | 46 B | 34 B | −51.4% |
-| `SYNC_REQUEST`（update，4B 值） | 136 B | 88 B | 59 B | −56.6% |
-| `SYNC_REQUEST`（incremental，5B 值） | 201 B | 129 B | 76 B | −62.2% |
-| `SYNC_REQUEST`（~1 KiB JSON，真机抓包均值） | ~1,200 B | ~1,152 B | 255.1 B | −78.7% |
-| `SYNC_REQUEST`（~8 KiB JSON，真机抓包均值） | 8,356 B | 8,308 B | 911.0 B | −89.1% |
+## 复核结果
 
-### 4.2 真机三节点集群弱网对照与多客户端扇出实测（`tcpdump` + `tc netem`）
+```bash
+cd 测试结果/06-终版验证
+python3 -B check.py results
+python3 -B model.py
+```
 
-| 实验维度与真实场景 | 原始基线 `468e9cb` | 第二版实测 | 变化 |
-|---|---:|---:|---:|
-| `tc netem` 256 kbps / 30 ms（4B 短配置，31 写） | 15,216 B / 3,060.3 ms / 6 重传 | 7,600 B / 2,481.2 ms / 2 重传 | 载荷 −50.1%，时长 −18.9% |
-| `tc netem` 1 Mbps / 20 ms（1 KiB JSON，31 写） | 100,799 B / 重传 3,499 B | 21,799 B / 重传 772 B | 载荷 −78.4%，重传字节 −77.9% |
-| `tc netem` 1 Mbps / 20 ms（8 KiB JSON，16 写） | 303,447 B / 4,910.8 ms / 45 重传 | 40,224 B / 2,518.6 ms / 2 重传 | 载荷 −86.7%，时长 −48.7%，重传字节 −99.5% |
-| `tc netem` 1 Mbps / 50±10 ms / 1% 丢包（1 KiB，3 轮均值） | 74,436 B / 2,670.1 ms / 2.3 重传 | 16,493 B / 2,350.6 ms / 0.3 重传 | 载荷 −77.8%，时长 −12.0%，重传字节 −99.3% |
-| `tc netem` 1 Mbps / 50±10 ms / 2% 丢包（8 KiB，3 轮均值） | 254,217 B / 3,643.0 ms / 22.3 重传 | 36,326 B / 3,201.7 ms / 2.3 重传 | 载荷 −85.7%，时长 −12.1%，重传字节 −98.4% |
-| 真机多客户端扇出 `k = 1 / 2 / 4 / 8`（1 KiB JSON，20 写） | 98.3 / 123.3 / 173.3 / 274.2 KB | 21.3 / 26.9 / 38.1 / 62.5 KB | 全档稳定 −77.2% ~ −78.3%（边际 −77.6%/客户端） |
-| `tree` 拓扑真机验证（`-Dprotocol=tree -Dbranch=2`，1 KiB） | 592.3 B/帧（82 帧） | 129.0 B/帧（122 帧） | 单帧均长 −78.2%，与 `star` 拓扑一致 |
-| 压缩 CPU 权衡（`ThreadLocal` 复用，8 KiB × 210 帧往返） | — | `FAST` 28.5 ms / `DEFAULT` 29.5 ms | 0.14 ms/帧，`DEFAULT` 多省 12 B/帧 |
+第一条 Python 命令逐批核对源码摘要、流量、回复数、数据库和故障记录，并重算有限模型。第二条单独打印状态数和反例。在允许非特权用户创建网络命名空间的 Linux 上，可执行 `python3 -B reproduce.py /tmp/ripple-final-01` 从头重做。目标必须是新目录。[具体环境与数据口径](测试结果/06-终版验证/README.md)。
+
+## 源码导航
+
+| 源码 | 责任 |
+| --- | --- |
+| [TypeHelper](代码/ripple-common/src/main/java/ripple/common/helper/TypeHelper.java)、[帧编码](代码/ripple-common/src/main/java/ripple/common/tcp/CompactFrameEncoder.java)、[帧解码](代码/ripple-common/src/main/java/ripple/common/tcp/CompactFrameDecoder.java) | 二进制 UUID、变长字段、有条件压缩、帧长度上限 |
+| [Node](代码/ripple-server/src/main/java/ripple/server/core/Node.java)、[Tracker](代码/ripple-server/src/main/java/ripple/server/core/Tracker.java)、[Worker](代码/ripple-server/src/main/java/ripple/server/core/Worker.java) | 写入协调、按请求与连接匹配、后台重连补发 |
+| [ReplicaStorage](代码/ripple-common/src/main/java/ripple/common/storage/ReplicaStorage.java)、[SqliteStorage](代码/ripple-common/src/main/java/ripple/common/storage/sqlite/SqliteStorage.java) | 原子受理、落库错误、基准恢复、已回收 UUID |
+| [回收策略](代码/ripple-common/src/main/java/ripple/common/storage/sqlite/SqliteMaxNumberRecycleStrategy.java)、[版本合并](代码/ripple-common/src/main/java/ripple/common/resolver/LastWriteWinsResolver.java) | 将近期读视图与补发保留集合分开，按同一顺序选取最新版 |
+| [存储测试](代码/ripple-common/src/test/java/ripple/common/storage/sqlite/SqliteRecoveryTest.java)、[副本测试](代码/ripple-server/src/test/java/ripple/server/core/ReplicaAckTest.java) | 子进程强制退出、并发、迟到及错误回复、数据库拒绝等 |
+
+保证范围止于服务器对消息 UUID 的提交。若节点永久失联、原库丢失、磁盘耗尽或所有响应始终晚于超时，不能承诺最终收齐。订阅回调无持久化队列，重连后应重新订阅并主动拉取。历史报告和实验见 [报告目录](报告/) 与 [测试总览](测试结果/README.md)。

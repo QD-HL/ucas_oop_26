@@ -45,7 +45,7 @@ public class DefaultClientDispatcher implements ClientDispatcher {
             LOGGER.info("[DefaultClientDispatcher] Node-{}: Notify {} message ({}) to client {}:{}."
                     , this.getNode().getId(), message.getType(), message.getUuid(), metadata.getAddress(), metadata.getPort());
             Channel channel = this.getNode().getApiServer().findChannel(metadata.getAddress(), metadata.getPort());
-            Api.sync(channel, message);
+            if (channel != null) Api.sync(channel, message);
         }
         return true;
     }

@@ -94,7 +94,7 @@ public class SyncRequestHandler implements Handler {
             msg.setFromId(syncRequest.getFromId());
         }
 
-        Result result = this.getNode().propagateMessage(msg);
+        Result result = this.getNode().propagateMessage(msg, syncRequest.getRepairBase());
 
         SyncResponse syncResponse = new SyncResponse();
         syncResponse.setUuid(syncRequest.getUuid());

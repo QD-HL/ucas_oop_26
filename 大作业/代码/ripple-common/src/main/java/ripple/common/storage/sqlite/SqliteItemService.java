@@ -13,7 +13,6 @@ package ripple.common.storage.sqlite;
 import ripple.common.entity.Item;
 import ripple.common.storage.ItemService;
 
-import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -41,75 +40,45 @@ public class SqliteItemService implements ItemService {
 
     @Override
     public Item getItem(String applicationName, String key) {
-        try {
-            // TODO: Is it necessary to trigger recycling here
-            this.getStorage().getRecycleStrategy().recycle(applicationName, key);
-
-            Connection connection = this.getStorage().getConnection();
-            String sql = "SELECT * FROM [item] WHERE [application_name] = ? AND [key] = ?;";
-            PreparedStatement statement = connection.prepareStatement(sql);
-            statement.setString(1, applicationName);
-            statement.setString(2, key);
-            ResultSet resultSet = statement.executeQuery();
-            Item item = null;
-            if (resultSet.next()) {
-                item = new Item(
-                        resultSet.getString("application_name")
-                        , resultSet.getString("key"));
+        synchronized (storage) {
+            try (PreparedStatement p = storage.getConnection().prepareStatement(
+                    "SELECT 1 FROM item WHERE application_name=? AND [key]=?")) {
+                p.setString(1, applicationName);
+                p.setString(2, key);
+                try (ResultSet rs = p.executeQuery()) {
+                    return rs.next() ? new Item(applicationName, key) : null;
+                }
+            } catch (SQLException e) {
+                throw new IllegalStateException("Cannot read item", e);
             }
-            resultSet.close();
-            return item;
-        } catch (SQLException exception) {
-            exception.printStackTrace();
-            return null;
         }
     }
 
     @Override
     public List<Item> getAllItems() {
-        try {
-            Connection connection = this.getStorage().getConnection();
-            String sql = "SELECT * FROM [item];";
-            Statement statement = connection.createStatement();
-            ResultSet resultSet = statement.executeQuery(sql);
-            List<Item> ret = new ArrayList<>();
-            while (resultSet.next()) {
-                Item item = new Item(
-                        resultSet.getString("application_name")
-                        , resultSet.getString("key"));
-                ret.add(item);
+        synchronized (storage) {
+            try (Statement p = storage.getConnection().createStatement();
+                 ResultSet rs = p.executeQuery("SELECT application_name, [key] FROM item")) {
+                List<Item> result = new ArrayList<>();
+                while (rs.next()) result.add(new Item(rs.getString(1), rs.getString(2)));
+                return result;
+            } catch (SQLException e) {
+                throw new IllegalStateException("Cannot list items", e);
             }
-            resultSet.close();
-
-            // TODO: Is it necessary to trigger recycling here
-            for (Item item : ret) {
-                this.getStorage().getRecycleStrategy().recycle(item.getApplicationName(), item.getKey());
-            }
-            return ret;
-        } catch (SQLException exception) {
-            exception.printStackTrace();
-            return null;
         }
     }
 
     @Override
-    public synchronized boolean newItem(String applicationName, String key) {
-        Item item = this.getItem(applicationName, key);
-        if (item != null) {
-            return false;
-        }
-
-        try {
-            Connection connection = this.getStorage().getConnection();
-            String sql = "INSERT INTO [item] ([application_name], [key]) VALUES (?,?);";
-            PreparedStatement statement = connection.prepareStatement(sql);
-            statement.setString(1, applicationName);
-            statement.setString(2, key);
-            int count = statement.executeUpdate();
-            return count == 1;
-        } catch (SQLException exception) {
-            exception.printStackTrace();
-            return false;
+    public boolean newItem(String applicationName, String key) {
+        synchronized (storage) {
+            try (PreparedStatement p = storage.getConnection().prepareStatement(
+                    "INSERT INTO item(application_name, [key]) VALUES(?,?) ON CONFLICT DO NOTHING")) {
+                p.setString(1, applicationName);
+                p.setString(2, key);
+                return p.executeUpdate() == 1;
+            } catch (SQLException e) {
+                throw new IllegalStateException("Cannot insert item", e);
+            }
         }
     }
 }

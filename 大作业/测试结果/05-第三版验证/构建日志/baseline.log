@@ -1,0 +1,182 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO]
+[INFO] ripple                                                             [pom]
+[INFO] ripple-common                                                      [jar]
+[INFO] ripple-server                                                      [jar]
+[INFO] ripple-client                                                      [jar]
+[INFO]
+[INFO] ---------------------------< ripple:ripple >----------------------------
+[INFO] Building ripple 1.0.0                                              [1/4]
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] ------------------------< ripple:ripple-common >------------------------
+[INFO] Building ripple-common 1.0.0                                       [2/4]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ ripple-common ---
+[INFO] Using 'utf-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory <project>/src/ripple-common/src/main/resources
+[INFO]
+[INFO] --- maven-compiler-plugin:3.5.1:compile (default-compile) @ ripple-common ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO]
+[INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ ripple-common ---
+[INFO] Using 'utf-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory <project>/src/ripple-common/src/test/resources
+[INFO]
+[INFO] --- maven-compiler-plugin:3.5.1:testCompile (default-testCompile) @ ripple-common ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO]
+[INFO] --- maven-surefire-plugin:2.12.4:test (default-test) @ ripple-common ---
+[INFO] Surefire report directory: <project>/src/ripple-common/target/surefire-reports
+
+-------------------------------------------------------
+ T E S T S
+-------------------------------------------------------
+Running ripple.common.tcp.BandwidthBenchmarkTest
+Compression Level Trade-off (raw=1066 B x 210): FAST=171 B (8.0 ms) | DEFAULT=169 B (8.2 ms)
+Compression Level Trade-off (raw=8223 B x 210): FAST=824 B (29.7 ms) | DEFAULT=812 B (37.0 ms)
+=== 1 Mbps Edge Weak-Network Transfer + Codec Cost (606-frame workload) ===
+1KiB workload | base=2675 ms, P1=2518 ms, P2=546 ms (wire=452 ms + Deflate CPU=93.6 ms, -79.6%)
+8KiB workload | base=18731 ms, P1=18575 ms, P2=2045 ms (wire=1926 ms + Deflate CPU=119.6 ms, -89.1%)
+=== Multi-Client Fan-out TCP Payload Scaling (80 writes, 4B / 1KiB) ===
+k=1 clients | 4B: base=48791 B -> P1=29207 B (-40.1%) -> P2=21017 B (-56.9%) | 1KiB: base=334391 B -> P2=56537 B (-83.1%)
+k=2 clients | 4B: base=58020 B -> P1=34788 B (-40.0%) -> P2=24977 B (-57.0%) | 1KiB: base=396770 B -> P2=68647 B (-82.7%)
+k=4 clients | 4B: base=76478 B -> P1=45950 B (-39.9%) -> P2=32897 B (-57.0%) | 1KiB: base=521528 B -> P2=92867 B (-82.2%)
+k=8 clients | 4B: base=113394 B -> P1=68274 B (-39.8%) -> P2=48737 B (-57.0%) | 1KiB: base=771044 B -> P2=141307 B (-81.7%)
+=== TCP Payload Wire Size Comparison ===
+HEARTBEAT_REQUEST   : base=45 B, P1=21 B, P2=18 B (60.0%)
+SYNC_RESPONSE       : base=46 B, P1=22 B, P2=19 B (58.7%)
+PUT_REQUEST (4B)    : base=70 B, P1=46 B, P2=34 B (51.4%)
+SYNC_REQUEST (4B)   : base=136 B, P1=88 B, P2=59 B (56.6%)
+SYNC_REQUEST (~1KiB): base=1199 B, P1=1151 B, P2=222 B (81.5%)
+SYNC_REQUEST (~8KiB): base=8356 B, P1=8308 B, P2=879 B (89.5%)
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.441 sec
+Running ripple.common.tcp.CodecRoundTripTest
+Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.935 sec
+Running ripple.common.tcp.CompactFrameTest
+Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.01 sec
+
+Results :
+
+Tests run: 36, Failures: 0, Errors: 0, Skipped: 0
+
+[INFO]
+[INFO] ------------------------< ripple:ripple-server >------------------------
+[INFO] Building ripple-server 1.0.0                                       [3/4]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ ripple-server ---
+[INFO] Using 'utf-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory <project>/src/ripple-server/src/main/resources
+[INFO]
+[INFO] --- maven-compiler-plugin:3.5.1:compile (default-compile) @ ripple-server ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO]
+[INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ ripple-server ---
+[INFO] Using 'utf-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory <project>/src/ripple-server/src/test/resources
+[INFO]
+[INFO] --- maven-compiler-plugin:3.5.1:testCompile (default-testCompile) @ ripple-server ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 2 source files to <project>/src/ripple-server/target/test-classes
+[INFO]
+[INFO] --- maven-surefire-plugin:2.12.4:test (default-test) @ ripple-server ---
+[INFO] Surefire report directory: <project>/src/ripple-server/target/surefire-reports
+
+-------------------------------------------------------
+ T E S T S
+-------------------------------------------------------
+Running ripple.server.core.ReplicaAckTest
+[main] INFO ripple.server.core.Tracker - [Tracker] Initialize ACK progress of message c98cb238-f463-49a3-b21c-6c5a87073bbc (application name = app, key = key).
+[main] INFO ripple.server.core.Tracker - [Tracker] Attempting to collect ACK of message c98cb238-f463-49a3-b21c-6c5a87073bbc from server 2(127.0.0.1:3002).
+[main] INFO ripple.server.core.Tracker - [Tracker] Attempting to collect ACK of message c98cb238-f463-49a3-b21c-6c5a87073bbc from server 3(127.0.0.1:3003).
+[main] INFO ripple.server.core.Tracker - [Tracker] Initialize ACK progress of message e805d467-b29e-4374-9ea0-d5c6d553edf6 (application name = app, key = key).
+[main] INFO ripple.server.core.Tracker - [Tracker] Attempting to collect ACK of message e805d467-b29e-4374-9ea0-d5c6d553edf6 from server 2(127.0.0.1:3002).
+[main] INFO ripple.server.core.Tracker - [Tracker] Attempting to collect ACK of message e805d467-b29e-4374-9ea0-d5c6d553edf6 from server 3(127.0.0.1:3003).
+[main] INFO ripple.server.core.Tracker - [Tracker] Initialize ACK progress of message 863ea92b-ee6e-4846-8a4f-bd9900b8c409 (application name = app, key = key).
+[main] INFO ripple.server.core.Tracker - [Tracker] Attempting to collect ACK of message 863ea92b-ee6e-4846-8a4f-bd9900b8c409 from server 2(127.0.0.1:3002).
+[main] INFO ripple.server.core.Tracker - [Tracker] Attempting to collect ACK of message 863ea92b-ee6e-4846-8a4f-bd9900b8c409 from server 3(127.0.0.1:3003).
+[main] INFO ripple.server.core.Tracker - [Tracker] Initialize ACK progress of message cf9775a3-674a-46e2-bf22-deea3fbb1db6 (application name = app, key = key).
+[main] INFO ripple.server.core.Tracker - [Tracker] Attempting to collect ACK of message cf9775a3-674a-46e2-bf22-deea3fbb1db6 from server 2(127.0.0.1:3002).
+[main] INFO ripple.server.core.Tracker - [Tracker] Attempting to collect ACK of message cf9775a3-674a-46e2-bf22-deea3fbb1db6 from server 3(127.0.0.1:3003).
+[main] INFO ripple.server.core.Tracker - [Tracker] Resend ACK of message c98cb238-f463-49a3-b21c-6c5a87073bbc from server 3 to message source 2.
+Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 7.529 sec <<< FAILURE!
+lateAckAfterRealRecycling(ripple.server.core.ReplicaAckTest)  Time elapsed: 6.651 sec  <<< FAILURE!
+java.lang.AssertionError: late ACK routed to source itself
+	at org.junit.Assert.fail(Assert.java:89)
+	at ripple.server.core.ReplicaAckTest$1.findChannel(ReplicaAckTest.java:25)
+	at ripple.server.core.Tracker.recordAck(Tracker.java:122)
+	at ripple.server.core.ReplicaAckTest.lateAckAfterRealRecycling(ReplicaAckTest.java:49)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:252)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:141)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:112)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.apache.maven.surefire.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:189)
+	at org.apache.maven.surefire.booter.ProviderFactory$ProviderProxy.invoke(ProviderFactory.java:165)
+	at org.apache.maven.surefire.booter.ProviderFactory.invokeProvider(ProviderFactory.java:85)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:115)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:75)
+
+Running ripple.server.tcp.AckRequestCodecTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.992 sec
+
+Results :
+
+Failed tests:   lateAckAfterRealRecycling(ripple.server.core.ReplicaAckTest): late ACK routed to source itself
+
+Tests run: 3, Failures: 1, Errors: 0, Skipped: 0
+
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for ripple 1.0.0:
+[INFO]
+[INFO] ripple ............................................. SUCCESS [  0.006 s]
+[INFO] ripple-common ...................................... SUCCESS [ 25.671 s]
+[INFO] ripple-server ...................................... FAILURE [ 32.061 s]
+[INFO] ripple-client ...................................... SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  58.027 s
+[INFO] Finished at: 2026-12-25T17:12:54+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.12.4:test (default-test) on project ripple-server: There are test failures.
+[ERROR]
+[ERROR] Please refer to <project>/src/ripple-server/target/surefire-reports for the individual test results.
+[ERROR] -> [Help 1]
+[ERROR]
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR]
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR]
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :ripple-server

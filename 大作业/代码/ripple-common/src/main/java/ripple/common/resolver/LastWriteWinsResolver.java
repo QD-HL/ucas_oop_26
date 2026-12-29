@@ -42,7 +42,13 @@ public class LastWriteWinsResolver implements MessageBasedResolver {
     @Override
     public void merge(Item current, List<AbstractMessage> history) {
         List<AbstractMessage> messages = new ArrayList<>(history);
-        messages.sort((one, other) -> (int) (other.getLastUpdate().getTime() - one.getLastUpdate().getTime()));
+        if (messages.isEmpty()) {
+            current.setValue(null);
+            return;
+        }
+        messages.sort(java.util.Comparator.comparing(AbstractMessage::getLastUpdate)
+                .thenComparingInt(AbstractMessage::getLastUpdateServerId)
+                .thenComparing(m -> m.getUuid().toString()).reversed());
         AbstractMessage wins = messages.get(0);
         if (wins instanceof UpdateMessage) {
             current.setValue(((UpdateMessage) wins).getValue());

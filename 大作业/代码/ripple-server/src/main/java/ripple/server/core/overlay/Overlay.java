@@ -23,6 +23,6 @@ public interface Overlay {
 
     List<NodeMetadata> calculateNodesToSync(AbstractMessage message, NodeMetadata source, NodeMetadata from, NodeMetadata current);
 
-    // TODO: Currently it is only called in initProgress() method, for the source node of message
+    // Fixed at source acceptance, before any transmission.
     List<NodeMetadata> calculateNodesToCollectAck(AbstractMessage message);
 }

@@ -17,7 +17,6 @@ import ripple.common.entity.IncrementalUpdateMessage;
 import ripple.common.entity.UpdateMessage;
 import ripple.common.storage.MessageService;
 
-import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -46,160 +45,79 @@ public class SqliteMessageService implements MessageService {
 
     @Override
     public boolean newMessage(AbstractMessage message) {
-        if (message instanceof UpdateMessage) {
-            return this.newUpdateMessage((UpdateMessage) message);
-        } else if (message instanceof DeleteMessage) {
-            return this.newDeleteMessage((DeleteMessage) message);
-        } else if (message instanceof IncrementalUpdateMessage) {
-            return this.newIncrementalUpdateMessage((IncrementalUpdateMessage) message);
+        synchronized (storage) {
+            String sql = "INSERT INTO message(uuid,item_application_name,item_key,message_type," +
+                    "last_update,last_update_id,new_value,base_message_uuid,atomic_operation) VALUES(?,?,?,?,?,?,?,?,?)";
+            try (PreparedStatement p = storage.getConnection().prepareStatement(sql)) {
+                p.setString(1, message.getUuid().toString());
+                p.setString(2, message.getApplicationName());
+                p.setString(3, message.getKey());
+                p.setString(4, message.getType());
+                p.setLong(5, message.getLastUpdate().getTime());
+                p.setInt(6, message.getLastUpdateServerId());
+                String value = null, base = null, operation = null;
+                if (message instanceof UpdateMessage) {
+                    value = ((UpdateMessage) message).getValue();
+                } else if (message instanceof IncrementalUpdateMessage) {
+                    IncrementalUpdateMessage delta = (IncrementalUpdateMessage) message;
+                    value = delta.getValue();
+                    base = delta.getBaseMessageUuid().toString();
+                    operation = delta.getAtomicOperation();
+                } else if (!(message instanceof DeleteMessage)) return false;
+                p.setString(7, value);
+                p.setString(8, base);
+                p.setString(9, operation);
+                return p.executeUpdate() == 1;
+            } catch (SQLException e) {
+                org.slf4j.LoggerFactory.getLogger(getClass()).warn("Insert failed: {}", e.toString());
+                return false;
+            }
         }
-        return false;
     }
 
     @Override
     public boolean exist(UUID messageUuid) {
-        try {
-            Connection connection = this.getStorage().getConnection();
-            String sql = "SELECT * FROM [message] WHERE [uuid] = ?;";
-            PreparedStatement statement = connection.prepareStatement(sql);
-            statement.setString(1, messageUuid.toString());
-            ResultSet resultSet = statement.executeQuery();
-            boolean ret = resultSet.next();
-            resultSet.close();
-            return ret;
-        } catch (SQLException exception) {
-            exception.printStackTrace();
-            return false;
-        }
-    }
-
-    private synchronized boolean newUpdateMessage(UpdateMessage updateMessage) {
-        if (this.exist(updateMessage.getUuid())) {
-            return false;
-        }
-
-        try {
-            Connection connection = this.getStorage().getConnection();
-            String sql = "INSERT INTO [message] " +
-                    "([uuid], [item_application_name], [item_key], " +
-                    "[message_type], [new_value], [last_update], [last_update_id]) " +
-                    "VALUES (?,?,?,?,?,?,?);";
-            PreparedStatement statement = connection.prepareStatement(sql);
-            int i = 1;
-            statement.setString(i++, updateMessage.getUuid().toString());
-            statement.setString(i++, updateMessage.getApplicationName());
-            statement.setString(i++, updateMessage.getKey());
-            statement.setString(i++, updateMessage.getType());
-            statement.setString(i++, updateMessage.getValue());
-            statement.setLong(i++, updateMessage.getLastUpdate().getTime());
-            statement.setInt(i, updateMessage.getLastUpdateServerId());
-            int count = statement.executeUpdate();
-            return count == 1;
-        } catch (SQLException exception) {
-            exception.printStackTrace();
-            return false;
-        }
-    }
-
-    private synchronized boolean newDeleteMessage(DeleteMessage deleteMessage) {
-        if (this.exist(deleteMessage.getUuid())) {
-            return false;
-        }
-
-        try {
-            Connection connection = this.getStorage().getConnection();
-            String sql = "INSERT INTO [message] " +
-                    "([uuid], [item_application_name], [item_key], " +
-                    "[message_type], [last_update], [last_update_id]) " +
-                    "VALUES (?,?,?,?,?,?);";
-            PreparedStatement statement = connection.prepareStatement(sql);
-            int i = 1;
-            statement.setString(i++, deleteMessage.getUuid().toString());
-            statement.setString(i++, deleteMessage.getApplicationName());
-            statement.setString(i++, deleteMessage.getKey());
-            statement.setString(i++, deleteMessage.getType());
-            statement.setLong(i++, deleteMessage.getLastUpdate().getTime());
-            statement.setInt(i, deleteMessage.getLastUpdateServerId());
-            int count = statement.executeUpdate();
-            return count == 1;
-        } catch (SQLException exception) {
-            exception.printStackTrace();
-            return false;
-        }
-    }
-
-    private synchronized boolean newIncrementalUpdateMessage(IncrementalUpdateMessage incrementalUpdateMessage) {
-        if (this.exist(incrementalUpdateMessage.getUuid())) {
-            return false;
-        }
-
-        try {
-            Connection connection = this.getStorage().getConnection();
-            String sql = "INSERT INTO [message] " +
-                    "([uuid], [item_application_name], [item_key], [message_type]" +
-                    ", [base_message_uuid], [atomic_operation], [new_value]" +
-                    ", [last_update], [last_update_id]) " +
-                    "VALUES (?,?,?,?,?, ?, ?, ?,?);";
-            PreparedStatement statement = connection.prepareStatement(sql);
-            int i = 1;
-            statement.setString(i++, incrementalUpdateMessage.getUuid().toString());
-            statement.setString(i++, incrementalUpdateMessage.getApplicationName());
-            statement.setString(i++, incrementalUpdateMessage.getKey());
-            statement.setString(i++, incrementalUpdateMessage.getType());
-            statement.setString(i++, incrementalUpdateMessage.getBaseMessageUuid().toString());
-            statement.setString(i++, incrementalUpdateMessage.getAtomicOperation());
-            statement.setString(i++, incrementalUpdateMessage.getValue());
-            statement.setLong(i++, incrementalUpdateMessage.getLastUpdate().getTime());
-            statement.setInt(i, incrementalUpdateMessage.getLastUpdateServerId());
-            int count = statement.executeUpdate();
-            return count == 1;
-        } catch (SQLException exception) {
-            exception.printStackTrace();
-            return false;
+        synchronized (storage) {
+            try (PreparedStatement p = storage.getConnection().prepareStatement("SELECT 1 FROM message WHERE uuid=?")) {
+                p.setString(1, messageUuid.toString());
+                try (ResultSet rs = p.executeQuery()) { return rs.next(); }
+            } catch (SQLException e) {
+                throw new IllegalStateException("Message lookup failed", e);
+            }
         }
     }
 
     @Override
     public AbstractMessage getMessageByUuid(UUID messageUuid) {
-        try {
-            Connection connection = this.getStorage().getConnection();
-            String sql = "SELECT * FROM [message] WHERE [uuid] = ?;";
-            PreparedStatement statement = connection.prepareStatement(sql);
-            statement.setString(1, messageUuid.toString());
-            ResultSet resultSet = statement.executeQuery();
-            AbstractMessage message = null;
-            if (resultSet.next()) {
-                message = (this.parseMessage(resultSet));
+        synchronized (storage) {
+            try (PreparedStatement p = storage.getConnection().prepareStatement("SELECT * FROM message WHERE uuid=?")) {
+                p.setString(1, messageUuid.toString());
+                try (ResultSet rs = p.executeQuery()) { return rs.next() ? parseMessage(rs) : null; }
+            } catch (SQLException e) {
+                throw new IllegalStateException("Message lookup failed", e);
             }
-            resultSet.close();
-            return message;
-        } catch (SQLException exception) {
-            exception.printStackTrace();
-            return null;
         }
     }
 
     @Override
     public List<AbstractMessage> findMessages(String applicationName, String key) {
-        // TODO: Is it necessary to trigger recycling here
-        this.getStorage().getRecycleStrategy().recycle(applicationName, key);
-
-        try {
-            Connection connection = this.getStorage().getConnection();
-            String sql = "SELECT * FROM [message] WHERE [item_application_name] = ? AND [item_key] = ?;";
-            PreparedStatement statement = connection.prepareStatement(sql);
-            statement.setString(1, applicationName);
-            statement.setString(2, key);
-            ResultSet resultSet = statement.executeQuery();
-            List<AbstractMessage> ret = new ArrayList<>();
-            while (resultSet.next()) {
-                ret.add(this.parseMessage(resultSet));
+        synchronized (storage) {
+            storage.getRecycleStrategy().recycle(applicationName, key);
+            boolean bounded = storage.getRecycleStrategy() instanceof SqliteMaxNumberRecycleStrategy;
+            String sql = bounded ? SqliteMaxNumberRecycleStrategy.VISIBLE :
+                    "SELECT * FROM message WHERE item_application_name=? AND item_key=?";
+            try (PreparedStatement p = storage.getConnection().prepareStatement(sql)) {
+                p.setString(1, applicationName);
+                p.setString(2, key);
+                if (bounded) p.setInt(3, ((SqliteMaxNumberRecycleStrategy) storage.getRecycleStrategy()).getMaxNumberOfMessages());
+                List<AbstractMessage> result = new ArrayList<>();
+                try (ResultSet rs = p.executeQuery()) {
+                    while (rs.next()) result.add(parseMessage(rs));
+                }
+                return result;
+            } catch (SQLException e) {
+                throw new IllegalStateException("History lookup failed", e);
             }
-            resultSet.close();
-            return ret;
-        } catch (SQLException exception) {
-            exception.printStackTrace();
-            return null;
         }
     }
 

@@ -1,0 +1,30 @@
+{
+  "repo": "https://github.com/ISCAS-SSG/Ripple",
+  "commit": "24b5a34469e19bceb9bf3771a4967b116330f80f",
+  "source_sha256": {
+    "PayloadGenerator.java": "c9fa3fdcccb8dc4501bd5df7d1ce26d7339b070d5499eefcb72640d4744dacaf",
+    "WorkloadGenerator.java": "f9f232f68eb6a0f5756c61927cc3d7f1adeaeac69986e6df1299d5069c919c34"
+  },
+  "captures": {
+    "sizes": {
+      "rows": 192,
+      "tsv_sha256": "ac99e76907d2e36937ffccd73f148cefa69cc3e123fbec54a7429c875c6b2564",
+      "zip_sha256": "b42779e1f75eaf351bf81e835dc4302461ba6f58e791524b71945774c4fc718c"
+    },
+    "readme": {
+      "rows": 600,
+      "tsv_sha256": "c257ee88541baf82d3f690a0e3c12fc212777cc84a76e8c00594554129f2bc2b",
+      "zip_sha256": "d10c77ab627eece5612acf36982fe97ff52705064f23b75c06402dec5fdb3496"
+    },
+    "remote": {
+      "rows": 2200,
+      "tsv_sha256": "93349e21d2adede0240579c648275ee33676c84505a3210636a19f16baced5a5",
+      "zip_sha256": "469df8076fc634b7292d82438f3814e90879bd0cfb3e6ddbf13df19d97ad376e"
+    },
+    "adaptive": {
+      "rows": 1650,
+      "tsv_sha256": "7bb86df07e3ebe93fe105862a14e57c9791452bf1a6603fbcf149a43e59889a0",
+      "zip_sha256": "129a59d17907b95afc1fe8d95350713c3e986cb5480cef42223c3715a139a4b0"
+    }
+  }
+}

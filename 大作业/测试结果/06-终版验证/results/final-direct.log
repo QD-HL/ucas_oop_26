@@ -1,0 +1,7 @@
+qdisc noqueue 0: root refcnt 2
+MEASURE	network	interfaces=lo	externalRoutes=0
+MEASURE	cluster	branch=2	channels=9	health=3x3	storage=sqlite
+MEASURE	auto	trial=1	branch=2	cAckBefore=false	cBefore=false	reconnectedMs=9629	recoveredMs=9629	windowMs=24600	valueCorrect=true	cAckAfter=true
+MEASURE	auto	trial=2	branch=2	cAckBefore=false	cBefore=false	reconnectedMs=6564	recoveredMs=6564	windowMs=24600	valueCorrect=true	cAckAfter=true
+MEASURE	auto	trial=3	branch=2	cAckBefore=false	cBefore=false	reconnectedMs=3495	recoveredMs=3495	windowMs=24600	valueCorrect=true	cAckAfter=true
+MEASURE	done	ok=true

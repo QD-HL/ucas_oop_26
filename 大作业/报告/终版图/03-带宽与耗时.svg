@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 257" width="900" height="257">
+<defs><marker id="end" orient="auto" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="10" refY="5.5"><path d="M0 1L10 5.5L0 10Z" fill="#52687b"/></marker></defs>
+<rect width="900" height="257" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#122e45"><text x="174" y="25" fill="#122e45" font-size="20" text-anchor="start" font-weight="700" >网络帧字节降幅</text>
+<path d="M174.0,55 L174.0,248" stroke="#d3e0e3" stroke-width="1.5" fill="none" />
+<text x="174.0" y="48" fill="#52687b" font-size="16" text-anchor="middle" font-weight="400" >0%</text>
+<path d="M314.0,55 L314.0,248" stroke="#d3e0e3" stroke-width="1.5" fill="none" />
+<text x="314.0" y="48" fill="#52687b" font-size="16" text-anchor="middle" font-weight="400" >50%</text>
+<path d="M454.0,55 L454.0,248" stroke="#d3e0e3" stroke-width="1.5" fill="none" />
+<text x="454.0" y="48" fill="#52687b" font-size="16" text-anchor="middle" font-weight="400" >100%</text>
+<text x="1" y="90" fill="#122e45" font-size="18" text-anchor="start" font-weight="400" >4 B 数字串</text>
+<rect x="174" y="73" width="155.72" height="22" fill="#007767" stroke="none" stroke-width="1.5"/>
+<text x="338" y="91" fill="#122e45" font-size="18" text-anchor="start" font-weight="700" >55.61%</text>
+<text x="1" y="137" fill="#122e45" font-size="18" text-anchor="start" font-weight="400" >1,066 B JSON</text>
+<rect x="174" y="120" width="217.6" height="22" fill="#007767" stroke="none" stroke-width="1.5"/>
+<text x="400" y="138" fill="#122e45" font-size="18" text-anchor="start" font-weight="700" >77.71%</text>
+<text x="1" y="184" fill="#122e45" font-size="18" text-anchor="start" font-weight="400" >8,223 B JSON</text>
+<rect x="174" y="167" width="248.86" height="22" fill="#007767" stroke="none" stroke-width="1.5"/>
+<text x="431" y="185" fill="#122e45" font-size="18" text-anchor="start" font-weight="700" >88.88%</text>
+<text x="1" y="231" fill="#122e45" font-size="18" text-anchor="start" font-weight="400" >8,223 B 随机串</text>
+<rect x="174" y="214" width="67.95" height="22" fill="#007767" stroke="none" stroke-width="1.5"/>
+<text x="250" y="232" fill="#122e45" font-size="18" text-anchor="start" font-weight="700" >24.27%</text>
+<text x="554" y="25" fill="#122e45" font-size="20" text-anchor="start" font-weight="700" >整批耗时中位数降幅</text>
+<path d="M554.0,55 L554.0,248" stroke="#d3e0e3" stroke-width="1.5" fill="none" />
+<text x="554.0" y="48" fill="#52687b" font-size="16" text-anchor="middle" font-weight="400" >0%</text>
+<path d="M694.0,55 L694.0,248" stroke="#d3e0e3" stroke-width="1.5" fill="none" />
+<text x="694.0" y="48" fill="#52687b" font-size="16" text-anchor="middle" font-weight="400" >50%</text>
+<path d="M834.0,55 L834.0,248" stroke="#d3e0e3" stroke-width="1.5" fill="none" />
+<text x="834.0" y="48" fill="#52687b" font-size="16" text-anchor="middle" font-weight="400" >100%</text>
+<rect x="554" y="73" width="168.42" height="22" fill="#345e82" stroke="none" stroke-width="1.5"/>
+<text x="730" y="91" fill="#122e45" font-size="18" text-anchor="start" font-weight="700" >60.15%</text>
+<rect x="554" y="120" width="171.64" height="22" fill="#345e82" stroke="none" stroke-width="1.5"/>
+<text x="734" y="138" fill="#122e45" font-size="18" text-anchor="start" font-weight="700" >61.30%</text>
+<rect x="554" y="167" width="227.07" height="22" fill="#345e82" stroke="none" stroke-width="1.5"/>
+<text x="789" y="185" fill="#122e45" font-size="18" text-anchor="start" font-weight="700" >81.10%</text>
+<rect x="554" y="214" width="56.96" height="22" fill="#345e82" stroke="none" stroke-width="1.5"/>
+<text x="619" y="232" fill="#122e45" font-size="18" text-anchor="start" font-weight="700" >20.34%</text></g></svg>

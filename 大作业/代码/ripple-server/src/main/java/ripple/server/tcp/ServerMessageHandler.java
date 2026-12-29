@@ -56,6 +56,7 @@ public class ServerMessageHandler extends MessageHandler {
                 , localAddress.getHostString(), localAddress.getPort()
                 , remoteAddress.getHostString(), remoteAddress.getPort());
         this.getNettyServer().getConnectedNodes().remove(ctx.channel());
+        this.getNettyServer().getNode().getTracker().disconnected(ctx.channel());
     }
 
     @Override

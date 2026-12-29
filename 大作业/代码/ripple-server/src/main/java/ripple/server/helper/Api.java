@@ -48,6 +48,10 @@ public class Api {
     }
 
     public static void sync(Channel channel, AbstractMessage message) {
+        channel.writeAndFlush(createSync(message));
+    }
+
+    public static SyncRequest createSync(AbstractMessage message) {
         SyncRequest syncRequest = new SyncRequest();
         syncRequest.setUuid(UUID.randomUUID());
         syncRequest.setMessageUuid(message.getUuid());
@@ -64,19 +68,7 @@ public class Api {
         }
         syncRequest.setLastUpdate(message.getLastUpdate());
         syncRequest.setLastUpdateServerId(message.getLastUpdateServerId());
-        InetSocketAddress localAddress = ((NioSocketChannel) channel).localAddress();
-        InetSocketAddress remoteAddress = ((NioSocketChannel) channel).remoteAddress();
-        LOGGER.info("[Api] [{}:{}<-->{}:{}] Send SYNC request. UUID = {}, Message UUID = {}" +
-                        ", Operation Type = {}, Application Name = {}, Key = {}, Base Message UUID = {}" +
-                        ", Atomic Operation = {}, Value = {}, Last Update = {}" +
-                        ", Last Update Server Id = {}."
-                , localAddress.getHostString(), localAddress.getPort(), remoteAddress.getHostString()
-                , remoteAddress.getPort(), syncRequest.getUuid(), syncRequest.getMessageUuid()
-                , syncRequest.getOperationType(), syncRequest.getApplicationName(), syncRequest.getKey()
-                , syncRequest.getBaseMessageUuid(), syncRequest.getAtomicOperation()
-                , syncRequest.getValue(), SimpleDateFormat.getDateTimeInstance().format(syncRequest.getLastUpdate())
-                , syncRequest.getLastUpdateServerId());
-        channel.writeAndFlush(syncRequest);
+        return syncRequest;
     }
 
     public static void ack(Channel channel, UUID messageUuid, int sourceId, int nodeId) {

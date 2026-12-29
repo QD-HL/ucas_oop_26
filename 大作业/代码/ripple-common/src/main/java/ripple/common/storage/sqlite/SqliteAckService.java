@@ -16,7 +16,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import ripple.common.entity.Ack;
 import ripple.common.storage.AckService;
 
-import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -24,155 +23,94 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * @author Zhen Tang
  */
 public class SqliteAckService implements AckService {
     private static final ObjectMapper MAPPER = new ObjectMapper();
-    private SqliteStorage storage;
-    private ConcurrentHashMap<UUID, Object> locks;
+    private final SqliteStorage storage;
 
-    public SqliteStorage getStorage() {
-        return storage;
-    }
+    public SqliteAckService(SqliteStorage storage) { this.storage = storage; }
 
-    private void setStorage(SqliteStorage storage) {
-        this.storage = storage;
-    }
-
-    private ConcurrentHashMap<UUID, Object> getLocks() {
-        return locks;
-    }
-
-    private void setLocks(ConcurrentHashMap<UUID, Object> locks) {
-        this.locks = locks;
-    }
-
-    public SqliteAckService(SqliteStorage storage) {
-        this.setStorage(storage);
-        this.setLocks(new ConcurrentHashMap<>());
-    }
-
-    private synchronized Object getLock(UUID messageUuid) {
-        if (!this.getLocks().containsKey(messageUuid)) {
-            this.getLocks().put(messageUuid, new Object());
-        }
-        return this.getLocks().get(messageUuid);
+    private PreparedStatement prepare(String sql) throws SQLException {
+        return storage.getConnection().prepareStatement(sql);
     }
 
     @Override
-    public boolean initAck(UUID messageUuid, List<Integer> nodeList) {
-        synchronized (this.getLock(messageUuid)) {
-            try {
-                String nodeListString = MAPPER.writeValueAsString(new HashSet<>(nodeList));
-                String ackNodesString = MAPPER.writeValueAsString(new HashSet<>());
-                Connection connection = this.getStorage().getConnection();
-                String sql = "INSERT INTO [ack] ([message_uuid], [node_list], [ack_nodes]) VALUES (?,?,?);";
-                PreparedStatement statement = connection.prepareStatement(sql);
-                statement.setString(1, messageUuid.toString());
-                statement.setString(2, nodeListString);
-                statement.setString(3, ackNodesString);
-                int count = statement.executeUpdate();
-                return count == 1;
-            } catch (Exception exception) {
-                exception.printStackTrace();
-                return false;
+    public boolean initAck(UUID id, List<Integer> targets) {
+        synchronized (storage) {
+            try (PreparedStatement p = prepare("INSERT INTO ack(message_uuid,node_list,ack_nodes) VALUES(?,?,'[]')")) {
+                p.setString(1, id.toString());
+                p.setString(2, MAPPER.writeValueAsString(new HashSet<>(targets)));
+                return p.executeUpdate() == 1;
+            } catch (SQLException | JsonProcessingException e) {
+                throw new IllegalStateException("Cannot initialize ACK", e);
             }
         }
     }
 
-    @Override
-    public Ack getAck(UUID messageUuid) {
-        try {
-            Connection connection = this.getStorage().getConnection();
-            String sql = "SELECT * FROM [ack] WHERE [message_uuid] = ?;";
-            PreparedStatement statement = connection.prepareStatement(sql);
-            statement.setString(1, messageUuid.toString());
-            ResultSet resultSet = statement.executeQuery();
-
-            Ack ack = null;
-
-            if (resultSet.next()) {
-                ack = parseAck(resultSet);
-            }
-            resultSet.close();
-            return ack;
-        } catch (Exception exception) {
-            exception.printStackTrace();
-            return null;
-        }
-    }
-
-    private Ack parseAck(ResultSet resultSet) throws SQLException, JsonProcessingException {
-        JavaType listType = MAPPER.getTypeFactory().constructCollectionType(HashSet.class, Integer.class);
+    private Ack parseAck(ResultSet rs) throws SQLException, JsonProcessingException {
+        JavaType type = MAPPER.getTypeFactory().constructCollectionType(HashSet.class, Integer.class);
         Ack ack = new Ack();
-        ack.setMessageUuid(UUID.fromString(resultSet.getString("message_uuid")));
-        ack.setNodeList(MAPPER.readValue(resultSet.getString("node_list"), listType));
-        ack.setAckNodes(MAPPER.readValue(resultSet.getString("ack_nodes"), listType));
+        ack.setMessageUuid(UUID.fromString(rs.getString("message_uuid")));
+        ack.setNodeList(MAPPER.readValue(rs.getString("node_list"), type));
+        ack.setAckNodes(MAPPER.readValue(rs.getString("ack_nodes"), type));
         return ack;
     }
 
     @Override
+    public Ack getAck(UUID id) {
+        synchronized (storage) {
+            try (PreparedStatement p = prepare("SELECT * FROM ack WHERE message_uuid=?")) {
+                p.setString(1, id.toString());
+                try (ResultSet rs = p.executeQuery()) { return rs.next() ? parseAck(rs) : null; }
+            } catch (SQLException | JsonProcessingException e) {
+                throw new IllegalStateException("Cannot read ACK", e);
+            }
+        }
+    }
+
+    @Override
     public List<Ack> getAllAcks() {
-        try {
-            Connection connection = this.getStorage().getConnection();
-            String sql = "SELECT * FROM [ack];";
-            PreparedStatement statement = connection.prepareStatement(sql);
-            ResultSet resultSet = statement.executeQuery();
-            List<Ack> ret = new ArrayList<>();
-            while (resultSet.next()) {
-                ret.add(this.parseAck(resultSet));
-            }
-            resultSet.close();
-            return ret;
-        } catch (Exception exception) {
-            exception.printStackTrace();
-            return null;
-        }
-    }
-
-    @Override
-    public boolean recordAck(UUID messageUuid, int serverId) {
-        synchronized (this.getLock(messageUuid)) {
-            try {
-                Ack ack = this.getAck(messageUuid);
-                if (!ack.getAckNodes().contains(serverId)) {
-                    ack.getAckNodes().add(serverId);
-                }
-                String newAckNodes = MAPPER.writeValueAsString(ack.getAckNodes());
-                Connection connection = this.getStorage().getConnection();
-                String sql = "UPDATE [ack] SET [ack_nodes] = ? WHERE [message_uuid] = ?;";
-                PreparedStatement statement = connection.prepareStatement(sql);
-                statement.setString(1, newAckNodes);
-                statement.setString(2, messageUuid.toString());
-                int count = statement.executeUpdate();
-                return count == 1;
-            } catch (Exception exception) {
-                exception.printStackTrace();
-                return false;
+        synchronized (storage) {
+            try (PreparedStatement p = prepare("SELECT * FROM ack ORDER BY rowid");
+                 ResultSet rs = p.executeQuery()) {
+                List<Ack> result = new ArrayList<>();
+                while (rs.next()) result.add(parseAck(rs));
+                return result;
+            } catch (SQLException | JsonProcessingException e) {
+                throw new IllegalStateException("Cannot scan ACKs", e);
             }
         }
     }
 
     @Override
-    public boolean removeAck(UUID messageUuid) {
-        synchronized (this.getLock(messageUuid)) {
-            try {
-                Ack ack = this.getAck(messageUuid);
-                if (ack == null) {
-                    return false;
-                }
-                Connection connection = this.getStorage().getConnection();
-                String sql = "DELETE FROM [ack] WHERE [message_uuid] = ?;";
-                PreparedStatement statement = connection.prepareStatement(sql);
-                statement.setString(1, messageUuid.toString());
-                int count = statement.executeUpdate();
-                return count == 1;
-            } catch (Exception exception) {
-                exception.printStackTrace();
-                return false;
+    public boolean recordAck(UUID id, int serverId) {
+        synchronized (storage) {
+            Ack ack = getAck(id);
+            if (ack == null || !ack.getNodeList().contains(serverId)) return false;
+            if (!ack.getAckNodes().add(serverId)) return true;
+            try (PreparedStatement p = prepare("UPDATE ack SET ack_nodes=? WHERE message_uuid=?")) {
+                p.setString(1, MAPPER.writeValueAsString(ack.getAckNodes()));
+                p.setString(2, id.toString());
+                return p.executeUpdate() == 1;
+            } catch (SQLException | JsonProcessingException e) {
+                throw new IllegalStateException("Cannot record ACK", e);
+            }
+        }
+    }
+
+    @Override
+    public boolean removeAck(UUID id) {
+        synchronized (storage) {
+            try (PreparedStatement p = prepare("DELETE FROM ack WHERE message_uuid=?")) {
+                Ack ack = getAck(id);
+                if (ack == null || !ack.getAckNodes().containsAll(ack.getNodeList())) return false;
+                p.setString(1, id.toString());
+                return p.executeUpdate() == 1;
+            } catch (SQLException e) {
+                throw new IllegalStateException("Cannot remove ACK", e);
             }
         }
     }
