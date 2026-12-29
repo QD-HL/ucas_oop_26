@@ -1,0 +1,168 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO]
+[INFO] ripple                                                             [pom]
+[INFO] ripple-common                                                      [jar]
+[INFO] ripple-server                                                      [jar]
+[INFO] ripple-client                                                      [jar]
+[INFO]
+[INFO] ---------------------------< ripple:ripple >----------------------------
+[INFO] Building ripple 1.0.0                                              [1/4]
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] ------------------------< ripple:ripple-common >------------------------
+[INFO] Building ripple-common 1.0.0                                       [2/4]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ ripple-common ---
+[INFO] Using 'utf-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory <project>/ripple-common/src/main/resources
+[INFO]
+[INFO] --- maven-compiler-plugin:3.5.1:compile (default-compile) @ ripple-common ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 133 source files to <project>/ripple-common/target/classes
+[INFO]
+[INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ ripple-common ---
+[INFO] Using 'utf-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory <project>/ripple-common/src/test/resources
+[INFO]
+[INFO] --- maven-compiler-plugin:3.5.1:testCompile (default-testCompile) @ ripple-common ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 4 source files to <project>/ripple-common/target/test-classes
+[INFO]
+[INFO] --- maven-surefire-plugin:2.12.4:test (default-test) @ ripple-common ---
+[INFO] Surefire report directory: <project>/ripple-common/target/surefire-reports
+
+-------------------------------------------------------
+ T E S T S
+-------------------------------------------------------
+Running ripple.common.storage.sqlite.SqliteRecoveryTest
+[main] WARN ripple.common.storage.sqlite.SqliteStorage - Rejected message 74664b6e-1ae3-40d3-b342-c0e090e26ba4: java.lang.IllegalStateException: Cannot initialize ACK
+[main] WARN ripple.common.storage.sqlite.SqliteStorage - Rejected message 6dbfb541-5e2d-48ba-9baa-9306d2abfbf5: java.sql.SQLException: No matching full base for delta
+[main] WARN ripple.common.storage.sqlite.SqliteStorage - Rejected message 6dbfb541-5e2d-48ba-9baa-9306d2abfbf5: java.sql.SQLException: No matching full base for delta
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.611 sec
+Running ripple.common.tcp.BandwidthBenchmarkTest
+Compression Level Trade-off (raw=1066 B x 210): FAST=171 B (3.1 ms) | DEFAULT=169 B (4.6 ms)
+Compression Level Trade-off (raw=8223 B x 210): FAST=824 B (7.8 ms) | DEFAULT=812 B (17.6 ms)
+=== 1 Mbps Edge Weak-Network Transfer + Codec Cost (606-frame workload) ===
+1KiB workload | base=2675 ms, P1=2518 ms, P2=510 ms (wire=452 ms + Deflate CPU=57.6 ms, -80.9%)
+8KiB workload | base=18731 ms, P1=18575 ms, P2=1987 ms (wire=1926 ms + Deflate CPU=61.5 ms, -89.4%)
+=== Multi-Client Fan-out TCP Payload Scaling (80 writes, 4B / 1KiB) ===
+k=1 clients | 4B: base=48791 B -> P1=29207 B (-40.1%) -> P2=21017 B (-56.9%) | 1KiB: base=334391 B -> P2=56537 B (-83.1%)
+k=2 clients | 4B: base=58020 B -> P1=34788 B (-40.0%) -> P2=24977 B (-57.0%) | 1KiB: base=396770 B -> P2=68647 B (-82.7%)
+k=4 clients | 4B: base=76478 B -> P1=45950 B (-39.9%) -> P2=32897 B (-57.0%) | 1KiB: base=521528 B -> P2=92867 B (-82.2%)
+k=8 clients | 4B: base=113394 B -> P1=68274 B (-39.8%) -> P2=48737 B (-57.0%) | 1KiB: base=771044 B -> P2=141307 B (-81.7%)
+=== TCP Payload Wire Size Comparison ===
+HEARTBEAT_REQUEST   : base=45 B, P1=21 B, P2=18 B (60.0%)
+SYNC_RESPONSE       : base=46 B, P1=22 B, P2=19 B (58.7%)
+PUT_REQUEST (4B)    : base=70 B, P1=46 B, P2=34 B (51.4%)
+SYNC_REQUEST (4B)   : base=136 B, P1=88 B, P2=59 B (56.6%)
+SYNC_REQUEST (~1KiB): base=1199 B, P1=1151 B, P2=222 B (81.5%)
+SYNC_REQUEST (~8KiB): base=8356 B, P1=8308 B, P2=879 B (89.5%)
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.294 sec
+Running ripple.common.tcp.CodecRoundTripTest
+Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 sec
+Running ripple.common.tcp.CompactFrameTest
+Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.01 sec
+
+Results :
+
+Tests run: 42, Failures: 0, Errors: 0, Skipped: 0
+
+[INFO]
+[INFO] --- maven-jar-plugin:2.4:jar (default-jar) @ ripple-common ---
+[INFO] Building jar: <project>/ripple-common/target/ripple-common.jar
+[INFO]
+[INFO] ------------------------< ripple:ripple-server >------------------------
+[INFO] Building ripple-server 1.0.0                                       [3/4]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ ripple-server ---
+[INFO] Using 'utf-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory <project>/ripple-server/src/main/resources
+[INFO]
+[INFO] --- maven-compiler-plugin:3.5.1:compile (default-compile) @ ripple-server ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 69 source files to <project>/ripple-server/target/classes
+[INFO]
+[INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ ripple-server ---
+[INFO] Using 'utf-8' encoding to copy filtered resources.
+[INFO] Copying 1 resource
+[INFO]
+[INFO] --- maven-compiler-plugin:3.5.1:testCompile (default-testCompile) @ ripple-server ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 3 source files to <project>/ripple-server/target/test-classes
+[INFO]
+[INFO] --- maven-surefire-plugin:2.12.4:test (default-test) @ ripple-server ---
+[INFO] Surefire report directory: <project>/ripple-server/target/surefire-reports
+
+-------------------------------------------------------
+ T E S T S
+-------------------------------------------------------
+Running ripple.server.tcp.AckRequestCodecTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.117 sec
+Running ripple.server.core.ReplicaAckTest
+[main] WARN ripple.server.core.Node - Cannot accept 21f53674-51f3-4de6-9c50-4f9b7abb1c80: java.lang.IndexOutOfBoundsException: writerIndex(47) + minWritableBytes(1048576) exceeds maxCapacity(1048576): UnpooledByteBufAllocator$InstrumentedUnpooledUnsafeHeapByteBuf(ridx: 0, widx: 47, cap: 256/1048576)
+[main] WARN ripple.common.storage.sqlite.SqliteMessageService - Insert failed: org.sqlite.SQLiteException: [SQLITE_CONSTRAINT_TRIGGER] A RAISE function within a trigger fired, causing the SQL statement to abort (test)
+[main] WARN ripple.common.storage.sqlite.SqliteStorage - Rejected message de3ca1f1-833c-4361-9c7a-94fc9281fe49: java.sql.SQLException: Message insert failed
+[pool-7-thread-1] INFO ripple.server.core.overlay.StarOverlay - [StarOverlay] calculateNodesToSync() called. sourceId = 3, currentId = 2
+[pool-7-thread-1] INFO ripple.server.core.overlay.StarOverlay - [StarOverlay] Leaf node.
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.885 sec
+Running ripple.server.core.AckReplayTest
+Replay: 892 ACK inputs, self-directed writes = 0
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.07 sec
+
+Results :
+
+Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+
+[INFO]
+[INFO] --- maven-jar-plugin:3.2.0:jar (default-jar) @ ripple-server ---
+[INFO] Building jar: <project>/ripple-server/target/ripple-server.jar
+[INFO]
+[INFO] --- maven-assembly-plugin:3.3.0:single (make-zip) @ ripple-server ---
+[INFO] Reading assembly descriptor: assembly.xml
+[INFO] Building tar: <project>/ripple-server/target/ripple-server-publish.tar.gz
+[INFO]
+[INFO] ------------------------< ripple:ripple-client >------------------------
+[INFO] Building ripple-client 1.0.0                                       [4/4]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ ripple-client ---
+[INFO] Using 'utf-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory <project>/ripple-client/src/main/resources
+[INFO]
+[INFO] --- maven-compiler-plugin:3.5.1:compile (default-compile) @ ripple-client ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 34 source files to <project>/ripple-client/target/classes
+[INFO]
+[INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ ripple-client ---
+[INFO] Using 'utf-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory <project>/ripple-client/src/test/resources
+[INFO]
+[INFO] --- maven-compiler-plugin:3.5.1:testCompile (default-testCompile) @ ripple-client ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- maven-surefire-plugin:2.12.4:test (default-test) @ ripple-client ---
+[INFO] No tests to run.
+[INFO]
+[INFO] --- maven-jar-plugin:3.2.0:jar (default-jar) @ ripple-client ---
+[INFO] Building jar: <project>/ripple-client/target/ripple-client.jar
+[INFO]
+[INFO] --- maven-assembly-plugin:3.3.0:single (make-zip) @ ripple-client ---
+[INFO] Reading assembly descriptor: assembly.xml
+[INFO] Building tar: <project>/ripple-client/target/ripple-client-publish.tar.gz
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for ripple 1.0.0:
+[INFO]
+[INFO] ripple ............................................. SUCCESS [  0.002 s]
+[INFO] ripple-common ...................................... SUCCESS [  4.832 s]
+[INFO] ripple-server ...................................... SUCCESS [ 14.494 s]
+[INFO] ripple-client ...................................... SUCCESS [  1.355 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  20.759 s
+[INFO] Finished at: 2026-12-29T20:51:21+08:00
+[INFO] ------------------------------------------------------------------------

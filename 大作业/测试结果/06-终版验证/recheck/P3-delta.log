@@ -1,0 +1,46 @@
+qdisc noqueue 0: root refcnt 2
+MEASURE	network	interfaces=lo	externalRoutes=0
+MEASURE	cluster	branch=1	channels=9	health=3x3	storage=sqlite
+MEASURE	delta	refresh=false	i=1	baseBeforeRead=true	baseAfterRead=true	bytes=1152	valueMatches=true
+MEASURE	delta	refresh=false	i=2	baseBeforeRead=true	baseAfterRead=true	bytes=1152	valueMatches=true
+MEASURE	delta	refresh=false	i=3	baseBeforeRead=true	baseAfterRead=false	bytes=null	valueMatches=false
+MEASURE	delta	refresh=false	i=4	baseBeforeRead=false	baseAfterRead=false	bytes=null	valueMatches=false
+MEASURE	delta	refresh=false	i=5	baseBeforeRead=false	baseAfterRead=false	bytes=null	valueMatches=false
+MEASURE	delta	refresh=false	i=6	baseBeforeRead=false	baseAfterRead=false	bytes=null	valueMatches=false
+MEASURE	delta	refresh=false	i=7	baseBeforeRead=false	baseAfterRead=false	bytes=null	valueMatches=false
+MEASURE	delta	refresh=false	i=8	baseBeforeRead=false	baseAfterRead=false	bytes=null	valueMatches=false
+MEASURE	delta	refresh=false	i=9	baseBeforeRead=false	baseAfterRead=false	bytes=null	valueMatches=false
+MEASURE	delta	refresh=false	i=10	baseBeforeRead=false	baseAfterRead=false	bytes=null	valueMatches=false
+MEASURE	delta	refresh=false	i=11	baseBeforeRead=false	baseAfterRead=false	bytes=null	valueMatches=false
+MEASURE	delta	refresh=false	i=12	baseBeforeRead=false	baseAfterRead=false	bytes=null	valueMatches=false
+MEASURE	delta	refresh=false	i=13	baseBeforeRead=false	baseAfterRead=false	bytes=null	valueMatches=false
+MEASURE	delta	refresh=false	i=14	baseBeforeRead=false	baseAfterRead=false	bytes=null	valueMatches=false
+MEASURE	delta	refresh=false	i=15	baseBeforeRead=false	baseAfterRead=false	bytes=null	valueMatches=false
+MEASURE	delta	refresh=false	i=16	baseBeforeRead=false	baseAfterRead=false	bytes=null	valueMatches=false
+MEASURE	delta	refresh=false	i=17	baseBeforeRead=false	baseAfterRead=false	bytes=null	valueMatches=false
+MEASURE	delta	refresh=false	i=18	baseBeforeRead=false	baseAfterRead=false	bytes=null	valueMatches=false
+MEASURE	delta	refresh=false	i=19	baseBeforeRead=false	baseAfterRead=false	bytes=null	valueMatches=false
+MEASURE	delta	refresh=false	i=20	baseBeforeRead=false	baseAfterRead=false	bytes=null	valueMatches=false
+MEASURE	deltaCase	refresh=false	applied=20	valueMatches=2	baseMissing=18
+MEASURE	delta	refresh=true	i=1	baseBeforeRead=true	baseAfterRead=true	bytes=1152	valueMatches=true
+MEASURE	delta	refresh=true	i=2	baseBeforeRead=true	baseAfterRead=true	bytes=1152	valueMatches=true
+MEASURE	delta	refresh=true	i=3	baseBeforeRead=true	baseAfterRead=true	bytes=1152	valueMatches=true
+MEASURE	delta	refresh=true	i=4	baseBeforeRead=true	baseAfterRead=true	bytes=1152	valueMatches=true
+MEASURE	delta	refresh=true	i=5	baseBeforeRead=true	baseAfterRead=true	bytes=1152	valueMatches=true
+MEASURE	delta	refresh=true	i=6	baseBeforeRead=true	baseAfterRead=true	bytes=1152	valueMatches=true
+MEASURE	delta	refresh=true	i=7	baseBeforeRead=true	baseAfterRead=true	bytes=1152	valueMatches=true
+MEASURE	delta	refresh=true	i=8	baseBeforeRead=true	baseAfterRead=true	bytes=1152	valueMatches=true
+MEASURE	delta	refresh=true	i=9	baseBeforeRead=true	baseAfterRead=true	bytes=1152	valueMatches=true
+MEASURE	delta	refresh=true	i=10	baseBeforeRead=true	baseAfterRead=true	bytes=1152	valueMatches=true
+MEASURE	delta	refresh=true	i=11	baseBeforeRead=true	baseAfterRead=true	bytes=1152	valueMatches=true
+MEASURE	delta	refresh=true	i=12	baseBeforeRead=true	baseAfterRead=true	bytes=1152	valueMatches=true
+MEASURE	delta	refresh=true	i=13	baseBeforeRead=true	baseAfterRead=true	bytes=1152	valueMatches=true
+MEASURE	delta	refresh=true	i=14	baseBeforeRead=true	baseAfterRead=true	bytes=1152	valueMatches=true
+MEASURE	delta	refresh=true	i=15	baseBeforeRead=true	baseAfterRead=true	bytes=1152	valueMatches=true
+MEASURE	delta	refresh=true	i=16	baseBeforeRead=true	baseAfterRead=true	bytes=1152	valueMatches=true
+MEASURE	delta	refresh=true	i=17	baseBeforeRead=true	baseAfterRead=true	bytes=1152	valueMatches=true
+MEASURE	delta	refresh=true	i=18	baseBeforeRead=true	baseAfterRead=true	bytes=1152	valueMatches=true
+MEASURE	delta	refresh=true	i=19	baseBeforeRead=true	baseAfterRead=true	bytes=1152	valueMatches=true
+MEASURE	delta	refresh=true	i=20	baseBeforeRead=true	baseAfterRead=true	bytes=1152	valueMatches=true
+MEASURE	deltaCase	refresh=true	applied=20	valueMatches=20	baseMissing=0
+MEASURE	done	ok=true

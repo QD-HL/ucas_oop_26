@@ -8,10 +8,17 @@
 
 ```bash
 python3 -B check.py results
+python3 -B check.py recheck
 python3 -B model.py
 ```
 
 [check.py](check.py) 先比对当前代码、POM、测试资源的摘要，再从每批日志重算两份 CSV，检查增量、断连、积压和冷启动记录，最后重新遍历模型。末行应为 `All checks passed.`。摘要算法见 [reproduce.py](reproduce.py) 的 `digest_source`，输入为按相对路径排序的 Java、XML、BIN 文件。文本统一为 LF，忽略 target。
+
+## 两次独立运行
+
+[results](results/) 对应报告首次测量。[recheck](recheck/) 来自将 Git 暂存内容导出到新目录后重新编译并运行，三份源码的摘要一致。第二次的 120 批对照、6 次解码后断开、两种增量对照、500 条存储压力试验、三轮冷启动及模型检查均通过。报告第 8 页保留首次测量值，第 11 页并列两组冷启动时间。
+
+复跑第 2 轮第一段，代理先截获 33 个不同 UUID 的请求和成功响应，再截获 35 个请求。后一批有 2 次成功和 33 次已处理，共计 68 个请求、5,262 B。此时代理仍在吞掉回包，A 不知道 C 已经落库。第一段用时 12.932 秒。逐帧记录支持两批请求的事实，未采集到第一批开始时的连接状态。第二段的 35 个请求均返回已处理，源端不再缺确认。详见 [复跑逐帧记录](recheck/cold.jsonl)。
 
 ## 重做实验
 

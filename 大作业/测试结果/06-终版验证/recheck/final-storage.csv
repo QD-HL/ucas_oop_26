@@ -1,0 +1,6 @@
+version,writes,phase,visible,live,pending,retired,file_B,page_B,free_pages
+final,3,offline,3,3,3,0,36864,4096,0
+final,50,offline,3,50,50,0,106496,4096,0
+final,200,offline,3,200,200,0,360448,4096,0
+final,500,offline,3,500,500,0,843776,4096,0
+final,500,complete,3,3,0,497,847872,4096,192
